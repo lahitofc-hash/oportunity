@@ -864,9 +864,8 @@ const BackgroundEffect = ({ tipo, bgImage, themeColor, highlightColor }: {
 
   // EFEITO: GRADIENTE
   if (tipo === "gradiente") {
-    return (
-      <div className="fixed inset-0 -z-10 bg-slate-950">
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/60 via-purple-900/40 to-slate-950" />
+return (
+  <div className="fixed inset-0 -z-10 bg-slate-900">        <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/60 via-purple-900/40 to-slate-950" />
         <div className="absolute top-0 left-0 right-0 h-[50%] bg-gradient-to-b from-cyan-500/30 via-cyan-500/10 to-transparent" />
         <motion.div 
           className="absolute top-10 right-10 w-96 h-96 bg-cyan-400/30 rounded-full blur-3xl"
