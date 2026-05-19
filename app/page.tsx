@@ -937,8 +937,7 @@ const DynamicTerrainCanvas = () => {
       });
     }
     const animate = () => {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
-      ctx.fillRect(0, 0, width, height);
+ctx.fillStyle = "rgba(0, 0, 0, 0.05)";      ctx.fillRect(0, 0, width, height);
       ctx.lineWidth = 1.2;
       lines.forEach((line, i) => {
         const gradient = ctx.createLinearGradient(0, 0, width, 0);
