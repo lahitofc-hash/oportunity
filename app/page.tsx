@@ -936,12 +936,12 @@ const DynamicTerrainCanvas = () => {
       });
     }
     const animate = () => {
-ctx.fillStyle = "rgba(0, 0, 0, 0.05)";      ctx.fillRect(0, 0, width, height);
+ctx.fillStyle = "rgba(2, 6, 23, 0.2)";      ctx.fillRect(0, 0, width, height);
       ctx.lineWidth = 1.2;
       lines.forEach((line, i) => {
         const gradient = ctx.createLinearGradient(0, 0, width, 0);
         gradient.addColorStop(0, "rgba(2, 6, 23, 0)");
-        gradient.addColorStop(0.5, `rgba(0, 240, 255, ${0.1 + (i / rows) * 0.3})`);
+        gradient.addColorStop(0.5, `rgba(59, 130, 246, ${0.1 + (i / rows) * 0.3})`);
         gradient.addColorStop(1, "rgba(2, 6, 23, 0)");
         ctx.beginPath();
         ctx.strokeStyle = gradient;
