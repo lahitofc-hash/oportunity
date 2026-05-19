@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Papa from "papaparse";
 import * as Icons from "lucide-react";
 
-const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQO3kv_Zw3wUCV2zqtnVuY555VXxLrZ7_cqnnGJ_b-GCF0LF3Qah9MAwhiEEiVIUkkpWqOg9BNhDpHY/pub?output=csv";
+const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTXnjxOqkKTKOmnug9Funni_Z3HM43MeSjObI8Wq2HLxdwtUsuHof1HI-HcvsouhIDkB90bGt79XbL/pub?output=csv";
 
 // ============================================================
 // TIPOS
