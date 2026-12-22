@@ -6,11 +6,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "L✦A HIT | Música & Soluções Digitais",
+  title: "OPORTUNITY | Tecnologia & Música",
   description:
     "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida. Do papel ao palco, da ideia à tela.",
   openGraph: {
-    title: "L✦A HIT | Música & Soluções Digitais",
+    title: "OPORTUNITY | Tecnologia & Música",
     description:
       "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida.",
     type: "website",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "L✦A HIT | Música & Soluções Digitais",
+    title: "OPORTUNITY | Tecnologia & Música",
     description:
       "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida.",
   },

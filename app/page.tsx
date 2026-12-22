@@ -878,7 +878,7 @@ const DigitalCatalogModal = ({
   if (!isOpen) return null;
 
   const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
-    "Olá! Vi os Projetos Digitais da L'A HIT e quero um orçamento para um site/catálogo sob medida."
+    "Olá! Vi a OPORTUNITY e quero um orçamento para um site/catálogo sob medida."
   )}`;
 
   const copiarEmail = () => {
@@ -932,7 +932,7 @@ const DigitalCatalogModal = ({
               {LOGO_DIGITAL ? (
                 <img
                   src={LOGO_DIGITAL}
-                  alt="Projetos Digitais L'A HIT"
+                  alt="OPORTUNITY"
                   className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
                 />
               ) : (
@@ -941,9 +941,7 @@ const DigitalCatalogModal = ({
                 </div>
               )}
               <div>
-                <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">
-                  Projetos Digitais
-                </h2>
+                <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">OPORTUNITY</h2>
                 <p className="text-white/40 text-sm mt-0.5">
                   Sites, Linktrees &amp; Catálogos sob medida
                 </p>
@@ -1899,10 +1897,10 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                L<span className="text-[#DFFF00]">✦</span>A <span className="text-[#00F0FF]">HIT</span>
+                OPORTUNITY
               </h1>
               <p className="mt-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/50">
-                Música <span className="text-[#DFFF00] mx-1">•</span> Soluções Digitais
+                Tecnologia • Música • Criação
               </p>
               </>
             ) : (
@@ -2133,9 +2131,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                         <Icons.Code2 size={18} />
                       </div>
                       <div>
-                        <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block">
-                          Projetos Digitais
-                        </span>
+                        <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block">OPORTUNITY</span>
                         <span className="text-[11px] text-white/45 block">
                           Sites, Linktrees &amp; Catálogos
                         </span>
@@ -2186,7 +2182,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
         <footer className="mt-12 pt-8 text-center">
           <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
-            DEVELOPED BY L&apos;A HIT
+            DEVELOPED BY OPORTUNITY
           </span>
         </footer>
       </div>
