@@ -6,6 +6,8 @@ import Papa from "papaparse";
 import * as Icons from "lucide-react";
 
 const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTXnjxOqkKTKOmnug9Funni_Z3HM43MeSjObI8Wq2HLxdwtUsuHof1HI-HcvsouhIDkB90bGt79XbL/pub?output=csv";
+const LOGO_DIGITAL = ""; // <-- Cole aqui a URL da nova logo de Projetos Digitais quando criar
+const WHATSAPP_DIGITAL = "5532998078161";
 
 // ============================================================
 // TIPOS
@@ -661,13 +663,14 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
 // ============================================================
 // CATÁLOGO MODAL
 // ============================================================
-const CatalogModal = ({ isOpen, onClose, tracks, onPlayTrack, currentTrackId, isPlaying }: {
+const CatalogModal = ({ isOpen, onClose, tracks, onPlayTrack, currentTrackId, isPlaying, logoUrl }: {
   isOpen: boolean;
   onClose: () => void;
   tracks: Track[];
   onPlayTrack: (index: number) => void;
   currentTrackId: string;
   isPlaying: boolean;
+  logoUrl?: string;
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("TODOS");
@@ -719,9 +722,18 @@ useEffect(() => {
       <div className="min-h-screen p-6 pb-32">
         <div className="max-w-4xl mx-auto" onClick={(e) => e.stopPropagation()}>
           <div className="flex justify-between items-center mb-8">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">Catálogo de Composições</h2>
-              <p className="text-white/40 text-sm mt-1">Explore as faixas disponíveis</p>
+            <div className="flex items-center gap-4">
+              {logoUrl && (
+                <img
+                  src={logoUrl}
+                  alt="L'A HIT Música"
+                  className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                />
+              )}
+              <div>
+                <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">Alguns Lançamentos</h2>
+                <p className="text-white/40 text-sm mt-1">Explore as composições disponíveis</p>
+              </div>
             </div>
             <button onClick={onClose} className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all">
               <Icons.X size={20} className="text-white/60" />
@@ -832,6 +844,204 @@ useEffect(() => {
               })}
             </div>
           )}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+
+// ============================================================
+// MODAL DE PROJETOS DIGITAIS
+// ============================================================
+const DigitalCatalogModal = ({
+  isOpen,
+  onClose,
+  emailContato,
+  whatsappNumero,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  emailContato: string;
+  whatsappNumero: string;
+}) => {
+  const [copiado, setCopiado] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    window.history.pushState({ digitalModalOpen: true }, "");
+    const handlePopState = () => onClose();
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
+    "Olá! Vi os Projetos Digitais da L'A HIT e quero um orçamento para um site/catálogo sob medida."
+  )}`;
+
+  const copiarEmail = () => {
+    if (!emailContato) return;
+    navigator.clipboard.writeText(emailContato).then(() => {
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2200);
+    });
+  };
+
+  const solucoes = [
+    {
+      titulo: "Linktree Profissional",
+      desc: "Página exclusiva na bio com identidade própria, botões inteligentes e foco total em conversão.",
+      Icon: Icons.Sparkles,
+    },
+    {
+      titulo: "Catálogo Interativo",
+      desc: "Vitrine para imóveis, produtos ou obras com busca, filtros, galeria de fotos, vídeo e WhatsApp direto.",
+      Icon: Icons.Layers,
+    },
+    {
+      titulo: "Gestão Simples pelo Celular",
+      desc: "Atualize textos, preços e fotos sem depender de programador nem pagar mensalidade de plataforma.",
+      Icon: Icons.Smartphone,
+    },
+  ];
+
+  const projetos = [
+    {
+      tag: "Imobiliário • Solo",
+      titulo: "Site & Catálogo para Corretor",
+      desc: "Catálogo filtrável com galeria de fotos, vídeo do YouTube embutido, SEO completo e WhatsApp direto em cada imóvel.",
+      url: "https://corretor-solo-whitelabel.vercel.app",
+    },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
+      onClick={onClose}
+    >
+      <div className="min-h-screen p-6 pb-28">
+        <div className="max-w-3xl mx-auto" onClick={(e) => e.stopPropagation()}>
+          {/* Cabeçalho */}
+          <div className="flex justify-between items-center mb-8">
+            <div className="flex items-center gap-4">
+              {LOGO_DIGITAL ? (
+                <img
+                  src={LOGO_DIGITAL}
+                  alt="Projetos Digitais L'A HIT"
+                  className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                />
+              ) : (
+                <div className="w-11 h-11 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/30 flex items-center justify-center">
+                  <Icons.Code2 size={20} className="text-[#00F0FF]" />
+                </div>
+              )}
+              <div>
+                <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">
+                  Projetos Digitais
+                </h2>
+                <p className="text-white/40 text-sm mt-0.5">
+                  Sites, Linktrees &amp; Catálogos sob medida
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={onClose}
+              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all"
+            >
+              <Icons.X size={20} className="text-white/60" />
+            </button>
+          </div>
+
+          {/* Soluções */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-8">
+            {solucoes.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <div
+                  key={item.titulo}
+                  className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#00F0FF]/40 p-4 transition-all"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/25 flex items-center justify-center mb-3">
+                    <Icon size={16} className="text-[#00F0FF]" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-white mb-1">{item.titulo}</h3>
+                  <p className="text-xs text-white/50 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Projetos publicados */}
+          <div className="mb-8">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#DFFF00] mb-3 flex items-center gap-2">
+              <Icons.Globe size={12} /> Projetos no ar
+            </p>
+            <div className="space-y-3">
+              {projetos.map((proj) => (
+                <a
+                  key={proj.titulo}
+                  href={proj.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#00F0FF]/50 p-5 transition-all"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#DFFF00] bg-[#DFFF00]/10 border border-[#DFFF00]/20 px-2.5 py-0.5 rounded-full mb-2">
+                        {proj.tag}
+                      </span>
+                      <h4 className="text-base font-semibold text-white group-hover:text-[#00F0FF] transition-colors">
+                        {proj.titulo}
+                      </h4>
+                      <p className="text-xs text-white/50 mt-1 leading-relaxed">{proj.desc}</p>
+                    </div>
+                    <div className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-[#00F0FF] group-hover:text-slate-950 flex items-center justify-center shrink-0 transition-all">
+                      <Icons.ArrowUpRight size={16} />
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Ações de contato */}
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a
+              href={linkWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-[#DFFF00] hover:bg-[#e8ff47] text-slate-950 font-bold text-sm px-6 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(223,255,0,0.25)] transition-all"
+            >
+              <Icons.MessageCircle size={17} />
+              <span>Solicitar orçamento no WhatsApp</span>
+            </a>
+
+            {emailContato && (
+              <button
+                type="button"
+                onClick={copiarEmail}
+                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-all"
+              >
+                {copiado ? (
+                  <>
+                    <Icons.Check size={16} className="text-emerald-400" />
+                    <span className="text-emerald-300">E-mail copiado!</span>
+                  </>
+                ) : (
+                  <>
+                    <Icons.Mail size={16} className="text-[#00F0FF]" />
+                    <span>Copiar e-mail</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </motion.div>
@@ -1235,8 +1445,7 @@ const LoadingSpinner = () => (
 const EmailCard = ({ link, index, themeColor, highlightColor, fontFamily, fontSize, getIcon }: any) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleCopy = () => {
     const email = link.url.replace("mailto:", "");
     navigator.clipboard.writeText(email).then(() => {
       setCopied(true);
@@ -1251,6 +1460,7 @@ const EmailCard = ({ link, index, themeColor, highlightColor, fontFamily, fontSi
       transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
       whileHover={{ scale: 1.01, y: -2, zIndex: 10, transition: { type: "spring", stiffness: 300, damping: 20 } }}
       whileTap={{ scale: 0.98 }}
+      onClick={handleCopy}
       className="relative group cursor-pointer"
       style={{ fontFamily, perspective: "1000px" }}
     >
@@ -1290,8 +1500,8 @@ style={{
             {/* Label */}
             <div>
 <span className={`${fontSize} font-medium tracking-wide text-white/90 group-hover:text-white transition-colors duration-300`}>
-  {link.label}
-</span>
+                          {link.label}
+                        </span>
             </div>
           </div>
 
@@ -1300,7 +1510,7 @@ style={{
             <span className="text-xs text-white/30 font-mono group-hover:text-white/50 transition-colors duration-300">
               {link.url.replace("mailto:", "")}
             </span>
-            <motion.div whileTap={{ scale: 0.8 }} onClick={handleCopy} className="cursor-pointer flex-shrink-0">
+            <motion.div whileTap={{ scale: 0.8 }} className="cursor-pointer flex-shrink-0">
               {copied ? (
                 <motion.div
                   initial={{ scale: 0 }}
@@ -1356,6 +1566,14 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [logoTamanho, setLogoTamanho] = useState("h-20");
   const [showCatalog, setShowCatalog] = useState(false);
+  const [showDigitalCatalog, setShowDigitalCatalog] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("projetos") === "1") setShowDigitalCatalog(true);
+    }
+  }, []);
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -1675,15 +1893,22 @@ const normalLinks = links.filter(link => !link.link_png_social);
           </motion.div>
         )}
 
-        {/* Nome/Logo */}
+        {/* Nome neutro principal (logo musical vai dentro de Alguns Lançamentos) */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="text-center mb-4">
           {config.nome_artista && (
             config.nome_artista.startsWith("http") ? (
-              <img src={config.nome_artista} alt="Logo" className={`${logoTamanho} w-auto object-contain mx-auto drop-shadow-[0_0_20px_rgba(0,240,255,0.4)]`} />
+              <>
+                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                L<span className="text-[#DFFF00]">✦</span>A <span className="text-[#00F0FF]">HIT</span>
+              </h1>
+              <p className="mt-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/50">
+                Música <span className="text-[#DFFF00] mx-1">•</span> Soluções Digitais
+              </p>
+              </>
             ) : (
               <h1 className="text-3xl font-bold tracking-tighter" style={{ color: config.cor_nome }}>
-  {config.nome_artista}
-</h1>
+                {config.nome_artista}
+              </h1>
             )
           )}
         </motion.div>
@@ -1694,14 +1919,6 @@ const normalLinks = links.filter(link => !link.link_png_social);
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: config.cor_slogan || themeColor }}>{config.slogan}</p>          )}
         </motion.div>
 
-<div className="w-full flex items-center justify-center gap-2 mb-7">
-  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white">
-    <Icons.Music size={12} /> Música
-  </span>
-  <a href="/digital" className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-4 py-1.5 rounded-full bg-[#00F0FF]/10 hover:bg-[#DFFF00] border border-[#00F0FF]/35 hover:border-[#DFFF00] text-[#00F0FF] hover:text-[#020617] transition-all">
-    <Icons.Code2 size={12} /> Projetos Digitais
-  </a>
-</div>
 {/* SEÇÕES NA ORDEM DA PLANILHA */}
 {config.ordem_secoes && config.espacamento_secoes && (
   (() => {
@@ -1798,102 +2015,163 @@ const normalLinks = links.filter(link => !link.link_png_social);
       
       // LINKS NORMAIS
       if (secaoTrim === 'links') {
-        if (normalLinks.length === 0) return null;
+        const musicLinks = normalLinks.filter((l) => !l.url?.startsWith("mailto:"));
+        const emailLinks = normalLinks.filter((l) => l.url?.startsWith("mailto:"));
+
         return (
-          <div key="links" className="w-full space-y-3.5" style={{ marginBottom: margem }}>
-            {normalLinks.map((link, index) => {
-              const isHighlight = link.highlight === true;
-              const isEmail = link.url?.startsWith("mailto:");
-              const fontFamily = fontMap[link.font_family] || fontMap.padrao;
-              const fontSize = getFontSize(link.font_size);
-              const isCatalog = link.label === "Catálogo" || link.url === "#";
-              const isNew = link.is_new === true;
-              const isComingSoon = link.url === "#" && !isCatalog;
+          <div key="links" className="w-full space-y-7" style={{ marginBottom: margem }}>
+            {/* UNIVERSO 1: MÚSICA */}
+            {musicLinks.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 px-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#DFFF00]" />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+                    Música &amp; Composições
+                  </span>
+                  <div className="flex-1 h-px bg-white/10" />
+                </div>
 
-              if (isEmail) {
-                return <EmailCard key={`email-${index}`} link={link} index={index} themeColor={themeColor} highlightColor={highlightColor} fontFamily={fontFamily} fontSize={fontSize} getIcon={getIcon} />;
-              }
+                {musicLinks.map((link, index) => {
+                  const isHighlight = link.highlight === true;
+                  const fontFamily = fontMap[link.font_family] || fontMap.padrao;
+                  const fontSize = getFontSize(link.font_size);
+                  const isCatalog = link.label === "Catálogo" || link.url === "#";
+                  const isNew = link.is_new === true;
+                  const isComingSoon = link.url === "#" && !isCatalog;
 
-              return (
-                <motion.div key={`link-${index}`} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
-                  whileHover={{ scale: 1.02, y: -4 }} whileTap={{ scale: 0.98 }}
-                  onClick={() => {
-                    if (isCatalog) setShowCatalog(true);
-                    else if (link.url && !link.url.startsWith("mailto:") && !isComingSoon) window.open(link.url, "_blank");
-                  }}
-                  className="relative group cursor-pointer" style={{ fontFamily, perspective: "1000px" }}
-                >
-<div className="relative p-4 rounded-2xl transition-all duration-500 overflow-hidden"
-  style={{
-    background: isHighlight ? `linear-gradient(135deg, ${highlightColor}15, ${themeColor}10)` : "rgba(255, 255, 255, 0.02)",
-    backdropFilter: "blur(20px)",
-    borderColor: isHighlight ? highlightColor : `${themeColor}40`,
-    borderWidth: "1.5px", 
-    borderStyle: "solid",
-    boxShadow: isHighlight 
-      ? `0 0 20px ${highlightColor}50, 0 0 40px ${highlightColor}20` 
-      : `0 4px 15px ${themeColor}15`,
-    transition: "all 0.3s ease",
-  }}
->
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
-                      style={{ background: `radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), ${isHighlight ? highlightColor : themeColor}10, transparent 40%)` }} />
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-0 group-hover:h-3/4 transition-all duration-500 rounded-r-full"
-                      style={{ backgroundColor: isHighlight ? highlightColor : themeColor }} />
-
-                    {isNew && !isHighlight && (
-                      <div className="absolute top-2 right-2 z-20">
-                        <motion.div initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: index * 0.08 + 0.3, type: "spring", stiffness: 300 }}
-                          className="px-3 py-1 rounded-full text-[9px] font-bold text-white tracking-wider shadow-lg flex items-center gap-1"
-                          style={{ 
-                            background: link.cor_badge_novo ? `linear-gradient(to right, ${link.cor_badge_novo}, ${link.cor_badge_novo}cc)` : `linear-gradient(to right, ${config.cor_badge_novo || "#06b6d4"}, ${config.cor_badge_novo || "#10b981"})`,
-                            boxShadow: link.cor_badge_novo ? `0 4px 15px -3px ${link.cor_badge_novo}40` : `0 4px 15px -3px ${config.cor_badge_novo || "#06b6d4"}40`
-                          }}>
-                          <Icons.Sparkles size={10} /> NOVO
-                        </motion.div>
-                      </div>
-                    )}
-
-                    {isComingSoon && (
-                      <div className="absolute -top-2 -right-2 z-20">
-                        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-[9px] font-bold text-white tracking-wider shadow-lg flex items-center gap-1">
-                          <Icons.Clock size={10} /> EM BREVE
-                        </motion.div>
-                      </div>
-                    )}
-
-                    <div className="relative z-10 flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <motion.div whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.15 }} transition={{ duration: 0.5 }} className="relative">
-                          <div className="transition-all duration-300 group-hover:scale-110"
-                            style={{ color: isHighlight ? highlightColor : themeColor, filter: `drop-shadow(0 0 8px ${isHighlight ? highlightColor : themeColor}40)` }}>
-                            {getIcon(link.icon)}
+                  return (
+                    <motion.div
+                      key={`music-${index}`}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
+                      whileHover={{ scale: 1.02, y: -3 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => {
+                        if (isCatalog) setShowCatalog(true);
+                        else if (link.url && !isComingSoon) window.open(link.url, "_blank");
+                      }}
+                      className="relative group cursor-pointer"
+                      style={{ fontFamily, perspective: "1000px" }}
+                    >
+                      <div
+                        className="relative p-4 rounded-2xl transition-all duration-500 overflow-hidden"
+                        style={{
+                          background: isHighlight ? `linear-gradient(135deg, ${highlightColor}15, ${themeColor}10)` : "rgba(255, 255, 255, 0.02)",
+                          backdropFilter: "blur(20px)",
+                          borderColor: isHighlight ? highlightColor : `${themeColor}40`,
+                          borderWidth: "1.5px",
+                          borderStyle: "solid",
+                          boxShadow: isHighlight ? `0 0 20px ${highlightColor}40` : `0 4px 15px ${themeColor}15`,
+                        }}
+                      >
+                        <div className="relative z-10 flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="transition-all duration-300 group-hover:scale-110" style={{ color: isHighlight ? highlightColor : themeColor }}>
+                              {getIcon(link.icon)}
+                            </div>
+                            <div>
+                              <span className={`${fontSize} font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block`}>
+                                {isCatalog ? "Alguns Lançamentos" : link.label}
+                              </span>
+                              {isCatalog && (
+                                <span className="text-[11px] text-white/45 block">
+                                  Composições disponíveis
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                            className="absolute inset-0 rounded-full -z-10" style={{ backgroundColor: `${isHighlight ? highlightColor : themeColor}20` }} />
-                        </motion.div>
-                        <span className={`${fontSize} font-medium tracking-wide text-white/90 group-hover:text-white transition-colors duration-300`}>
-                          {link.label}
+                          {!isCatalog && !isComingSoon && <Icons.ArrowUpRight size={18} className="text-white/30 group-hover:text-white/80 transition-colors" />}
+                          {isCatalog && <Icons.Music4 size={18} className="text-white/40 group-hover:text-[#DFFF00] transition-colors" />}
+                          {isComingSoon && <Icons.Lock size={16} className="text-white/20" />}
+                        </div>
+                        {isNew && !isHighlight && (
+                          <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-cyan-500 text-white">NOVO</span>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* UNIVERSO 2: PROJETOS DIGITAIS */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 px-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+                  Soluções Digitais
+                </span>
+                <div className="flex-1 h-px bg-white/10" />
+              </div>
+
+              <motion.div
+                key="projetos-digitais"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, type: "spring", stiffness: 80, damping: 12 }}
+                whileHover={{ scale: 1.02, y: -3 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setShowDigitalCatalog(true)}
+                className="relative group cursor-pointer"
+                style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
+              >
+                <div
+                  className="relative p-4 rounded-2xl transition-all duration-500 overflow-hidden"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(0,240,255,0.10), rgba(223,255,0,0.04))",
+                    backdropFilter: "blur(20px)",
+                    borderColor: "#00F0FF",
+                    borderWidth: "1.5px",
+                    borderStyle: "solid",
+                    boxShadow: "0 0 20px rgba(0,240,255,0.22)",
+                  }}
+                >
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div style={{ color: "#00F0FF", filter: "drop-shadow(0 0 8px rgba(0,240,255,0.45))" }}>
+                        <Icons.Code2 size={18} />
+                      </div>
+                      <div>
+                        <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block">
+                          Projetos Digitais
+                        </span>
+                        <span className="text-[11px] text-white/45 block">
+                          Sites, Linktrees &amp; Catálogos
                         </span>
                       </div>
-                      {!isCatalog && !isComingSoon && (
-                        <motion.div initial={{ x: 0, opacity: 0.5 }} whileHover={{ x: 3, opacity: 1 }}>
-                          <Icons.ArrowUpRight size={18} className="text-white/30 group-hover:text-white/80 transition-colors duration-300" />
-                        </motion.div>
-                      )}
-                      {isCatalog && (
-                        <motion.div animate={{ x: [0, 5, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
-                          <Icons.Music4 size={18} className="text-white/30 group-hover:text-white/80 transition-colors" />
-                        </motion.div>
-                      )}
-                      {isComingSoon && <Icons.Lock size={16} className="text-white/20" />}
                     </div>
-                    <div className="absolute bottom-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/0 to-transparent group-hover:via-white/20 transition-all duration-300" />
+                    <Icons.Layers size={18} className="text-[#00F0FF]/70 group-hover:text-[#DFFF00] transition-colors" />
                   </div>
-                </motion.div>
-              );
-            })}
+                </div>
+              </motion.div>
+            </div>
+
+            {/* CONTATO GERAL */}
+            {emailLinks.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 px-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+                    Contato
+                  </span>
+                  <div className="flex-1 h-px bg-white/10" />
+                </div>
+
+                {emailLinks.map((link, index) => (
+                  <EmailCard
+                    key={`email-${index}`}
+                    link={link}
+                    index={index}
+                    themeColor={themeColor}
+                    highlightColor={highlightColor}
+                    fontFamily={fontMap[link.font_family] || fontMap.padrao}
+                    fontSize={getFontSize(link.font_size)}
+                    getIcon={getIcon}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         );
       }
@@ -1907,7 +2185,9 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
 
         <footer className="mt-12 pt-8 text-center">
-          <a href="/digital" className="text-[10px] tracking-[0.25em] uppercase text-white/35 font-semibold hover:text-[#00F0FF] transition-all duration-300">L✦A HIT • MÚSICA &amp; SOLUÇÕES DIGITAIS</a>
+          <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
+            DEVELOPED BY L&apos;A HIT
+          </span>
         </footer>
       </div>
 
@@ -1938,6 +2218,19 @@ const normalLinks = links.filter(link => !link.link_png_social);
             onPlayTrack={playTrack}
             currentTrackId={currentTrack?.id || ""}
             isPlaying={isPlaying}
+            logoUrl={config.nome_artista?.startsWith("http") ? config.nome_artista : ""}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Modal Projetos Digitais */}
+      <AnimatePresence>
+        {showDigitalCatalog && (
+          <DigitalCatalogModal
+            isOpen={showDigitalCatalog}
+            onClose={() => setShowDigitalCatalog(false)}
+            emailContato={(links.find((l) => l.url?.startsWith("mailto:"))?.url || "").replace(/^mailto:/i, "").trim()}
+            whatsappNumero={((links.find((l) => /wa\.me\/\d+/i.test(l.url || ""))?.url || "").match(/wa\.me\/(\d+)/i) || [])[1] || WHATSAPP_DIGITAL}
           />
         )}
       </AnimatePresence>
