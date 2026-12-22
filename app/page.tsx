@@ -1364,8 +1364,8 @@ export default function Home() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const fontMap: Record<string, string> = {
-    padrao: "'Inter', system-ui, sans-serif",
-    elegante: "'Playfair Display', Georgia, serif",
+    padrao: "var(--font-jakarta), system-ui, sans-serif",
+    elegante: "var(--font-jakarta), system-ui, sans-serif",
     moderna: "'Poppins', sans-serif",
     tecnica: "'DM Mono', monospace",
     fina: "'Montserrat', sans-serif",
@@ -1393,9 +1393,19 @@ export default function Home() {
   };
 
 const getIcon = (iconName: string, color?: string) => {
-  const name = iconName?.charAt(0).toUpperCase() + iconName?.slice(1).toLowerCase();
+  const lower = (iconName || "").trim().toLowerCase();
+  if (lower === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke={color || "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+    );
+  }
+  const name = lower.charAt(0).toUpperCase() + lower.slice(1);
   const Icon = (Icons as any)[name];
-  return Icon ? <Icon size={16} style={{ color: color || undefined }} /> : <Icons.Rocket size={16} />;
+  return Icon ? <Icon size={18} style={{ color: color || undefined }} /> : <Icons.ArrowUpRight size={18} style={{ color: color || undefined }} />;
 };
 
   // Controles do Player
@@ -1684,6 +1694,14 @@ const normalLinks = links.filter(link => !link.link_png_social);
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: config.cor_slogan || themeColor }}>{config.slogan}</p>          )}
         </motion.div>
 
+<div className="w-full flex items-center justify-center gap-2 mb-7">
+  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white">
+    <Icons.Music size={12} /> Música
+  </span>
+  <a href="/digital" className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-4 py-1.5 rounded-full bg-[#00F0FF]/10 hover:bg-[#DFFF00] border border-[#00F0FF]/35 hover:border-[#DFFF00] text-[#00F0FF] hover:text-[#020617] transition-all">
+    <Icons.Code2 size={12} /> Projetos Digitais
+  </a>
+</div>
 {/* SEÇÕES NA ORDEM DA PLANILHA */}
 {config.ordem_secoes && config.espacamento_secoes && (
   (() => {
@@ -1889,14 +1907,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
 
         <footer className="mt-12 pt-8 text-center">
-          <a
-            href="https://www.instagram.com/le_aohit"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[9px] tracking-[0.3em] uppercase text-white/20 font-light hover:text-cyan-400 transition-all duration-300"
-          >
-            POWERED BY L*A HIT
-          </a>
+          <a href="/digital" className="text-[10px] tracking-[0.25em] uppercase text-white/35 font-semibold hover:text-[#00F0FF] transition-all duration-300">L✦A HIT • MÚSICA &amp; SOLUÇÕES DIGITAIS</a>
         </footer>
       </div>
 
