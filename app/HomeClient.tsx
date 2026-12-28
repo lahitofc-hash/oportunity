@@ -1066,7 +1066,7 @@ const CatalogModal = ({
                   <img
                     src={logoUrl}
                     alt="L'A HIT Música"
-                    className="h-14 sm:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                    className="h-10 sm:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
                   />
                 </div>
               )}
@@ -1124,7 +1124,7 @@ const CatalogModal = ({
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-2 ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
+            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
               <Icons.Headphones size={12} /> Portfólio sonoro
             </p>
 
@@ -1630,11 +1630,12 @@ const DigitalCatalogModal = ({
               WebkitMaskComposite: "xor",
             }}
           />
-          {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-3 mb-3">
-            <div className="flex items-center gap-3 sm:gap-4">
+          {/* Cabeçalho (compacto no celular sem estourar, horizontal no PC) */}
+          <div className="mb-3 sm:mb-4">
+            {/* Mobile: Logo + Botoes na mesma linha, Titulo em largura cheia abaixo */}
+            <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {LOGO_DIGITAL ? (
-                <div className="w-32 sm:w-40 h-11 sm:h-12 flex items-center justify-center shrink-0">
+                <div className="w-28 h-9 flex items-center shrink-0">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -1642,37 +1643,86 @@ const DigitalCatalogModal = ({
                   />
                 </div>
               ) : (
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                  <Icons.Code2 size={18} className="text-white" />
+                <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <Icons.Code2 size={16} className={isLight ? "text-neutral-900" : "text-white"} />
                 </div>
               )}
-              <div>
-                <h2 className={`text-2xl md:text-3xl font-semibold tracking-tight ${isLight ? "text-neutral-950" : "text-white"}`}>Soluções Digitais</h2>
-                <p className={`text-xs md:text-base mt-1 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                  Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
-                </p>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {onToggleTheme && (
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  >
+                    {isLight ? <Icons.Moon size={15} /> : <Icons.Sun size={15} />}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Fechar"
+                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                >
+                  <Icons.X size={17} />
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              {onToggleTheme && (
+            <div className="sm:hidden">
+              <h2 className={`text-xl font-semibold tracking-tight leading-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
+                Soluções Digitais
+              </h2>
+              <p className={`text-xs mt-0.5 leading-snug ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
+              </p>
+            </div>
+
+            {/* Desktop (sm+): mantem layout horizontal lado a lado */}
+            <div className="hidden sm:flex justify-between items-start gap-4">
+              <div className="flex items-center gap-4">
+                {LOGO_DIGITAL ? (
+                  <div className="w-36 md:w-40 h-12 flex items-center justify-center shrink-0">
+                    <img
+                      src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
+                      alt="OPORTUNITY"
+                      className="w-full h-auto select-none pointer-events-none"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                    <Icons.Code2 size={18} className="text-white" />
+                  </div>
+                )}
+                <div>
+                  <h2 className={`text-2xl md:text-3xl font-semibold tracking-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
+                    Soluções Digitais
+                  </h2>
+                  <p className={`text-sm md:text-base mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                    Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {onToggleTheme && (
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  >
+                    {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={onToggleTheme}
-                  aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  onClick={onClose}
+                  aria-label="Fechar"
+                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
                 >
-                  {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+                  <Icons.X size={20} />
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Fechar"
-                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
-              >
-                <Icons.X size={20} />
-              </button>
+              </div>
             </div>
           </div>
 
@@ -1681,7 +1731,7 @@ const DigitalCatalogModal = ({
             <p className={`text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
               {solucoes.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1689,7 +1739,7 @@ const DigitalCatalogModal = ({
                     <Icon size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-neutral-800" : "text-white/75"}`} />
                     <div>
                       <h3 className={`text-xs md:text-base font-semibold ${isLight ? "text-neutral-950" : "text-white"}`}>{item.titulo}</h3>
-                      <p className={`text-xs md:text-sm leading-relaxed mt-1 ${isLight ? "text-neutral-600" : "text-white/75"}`}>{item.desc}</p>
+                      <p className={`text-[11px] sm:text-xs md:text-sm leading-snug sm:leading-relaxed mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1699,7 +1749,7 @@ const DigitalCatalogModal = ({
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-2 ${isLight ? "text-neutral-600" : "text-white/70"}`}>
+            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
               <Icons.Globe size={12} /> Projetos no ar
             </p>
 
