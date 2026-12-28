@@ -1725,6 +1725,99 @@ const useFavicon = (url: string) => {
 };
 
 // ============================================================
+// CARD EXPANSÍVEL — STORYTELLING OPORTUNITY
+// ============================================================
+const StorytellingCard = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="w-full mt-2">
+      <div className="flex items-center gap-2 px-1 mb-3">
+        <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
+        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">
+          Nossa Essência
+        </span>
+        <div className="flex-1 h-px bg-white/10" />
+      </div>
+
+      <div
+        className="w-full rounded-2xl bg-white/[0.02] border border-white/15 hover:border-white/30 overflow-hidden transition-colors"
+        style={{ backdropFilter: "blur(20px)" }}
+      >
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="w-full p-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <Icons.DoorOpen size={18} className="text-white/75 group-hover:text-white transition-colors shrink-0" />
+            <div className="min-w-0">
+              <span className="text-sm font-medium tracking-wide text-white/90 group-hover:text-white block">
+                Por trás do nome OPORTUNITY
+              </span>
+              <span className="text-[11px] text-white/45 block">
+                {open ? "Toque para recolher" : "Conheça a história e o significado"}
+              </span>
+            </div>
+          </div>
+          <motion.div
+            animate={{ rotate: open ? 180 : 0 }}
+            transition={{ duration: 0.25 }}
+            className="text-white/45 group-hover:text-white shrink-0"
+          >
+            <Icons.ChevronDown size={18} />
+          </motion.div>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              key="story-content"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="px-5 pb-5 pt-2 border-t border-white/10 space-y-4 text-xs leading-relaxed text-white/65">
+                <div className="flex items-start gap-3">
+                  <Icons.Compass size={15} className="text-white/75 mt-0.5 shrink-0" />
+                  <p>
+                    <strong className="text-white font-semibold">Do latim <em>ob portus</em>:</strong>{" "}
+                    significa <em>“diante do porto”</em>. Na antiguidade, oportunidade era o vento favorável que guiava o navio ao destino seguro. Por isso o <strong className="text-white">P</strong> da nossa marca é uma porta aberta — o caminho entre uma ideia e o resultado.
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Icons.Sparkles size={15} className="text-white/75 mt-0.5 shrink-0" />
+                  <p>
+                    <strong className="text-white font-semibold">Em cada projeto:</strong>{" "}
+                    seja um site, um catálogo ou uma música autoral sob encomenda, criamos ferramentas que abrem portas reais — mais clientes, mais conexão e identidade própria.
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Icons.Rocket size={15} className="text-white/75 mt-0.5 shrink-0" />
+                  <p>
+                    <strong className="text-white font-semibold">Além do esperado:</strong>{" "}
+                    inspiração também na sonda <em>Opportunity</em> da NASA em Marte — projetada para 90 dias, superou todos os limites e operou por quase <strong className="text-white">15 anos</strong>. Resiliência, precisão e engenharia.
+                  </p>
+                </div>
+
+                <p className="pt-2 border-t border-white/10 text-[11px] italic text-white/45 text-center">
+                  Do papel ao palco, da ideia à tela.
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================
 // COMPONENTE PRINCIPAL
 // ============================================================
 export default function Home() {
@@ -2370,6 +2463,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
     return <div className="w-full flex flex-col" style={{ gap: "0px" }}>{elementos}</div>;
   })()
 )}
+
+        <StorytellingCard />
 
         <footer className="mt-12 pt-8 text-center">
           <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
