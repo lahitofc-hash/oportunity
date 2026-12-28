@@ -2809,7 +2809,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[225px] sm:max-w-[260px] mx-auto -my-3 sm:-my-4 flex items-center justify-center">
+                <div className="w-full max-w-[225px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] mx-auto -my-3 sm:-my-5 md:-my-7 lg:-my-9 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
