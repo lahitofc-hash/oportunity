@@ -881,43 +881,51 @@ const CatalogModal = ({
             </div>
           </div>
 
-          {/* Cabeçalho do Carrossel (altura fixa) */}
-          <div className="flex items-center justify-between gap-2 mb-3 min-h-[34px]">
+          {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
+          <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300 flex items-center gap-2">
               <Icons.Headphones size={12} /> Portfólio sonoro
-              {total > 1 && (
-                <span className="text-cyan-200/60 font-normal normal-case tracking-normal">
-                  • role, arraste ou use as setas
-                </span>
-              )}
             </p>
 
-            <div className={`flex items-center gap-1.5 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-              <span className="text-[11px] font-mono text-cyan-200/80 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full mr-1">
-                {String(safeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
+            <div className={`flex items-center gap-2 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+              <div className="hidden sm:flex items-center gap-1">
+                {filteredTracks.map((t, idx) => (
+                  <button
+                    key={t.id || idx}
+                    type="button"
+                    aria-label={`Ir para faixa ${idx + 1}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === safeIndex ? "w-5 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-cyan-300/60"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] font-mono text-cyan-200/80 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full">
+                {String(safeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={prevTrackDeck}
                 aria-label="Faixa anterior"
-                className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
               >
-                <Icons.ChevronUp size={16} />
+                <Icons.ChevronUp size={15} />
               </button>
               <button
                 type="button"
                 onClick={nextTrackDeck}
                 aria-label="Próxima faixa"
-                className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
               >
-                <Icons.ChevronDown size={16} />
+                <Icons.ChevronDown size={15} />
               </button>
             </div>
           </div>
 
           {/* Carrossel 3D Circular Neon (altura fixa mesmo vazio -> ZERO ressalte) */}
           {total === 0 ? (
-            <div className="h-[220px] sm:h-[210px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
+            <div className="h-[188px] sm:h-[180px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
               <Icons.Music4 size={34} className="text-cyan-400/35 mb-2.5" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
@@ -927,7 +935,7 @@ const CatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[220px] sm:h-[210px] flex items-center justify-center select-none touch-none"
+              className="relative h-[188px] sm:h-[180px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredTracks.map((track, idx) => {
@@ -943,7 +951,7 @@ const CatalogModal = ({
                 const isActive = isCurrent && isPlaying;
                 const originalIndex = tracks.findIndex((t) => t.id === track.id);
 
-                const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
+                const yOffset = total === 2 && diff !== 0 ? 38 : diff * 38;
                 const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
                 const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
@@ -1060,30 +1068,6 @@ const CatalogModal = ({
               })}
             </div>
           )}
-
-          {/* Pontinhos (altura fixa) */}
-          <div className="min-h-[44px] flex flex-col items-center justify-center gap-2 mt-2">
-            {total > 1 && (
-              <>
-                <div className="flex justify-center gap-1.5">
-                  {filteredTracks.map((t, idx) => (
-                    <button
-                      key={t.id || idx}
-                      type="button"
-                      aria-label={`Ir para faixa ${idx + 1}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === safeIndex ? "w-6 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-cyan-300/60"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-[11px] text-cyan-200/60">
-                  +{total - 1} {total - 1 === 1 ? "outra opção" : "outras opções"} — gire ou clique nos pontos acima
-                </span>
-              </>
-            )}
-          </div>
 
           {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
           <div className="mt-5 mb-2 space-y-3">
@@ -1373,43 +1357,51 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* Cabeçalho Carrossel 3D */}
-          <div className="flex items-center justify-between gap-2 mb-3 min-h-[34px]">
+          {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
+          <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45 flex items-center gap-2">
               <Icons.Globe size={12} /> Projetos no ar
-              {total > 1 && (
-                <span className="text-white/30 font-normal normal-case tracking-normal">
-                  • role ou arraste os cards
-                </span>
-              )}
             </p>
 
-            <div className={`flex items-center gap-1.5 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-              <span className="text-[11px] font-mono text-white/60 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full mr-1">
-                {String(safeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
+            <div className={`flex items-center gap-2 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+              <div className="hidden sm:flex items-center gap-1">
+                {filteredProjetos.map((proj, idx) => (
+                  <button
+                    key={proj.id || idx}
+                    type="button"
+                    aria-label={`Ir para projeto ${idx + 1}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === safeIndex ? "w-5 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-[11px] font-mono text-white/60 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full">
+                {String(safeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={prevProjeto}
                 aria-label="Projeto anterior"
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
               >
-                <Icons.ChevronUp size={16} />
+                <Icons.ChevronUp size={15} />
               </button>
               <button
                 type="button"
                 onClick={nextProjeto}
                 aria-label="Próximo projeto"
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
               >
-                <Icons.ChevronDown size={16} />
+                <Icons.ChevronDown size={15} />
               </button>
             </div>
           </div>
 
           {/* Palco 3D Circular (ou estado vazio com altura fixa) */}
           {total === 0 ? (
-            <div className="h-[265px] sm:h-[245px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
+            <div className="h-[220px] sm:h-[200px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
               <Icons.Layers size={34} className="text-white/30 mb-2.5" />
               <p className="text-white/70 text-sm">Nenhum projeto encontrado nessa categoria.</p>
               <p className="text-white/40 text-xs mt-1">
@@ -1419,7 +1411,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[265px] sm:h-[245px] flex items-center justify-center select-none touch-none"
+              className="relative h-[220px] sm:h-[200px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -1432,7 +1424,7 @@ const DigitalCatalogModal = ({
                 const isFront = diff === 0;
                 const abs = Math.abs(diff);
 
-                const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
+                const yOffset = total === 2 && diff !== 0 ? 38 : diff * 38;
                 const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
                 const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
@@ -1510,30 +1502,6 @@ const DigitalCatalogModal = ({
               })}
             </div>
           )}
-
-          {/* Pontinhos (altura fixa) */}
-          <div className="min-h-[44px] flex flex-col items-center justify-center gap-2 mt-2">
-            {total > 1 && (
-              <>
-                <div className="flex justify-center gap-1.5">
-                  {filteredProjetos.map((proj, idx) => (
-                    <button
-                      key={proj.id || idx}
-                      type="button"
-                      aria-label={`Ir para projeto ${idx + 1}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === safeIndex ? "w-6 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <span className="text-[11px] text-white/45">
-                  +{total - 1} {total - 1 === 1 ? "outro projeto" : "outros projetos"} — gire ou clique nos pontos acima
-                </span>
-              </>
-            )}
-          </div>
 
           {/* Classificação dos Projetos ABAIXO do Carrossel */}
           {categories.length > 2 && (
