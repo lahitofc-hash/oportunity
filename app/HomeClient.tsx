@@ -757,7 +757,7 @@ const LoopFilterStrip = ({
             key={`${item}-${idx}`}
             type="button"
             onClick={() => onSelect(item)}
-            className={`px-3.5 py-1.5 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3.5 md:px-4 py-1.5 text-[11px] md:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               variant === "music"
                 ? isActive
                   ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
@@ -927,7 +927,7 @@ const CatalogModal = ({
     >
       <DynamicTerrainCanvas />
       <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-12 flex flex-col justify-center">
-        <div className="max-w-3xl w-full mx-auto">
+        <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho */}
           <div className="flex justify-between items-start gap-3 mb-4">
             <div className="flex items-center gap-4">
@@ -945,7 +945,7 @@ const CatalogModal = ({
                 <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
                   Música Autoral &amp; Jingles
                 </h2>
-                <p className="text-white/55 text-xs sm:text-sm mt-1">
+                <p className="text-white/55 text-xs md:text-sm mt-1">
                   Criação musical exclusiva para empresas, campanhas, marcas e artistas.
                 </p>
               </div>
@@ -972,8 +972,8 @@ const CatalogModal = ({
                   <div key={item.titulo} className="flex items-start gap-2.5 select-text">
                     <Icon size={15} className="text-cyan-300/85 mt-0.5 shrink-0" />
                     <div>
-                      <h3 className="text-xs font-semibold text-white">{item.titulo}</h3>
-                      <p className="text-[11px] text-white/55 leading-relaxed mt-0.5">{item.desc}</p>
+                      <h3 className="text-xs md:text-sm font-semibold text-white">{item.titulo}</h3>
+                      <p className="text-[11px] md:text-xs text-white/60 leading-relaxed mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1355,6 +1355,7 @@ const DigitalCatalogModal = ({
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md overflow-y-auto"
     >
+      <LightSpectrumCanvas />
       {/* Fundo arquitetônico sutil */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
@@ -1374,7 +1375,7 @@ const DigitalCatalogModal = ({
       />
 
       <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-8 flex flex-col justify-center">
-        <div className="max-w-2xl w-full mx-auto">
+        <div className="max-w-2xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho */}
           <div className="flex justify-between items-start gap-3 mb-4">
             <div className="flex items-center gap-4">
@@ -1392,8 +1393,8 @@ const DigitalCatalogModal = ({
                 </div>
               )}
               <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-white">Soluções Digitais</h2>
-                <p className="text-white/50 text-xs sm:text-sm mt-0.5">
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">Soluções Digitais</h2>
+                <p className="text-white/50 text-xs md:text-sm mt-0.5">
                   Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
                 </p>
               </div>
@@ -1421,8 +1422,8 @@ const DigitalCatalogModal = ({
                   <div key={item.titulo} className="flex items-start gap-2.5 select-text">
                     <Icon size={15} className="text-white/75 mt-0.5 shrink-0" />
                     <div>
-                      <h3 className="text-xs font-semibold text-white">{item.titulo}</h3>
-                      <p className="text-[11px] text-white/50 leading-relaxed mt-0.5">{item.desc}</p>
+                      <h3 className="text-xs md:text-sm font-semibold text-white">{item.titulo}</h3>
+                      <p className="text-[11px] md:text-xs text-white/55 leading-relaxed mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1547,9 +1548,9 @@ const DigitalCatalogModal = ({
                           <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
                             {proj.tag}
                           </span>
-                          <h4 className="text-base font-semibold text-white truncate">{proj.titulo}</h4>
+                          <h4 className="text-base md:text-lg font-semibold text-white truncate">{proj.titulo}</h4>
                           {proj.desc && (
-                            <p className="text-xs text-white/55 mt-1 leading-relaxed line-clamp-2">
+                            <p className="text-xs md:text-sm text-white/60 mt-1 leading-relaxed line-clamp-2">
                               {proj.desc}
                             </p>
                           )}
@@ -1603,6 +1604,112 @@ const DigitalCatalogModal = ({
         </div>
       </div>
     </motion.div>
+  );
+};
+
+// ============================================================
+// EFEITO ESPECTRO DE LUZ (MODAL TECNOLÓGICO — PRETO, BRANCO & PRATA)
+// ============================================================
+const LightSpectrumCanvas = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    let mouseX = 0.5;
+    let targetMouseX = 0.5;
+    let frame = 0;
+    let rafId: number;
+
+    const beams = [
+      { pos: 0.18, width: 140, speed: 0.008, phase: 0.0, alpha: 0.055 },
+      { pos: 0.38, width: 220, speed: 0.006, phase: 1.4, alpha: 0.075 },
+      { pos: 0.55, width: 170, speed: 0.009, phase: 2.8, alpha: 0.065 },
+      { pos: 0.76, width: 240, speed: 0.005, phase: 4.1, alpha: 0.05 },
+    ];
+
+    const onMouseMove = (e: MouseEvent) => {
+      targetMouseX = e.clientX / Math.max(window.innerWidth, 1);
+    };
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    const animate = () => {
+      mouseX += (targetMouseX - mouseX) * 0.04;
+      ctx.clearRect(0, 0, width, height);
+
+      // Feixes diagonais de espectro de luz (efeito porta entreaberta)
+      beams.forEach((b, idx) => {
+        const sway = Math.sin(frame * b.speed + b.phase) * 45 + (mouseX - 0.5) * (50 + idx * 15);
+        const topX = width * b.pos + sway;
+        const bottomX = topX + width * 0.18;
+        const spread = b.width * (0.9 + Math.sin(frame * 0.012 + b.phase) * 0.12);
+
+        const grad = ctx.createLinearGradient(topX, 0, bottomX, height);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${b.alpha})`);
+        grad.addColorStop(0.45, `rgba(226, 232, 240, ${b.alpha * 0.55})`);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        ctx.beginPath();
+        ctx.moveTo(topX - spread * 0.3, 0);
+        ctx.lineTo(topX + spread * 0.3, 0);
+        ctx.lineTo(bottomX + spread * 1.15, height);
+        ctx.lineTo(bottomX - spread * 0.65, height);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      });
+
+      // Linhas finas de espectro luminoso no horizonte
+      for (let i = 0; i < 3; i++) {
+        const yBase = height * (0.28 + i * 0.22);
+        const lineGrad = ctx.createLinearGradient(0, yBase, width, yBase);
+        const pulse = 0.03 + (Math.sin(frame * 0.015 + i * 1.7) + 1) * 0.025;
+        lineGrad.addColorStop(0, "rgba(255,255,255,0)");
+        lineGrad.addColorStop(0.35 + (mouseX - 0.5) * 0.2, `rgba(255,255,255,${pulse})`);
+        lineGrad.addColorStop(0.65 + (mouseX - 0.5) * 0.2, `rgba(226,232,240,${pulse * 0.8})`);
+        lineGrad.addColorStop(1, "rgba(255,255,255,0)");
+
+        ctx.beginPath();
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= width; x += 20) {
+          const y = yBase + Math.sin(x * 0.004 + frame * 0.012 + i) * 14;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      frame++;
+      rafId = requestAnimationFrame(animate);
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("resize", onResize);
+    rafId = requestAnimationFrame(animate);
+
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none z-0"
+      style={{ width: "100vw", height: "100vh" }}
+    />
   );
 };
 
@@ -2606,7 +2713,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
       />
-      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-6 max-w-md mx-auto ${currentTrack ? "pb-36" : "pb-6"}`}>
+      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-4 sm:py-8 max-w-md mx-auto ${currentTrack ? "pb-36" : "pb-6"}`}>
         {/* Avatar */}
         {config.avatar && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="mb-6">
@@ -2622,7 +2729,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[235px] sm:max-w-[270px] mx-auto h-auto flex items-center justify-center">
+                <div className="w-full max-w-[225px] sm:max-w-[260px] mx-auto -my-3 sm:-my-4 flex items-center justify-center">
                   <img
                     src={LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -2639,7 +2746,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-5">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-3.5">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: config.cor_bio || themeColor }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: config.cor_slogan || themeColor }}>{config.slogan}</p>          )}
         </motion.div>
