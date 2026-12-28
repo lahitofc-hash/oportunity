@@ -1223,7 +1223,7 @@ const CatalogModal = ({
 
           {/* CTA final compacto */}
           <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"}`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
               <div>
                 <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-slate-950" : "text-white"}`}>
                   Quer uma música ou jingle exclusivo?
