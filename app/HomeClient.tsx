@@ -2851,14 +2851,13 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
     const renderContato = (margem: string, baseDelay: number) => {
       if (contactLinks.length === 0) return null;
-      const isRow3 = contactLinks.length <= 3;
       return (
         <motion.div
           key="contato"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-          className="w-full space-y-2"
+          className="w-full space-y-2.5"
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
@@ -2869,36 +2868,52 @@ const normalLinks = links.filter(link => !link.link_png_social);
             <div className="flex-1 h-px bg-white/10" />
           </div>
 
-          <div className={isRow3 ? "grid grid-cols-3 gap-2" : "flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"}>
-            {contactLinks.map((link, index) => {
-              const itemDelay = baseDelay + 0.04 + index * 0.04;
-              if (isEmailLink(link)) {
-                return <EmailTile key={`email-${index}`} link={link} delay={itemDelay} getIcon={getIcon} />;
-              }
-              const iconName = isWhatsappLink(link) ? "whatsapp" : isInstagramLink(link) ? "instagram" : (link.icon || "ExternalLink");
+          {contactLinks.map((link, index) => {
+            const itemDelay = baseDelay + 0.04 + index * 0.05;
+            if (isEmailLink(link)) {
               return (
-                <motion.a
-                  key={`contact-${index}`}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: itemDelay, ease: easeOut }}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-white/15 hover:border-white/35 transition-colors min-w-[84px]"
-                >
-                  <div className="text-white/80">
-                    {getIcon(iconName, "currentColor", 15)}
-                  </div>
-                  <span className="text-[11px] font-medium tracking-wide text-white/90 capitalize">
-                    {isWhatsappLink(link) ? "WhatsApp" : link.label}
-                  </span>
-                </motion.a>
+                <EmailCard
+                  key={`email-${index}`}
+                  link={link}
+                  index={index}
+                  customDelay={itemDelay}
+                  themeColor="#ffffff"
+                  highlightColor="#e5e7eb"
+                  fontFamily={fontMap.padrao}
+                  fontSize="text-base"
+                  getIcon={(name: string) => getIcon(name, "currentColor", 18)}
+                />
               );
-            })}
-          </div>
+            }
+            const iconName = isWhatsappLink(link) ? "whatsapp" : isInstagramLink(link) ? "instagram" : (link.icon || "ExternalLink");
+            return (
+              <motion.a
+                key={`contact-${index}`}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="relative group block p-4 rounded-2xl transition-colors duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
+                style={{ backdropFilter: "blur(20px)" }}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="text-white/80 group-hover:text-white transition-colors">
+                      {getIcon(iconName, "currentColor", 18)}
+                    </div>
+                    <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white">
+                      {isWhatsappLink(link) ? "WhatsApp" : link.label}
+                    </span>
+                  </div>
+                  <Icons.ArrowUpRight size={18} className="text-white/35 group-hover:text-white transition-colors" />
+                </div>
+              </motion.a>
+            );
+          })}
         </motion.div>
       );
     };
@@ -3004,10 +3019,10 @@ const normalLinks = links.filter(link => !link.link_png_social);
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
           className="mt-5 pt-3 text-center"
         >
-          <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
+          <span className="text-[11px] tracking-[0.28em] uppercase text-white/65 font-semibold select-none">
             DEVELOPED BY OPORTUNITY
           </span>
-          <p className="mt-1.5 text-[10px] text-white/25 tracking-wide">
+          <p className="mt-1.5 text-[10px] text-white/45 tracking-wide">
             Sites, Linktrees, Catálogos Interativos, Músicas Autorais &amp; Jingles sob encomenda
           </p>
         </motion.footer>
