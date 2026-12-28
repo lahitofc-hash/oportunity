@@ -50,6 +50,7 @@ interface DigitalProject {
   titulo: string;
   desc: string;
   url: string;
+  categoria?: string;
   imagem?: string;
 }
 
@@ -673,6 +674,8 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
 // ============================================================
 // MODAL MUSICAL (EDITORIAL LIMPO + CARROSSEL 3D CIRCULAR NEON)
 // ============================================================
+// MODAL MUSICAL (CARROSSEL 3D ACIMA + FILTROS/BUSCA ABAIXO SEM RESSALTE)
+// ============================================================
 const CatalogModal = ({
   isOpen,
   onClose,
@@ -855,8 +858,8 @@ const CatalogModal = ({
             </button>
           </div>
 
-          {/* Serviços (lista editorial limpa — NÃO parece botão) */}
-          <div className="mb-7 pb-6 border-b border-cyan-500/15">
+          {/* Serviços */}
+          <div className="mb-6 pb-5 border-b border-cyan-500/15">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
               O que criamos
             </p>
@@ -876,38 +879,8 @@ const CatalogModal = ({
             </div>
           </div>
 
-          {/* Busca + filtros */}
-          <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
-            <div className="relative flex-1 max-w-sm">
-              <Icons.Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Buscar faixa, artista ou estilo..."
-                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2 pl-9 pr-4 text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-colors"
-              />
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {filters.map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`px-3.5 py-1.5 text-[11px] font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
-                    activeFilter === filter
-                      ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-semibold"
-                      : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {filter === "TODOS" ? "TODOS" : filter.toUpperCase()}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Cabeçalho intuitivo do Carrossel */}
-          <div className="flex items-center justify-between gap-2 mb-3">
+          {/* Cabeçalho do Carrossel (altura fixa) */}
+          <div className="flex items-center justify-between gap-2 mb-3 min-h-[34px]">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300 flex items-center gap-2">
               <Icons.Headphones size={12} /> Portfólio sonoro
               {total > 1 && (
@@ -917,207 +890,229 @@ const CatalogModal = ({
               )}
             </p>
 
-            {total > 1 && (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-mono text-cyan-200/80 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full mr-1">
-                  {String(safeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
-                </span>
-                <button
-                  type="button"
-                  onClick={prevTrackDeck}
-                  aria-label="Faixa anterior"
-                  className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Icons.ChevronUp size={16} />
-                </button>
-                <button
-                  type="button"
-                  onClick={nextTrackDeck}
-                  aria-label="Próxima faixa"
-                  className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Icons.ChevronDown size={16} />
-                </button>
-              </div>
-            )}
+            <div className={`flex items-center gap-1.5 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+              <span className="text-[11px] font-mono text-cyan-200/80 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full mr-1">
+                {String(safeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={prevTrackDeck}
+                aria-label="Faixa anterior"
+                className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <Icons.ChevronUp size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={nextTrackDeck}
+                aria-label="Próxima faixa"
+                className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <Icons.ChevronDown size={16} />
+              </button>
+            </div>
           </div>
 
-          {/* Carrossel 3D Circular Neon */}
+          {/* Carrossel 3D Circular Neon (altura fixa mesmo vazio -> ZERO ressalte) */}
           {total === 0 ? (
-            <div className="text-center py-12 rounded-2xl bg-slate-900/40 border border-white/10 mb-8">
-              <Icons.Music4 size={38} className="text-cyan-400/35 mx-auto mb-3" />
+            <div className="h-[220px] sm:h-[210px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
+              <Icons.Music4 size={34} className="text-cyan-400/35 mb-2.5" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
                 Chame no WhatsApp abaixo para ouvir referências do seu estilo!
               </p>
             </div>
           ) : (
-            <div className="mb-8">
-              <div
-                ref={deckRef}
-                className="relative h-[220px] sm:h-[210px] flex items-center justify-center select-none touch-none"
-                style={{ perspective: "1200px" }}
-              >
-                {filteredTracks.map((track, idx) => {
-                  let diff = idx - safeIndex;
-                  if (total > 2) {
-                    if (diff > total / 2) diff -= total;
-                    if (diff < -total / 2) diff += total;
-                  }
+            <div
+              ref={deckRef}
+              className="relative h-[220px] sm:h-[210px] flex items-center justify-center select-none touch-none"
+              style={{ perspective: "1200px" }}
+            >
+              {filteredTracks.map((track, idx) => {
+                let diff = idx - safeIndex;
+                if (total > 2) {
+                  if (diff > total / 2) diff -= total;
+                  if (diff < -total / 2) diff += total;
+                }
 
-                  const isFront = diff === 0;
-                  const abs = Math.abs(diff);
-                  const isCurrent = currentTrackId === track.id;
-                  const isActive = isCurrent && isPlaying;
-                  const originalIndex = tracks.findIndex((t) => t.id === track.id);
+                const isFront = diff === 0;
+                const abs = Math.abs(diff);
+                const isCurrent = currentTrackId === track.id;
+                const isActive = isCurrent && isPlaying;
+                const originalIndex = tracks.findIndex((t) => t.id === track.id);
 
-                  const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
-                  const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
-                  const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
-                  const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
-                  const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
+                const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
+                const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
+                const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
+                const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
+                const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
 
-                  return (
-                    <motion.div
-                      key={track.id}
-                      drag={isFront && total > 1 ? "y" : false}
-                      dragConstraints={{ top: 0, bottom: 0 }}
-                      dragElastic={0.22}
-                      onDragEnd={(_, info) => {
-                        if (info.offset.y < -30 || info.velocity.y < -300) nextTrackDeck();
-                        else if (info.offset.y > 30 || info.velocity.y > 300) prevTrackDeck();
-                      }}
-                      initial={false}
-                      animate={{ y: yOffset, scale, opacity, rotateX }}
-                      transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                      onClick={() => {
-                        if (!isFront) setActiveIndex(idx);
-                        else onPlayTrack(originalIndex);
-                      }}
-                      style={{
-                        zIndex,
-                        pointerEvents: abs <= 1 ? "auto" : "none",
-                        transformStyle: "preserve-3d",
-                      }}
-                      className={`absolute w-full rounded-2xl overflow-hidden border group cursor-pointer transition-colors ${
-                        isFront
-                          ? isActive
-                            ? "bg-gradient-to-r from-emerald-950/95 via-slate-900/95 to-cyan-950/95 border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
-                            : "bg-gradient-to-r from-cyan-950/95 via-slate-900/95 to-emerald-950/95 border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
-                          : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
-                      }`}
-                    >
-                      {/* Barra neon lateral */}
-                      <span
-                        className={`absolute left-0 top-0 bottom-0 w-1 ${
-                          isActive
-                            ? "bg-gradient-to-b from-emerald-300 to-cyan-400"
-                            : "bg-gradient-to-b from-cyan-400 to-emerald-400"
-                        } ${isFront ? "opacity-100" : "opacity-40"}`}
-                      />
+                return (
+                  <motion.div
+                    key={track.id}
+                    drag={isFront && total > 1 ? "y" : false}
+                    dragConstraints={{ top: 0, bottom: 0 }}
+                    dragElastic={0.22}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.y < -30 || info.velocity.y < -300) nextTrackDeck();
+                      else if (info.offset.y > 30 || info.velocity.y > 300) prevTrackDeck();
+                    }}
+                    initial={false}
+                    animate={{ y: yOffset, scale, opacity, rotateX }}
+                    transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                    onClick={() => {
+                      if (!isFront) setActiveIndex(idx);
+                      else onPlayTrack(originalIndex);
+                    }}
+                    style={{
+                      zIndex,
+                      pointerEvents: abs <= 1 ? "auto" : "none",
+                      transformStyle: "preserve-3d",
+                    }}
+                    className={`absolute w-full rounded-2xl overflow-hidden border group cursor-pointer transition-colors ${
+                      isFront
+                        ? isActive
+                          ? "bg-gradient-to-r from-emerald-950/95 via-slate-900/95 to-cyan-950/95 border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
+                          : "bg-gradient-to-r from-cyan-950/95 via-slate-900/95 to-emerald-950/95 border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                        : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
+                    }`}
+                  >
+                    <span
+                      className={`absolute left-0 top-0 bottom-0 w-1 ${
+                        isActive
+                          ? "bg-gradient-to-b from-emerald-300 to-cyan-400"
+                          : "bg-gradient-to-b from-cyan-400 to-emerald-400"
+                      } ${isFront ? "opacity-100" : "opacity-40"}`}
+                    />
 
-                      {/* Reflexo deslizante */}
-                      {isFront && (
-                        <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-cyan-200/10 to-transparent" />
-                      )}
+                    {isFront && (
+                      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-cyan-200/10 to-transparent" />
+                    )}
 
-                      <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5">
-                        {/* Número / Equalizer */}
-                        <div className="w-7 text-center shrink-0">
-                          {isActive ? (
-                            <div className="flex items-end justify-center gap-0.5 h-5">
-                              {[0, 1, 2].map((bar) => (
-                                <motion.span
-                                  key={bar}
-                                  animate={{ height: [4, 16, 6, 14, 4] }}
-                                  transition={{ duration: 0.75, repeat: Infinity, delay: bar * 0.14 }}
-                                  className="w-1 bg-emerald-300 rounded-full"
-                                />
-                              ))}
-                            </div>
-                          ) : (
-                            <span className="text-xs font-mono text-cyan-300/80">
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Capa */}
-                        {track.image ? (
-                          <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-white/15">
-                            <img
-                              src={track.image}
-                              alt={track.title}
-                              className="w-full h-full object-cover"
-                              draggable={false}
-                            />
+                    <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5">
+                      <div className="w-7 text-center shrink-0">
+                        {isActive ? (
+                          <div className="flex items-end justify-center gap-0.5 h-5">
+                            {[0, 1, 2].map((bar) => (
+                              <motion.span
+                                key={bar}
+                                animate={{ height: [4, 16, 6, 14, 4] }}
+                                transition={{ duration: 0.75, repeat: Infinity, delay: bar * 0.14 }}
+                                className="w-1 bg-emerald-300 rounded-full"
+                              />
+                            ))}
                           </div>
                         ) : (
-                          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/25 flex items-center justify-center shrink-0">
-                            <Icons.Music size={20} className="text-cyan-200" />
-                          </div>
-                        )}
-
-                        {/* Info */}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <h4 className={`text-base font-semibold truncate ${isActive ? "text-emerald-200" : "text-white"}`}>
-                              {track.title}
-                            </h4>
-                          </div>
-                          <p className="text-xs text-white/55 truncate mt-0.5">
-                            {track.artist}
-                            {track.genre ? ` • ${track.genre}` : ""}
-                          </p>
-                          <span className="inline-block text-[10px] font-medium text-cyan-300/80 mt-1.5">
-                            {isFront
-                              ? isActive
-                                ? "Tocando agora"
-                                : "Toque para ouvir amostra"
-                              : "Toque para trazer à frente"}
+                          <span className="text-xs font-mono text-cyan-300/80">
+                            {String(idx + 1).padStart(2, "0")}
                           </span>
-                        </div>
-
-                        {/* Botão Play */}
-                        <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                            isActive
-                              ? "bg-emerald-400 text-slate-950 shadow-[0_0_18px_rgba(52,211,153,0.5)]"
-                              : isFront
-                                ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
-                                : "bg-white/10 text-cyan-200"
-                          }`}
-                        >
-                          {isActive ? <Icons.Pause size={16} /> : <Icons.Play size={16} className="ml-0.5" />}
-                        </div>
+                        )}
                       </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
 
-              {total > 1 && (
-                <div className="flex flex-col items-center gap-2 mt-2">
-                  <div className="flex justify-center gap-1.5">
-                    {filteredTracks.map((t, idx) => (
-                      <button
-                        key={t.id || idx}
-                        type="button"
-                        aria-label={`Ir para faixa ${idx + 1}`}
-                        onClick={() => setActiveIndex(idx)}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          idx === safeIndex ? "w-6 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-cyan-300/60"
+                      {track.image ? (
+                        <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-white/15">
+                          <img
+                            src={track.image}
+                            alt={track.title}
+                            className="w-full h-full object-cover"
+                            draggable={false}
+                          />
+                        </div>
+                      ) : (
+                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/25 flex items-center justify-center shrink-0">
+                          <Icons.Music size={20} className="text-cyan-200" />
+                        </div>
+                      )}
+
+                      <div className="flex-1 min-w-0">
+                        <h4 className={`text-base font-semibold truncate ${isActive ? "text-emerald-200" : "text-white"}`}>
+                          {track.title}
+                        </h4>
+                        <p className="text-xs text-white/55 truncate mt-0.5">
+                          {track.artist}
+                          {track.genre ? ` • ${track.genre}` : ""}
+                        </p>
+                        <span className="inline-block text-[10px] font-medium text-cyan-300/80 mt-1.5">
+                          {isFront
+                            ? isActive
+                              ? "Tocando agora"
+                              : "Toque para ouvir amostra"
+                            : "Toque para trazer à frente"}
+                        </span>
+                      </div>
+
+                      <div
+                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                          isActive
+                            ? "bg-emerald-400 text-slate-950 shadow-[0_0_18px_rgba(52,211,153,0.5)]"
+                            : isFront
+                              ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
+                              : "bg-white/10 text-cyan-200"
                         }`}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[11px] text-cyan-200/60">
-                    +{total - 1} {total - 1 === 1 ? "outra opção" : "outras opções"} — gire ou clique nos pontos acima
-                  </span>
-                </div>
-              )}
+                      >
+                        {isActive ? <Icons.Pause size={16} /> : <Icons.Play size={16} className="ml-0.5" />}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           )}
+
+          {/* Pontinhos (altura fixa) */}
+          <div className="min-h-[44px] flex flex-col items-center justify-center gap-2 mt-2">
+            {total > 1 && (
+              <>
+                <div className="flex justify-center gap-1.5">
+                  {filteredTracks.map((t, idx) => (
+                    <button
+                      key={t.id || idx}
+                      type="button"
+                      aria-label={`Ir para faixa ${idx + 1}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === safeIndex ? "w-6 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-cyan-300/60"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[11px] text-cyan-200/60">
+                  +{total - 1} {total - 1 === 1 ? "outra opção" : "outras opções"} — gire ou clique nos pontos acima
+                </span>
+              </>
+            )}
+          </div>
+
+          {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
+          <div className="mt-4 mb-8 space-y-3">
+            <div className="flex flex-wrap gap-2">
+              {filters.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActiveFilter(filter)}
+                  className={`px-3.5 py-1.5 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeFilter === filter
+                      ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
+                      : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {filter === "TODOS" ? "TODOS" : filter.toUpperCase()}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative w-full">
+              <Icons.Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Buscar faixa, artista ou estilo..."
+                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-colors"
+              />
+            </div>
+          </div>
 
           {/* CTA final */}
           <div className="pt-6 border-t border-cyan-500/15">
@@ -1165,6 +1160,8 @@ const CatalogModal = ({
 };
 
 // ============================================================
+// MODAL DE SOLUÇÕES DIGITAIS (CARROSSEL 3D ACIMA + CLASSIFICAÇÃO ABAIXO)
+// ============================================================
 const DigitalCatalogModal = ({
   isOpen,
   onClose,
@@ -1179,14 +1176,16 @@ const DigitalCatalogModal = ({
   projetosSheet: DigitalProject[];
 }) => {
   const [copiado, setCopiado] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("TODOS");
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef(0);
 
-  const projetosPadrao: DigitalProject[] = [
+  const projetosPadrao: DigitalProject[] = useMemo(() => [
     {
       id: "default_1",
       tag: "Imobiliário • Solo",
+      categoria: "Imobiliário",
       titulo: "Site & Catálogo para Corretor",
       desc: "Catálogo filtrável com galeria de fotos, vídeo do YouTube embutido, SEO completo e WhatsApp direto.",
       url: "https://corretor-solo-whitelabel.vercel.app",
@@ -1194,6 +1193,7 @@ const DigitalCatalogModal = ({
     {
       id: "default_2",
       tag: "Hub Digital • Marca",
+      categoria: "Hub Digital",
       titulo: "OPORTUNITY — Vitrine & Bio",
       desc: "Hub minimalista em Next.js com gestão por planilha, player integrado, SEO e abertura instantânea.",
       url: "https://suaoportunity.vercel.app",
@@ -1201,23 +1201,48 @@ const DigitalCatalogModal = ({
     {
       id: "default_3",
       tag: "Música • Artista",
+      categoria: "Música",
       titulo: "L'A HIT — Linktree Musical",
       desc: "Página interativa para artistas com pré-save, contador regressivo, player de áudio e fundo animado.",
       url: "https://lahit-linktree.vercel.app",
     },
-  ];
+  ], []);
+
   const projetos = projetosSheet.length > 0 ? projetosSheet : projetosPadrao;
-  const total = projetos.length;
+
+  const categories = useMemo(() => {
+    const cats = new Set(
+      projetos
+        .map((p) => (p.categoria || p.tag?.split("•")[0] || "").trim())
+        .filter(Boolean)
+    );
+    return ["TODOS", ...Array.from(cats)];
+  }, [projetos]);
+
+  const filteredProjetos = useMemo(() => {
+    if (activeCategory === "TODOS") return projetos;
+    return projetos.filter(
+      (p) => (p.categoria || p.tag?.split("•")[0] || "").trim().toLowerCase() === activeCategory.toLowerCase()
+    );
+  }, [projetos, activeCategory]);
+
+  const total = filteredProjetos.length;
+  const safeIndex = total > 0 ? activeIndex % total : 0;
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [activeCategory]);
 
   const nextProjeto = useCallback(() => {
+    if (total <= 1) return;
     setActiveIndex((prev) => (prev + 1) % total);
   }, [total]);
 
   const prevProjeto = useCallback(() => {
+    if (total <= 1) return;
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Fechar com Voltar do navegador ou tecla Esc
   useEffect(() => {
     if (!isOpen) return;
     window.history.pushState({ digitalModalOpen: true }, "");
@@ -1235,7 +1260,6 @@ const DigitalCatalogModal = ({
     };
   }, [isOpen, onClose, nextProjeto, prevProjeto]);
 
-  // Roda do mouse gira os cards em circulo sem rolar a pagina
   useEffect(() => {
     if (!isOpen) return;
     const el = deckRef.current;
@@ -1295,7 +1319,7 @@ const DigitalCatalogModal = ({
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md overflow-y-auto"
     >
-      {/* Fundo arquitetônico sutil (grid + brilho prata no topo) */}
+      {/* Fundo arquitetônico sutil */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
@@ -1349,8 +1373,8 @@ const DigitalCatalogModal = ({
             </button>
           </div>
 
-          {/* O que entregamos (lista editorial compacta) */}
-          <div className="mb-7 pb-6 border-b border-white/10">
+          {/* O que entregamos */}
+          <div className="mb-6 pb-5 border-b border-white/10">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
               O que fazemos
             </p>
@@ -1370,162 +1394,147 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* Projetos em Carrossel 3D Circular (sem scroll) */}
-          <div className="mb-7">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45 flex items-center gap-2">
-                <Icons.Globe size={12} /> Projetos no ar
-                {total > 1 && (
-                  <span className="text-white/30 font-normal normal-case tracking-normal">
-                    • role ou arraste os cards
-                  </span>
-                )}
-              </p>
-
+          {/* Cabeçalho Carrossel 3D (altura fixa) */}
+          <div className="flex items-center justify-between gap-2 mb-3 min-h-[34px]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45 flex items-center gap-2">
+              <Icons.Globe size={12} /> Projetos no ar
               {total > 1 && (
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-mono text-white/45 mr-1">
-                    {String(activeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={prevProjeto}
-                    aria-label="Projeto anterior"
-                    className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
-                  >
-                    <Icons.ChevronUp size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextProjeto}
-                    aria-label="Próximo projeto"
-                    className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
-                  >
-                    <Icons.ChevronDown size={15} />
-                  </button>
-                </div>
+                <span className="text-white/30 font-normal normal-case tracking-normal">
+                  • role ou arraste os cards
+                </span>
               )}
+            </p>
+
+            <div className={`flex items-center gap-1.5 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+              <span className="text-[11px] font-mono text-white/60 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full mr-1">
+                {String(safeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={prevProjeto}
+                aria-label="Projeto anterior"
+                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+              >
+                <Icons.ChevronUp size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={nextProjeto}
+                aria-label="Próximo projeto"
+                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+              >
+                <Icons.ChevronDown size={16} />
+              </button>
             </div>
+          </div>
 
-            {/* Palco 3D Circular */}
-            <div
-              ref={deckRef}
-              className="relative h-[265px] sm:h-[250px] flex items-center justify-center select-none touch-none"
-              style={{ perspective: "1200px" }}
-            >
-              {projetos.map((proj, idx) => {
-                let diff = idx - activeIndex;
-                if (total > 2) {
-                  if (diff > total / 2) diff -= total;
-                  if (diff < -total / 2) diff += total;
-                }
+          {/* Palco 3D Circular */}
+          <div
+            ref={deckRef}
+            className="relative h-[265px] sm:h-[245px] flex items-center justify-center select-none touch-none"
+            style={{ perspective: "1200px" }}
+          >
+            {filteredProjetos.map((proj, idx) => {
+              let diff = idx - safeIndex;
+              if (total > 2) {
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+              }
 
-                const isFront = diff === 0;
-                const abs = Math.abs(diff);
+              const isFront = diff === 0;
+              const abs = Math.abs(diff);
 
-                // Posição em arco circular vertical (cards passam à frente uns dos outros)
-                const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
-                const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
-                const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
-                const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
-                const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
+              const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
+              const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
+              const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
+              const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
+              const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
 
-                return (
-                  <motion.div
-                    key={proj.id || proj.titulo}
-                    drag={isFront && total > 1 ? "y" : false}
-                    dragConstraints={{ top: 0, bottom: 0 }}
-                    dragElastic={0.22}
-                    onDragEnd={(_, info) => {
-                      if (info.offset.y < -30 || info.velocity.y < -300) nextProjeto();
-                      else if (info.offset.y > 30 || info.velocity.y > 300) prevProjeto();
-                    }}
-                    initial={false}
-                    animate={{
-                      y: yOffset,
-                      scale,
-                      opacity,
-                      rotateX,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 26,
-                    }}
-                    onClick={() => {
-                      if (!isFront) {
-                        setActiveIndex(idx);
-                      } else if (proj.url) {
-                        window.open(proj.url, "_blank", "noopener,noreferrer");
-                      }
-                    }}
-                    style={{
-                      zIndex,
-                      pointerEvents: abs <= 1 ? "auto" : "none",
-                      transformStyle: "preserve-3d",
-                    }}
-                    className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
-                      isFront
-                        ? "bg-neutral-950/95 border-white/35 hover:border-white/65 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
-                        : "bg-neutral-950/85 border-white/15 hover:border-white/30"
-                    }`}
-                  >
-                    <div className="flex flex-col sm:flex-row">
-                      {proj.imagem && (
-                        <div className="w-full sm:w-44 h-28 sm:h-auto shrink-0 border-b sm:border-b-0 sm:border-r border-white/10 overflow-hidden">
-                          <img
-                            src={proj.imagem}
-                            alt={proj.titulo}
-                            className="w-full h-full object-cover"
-                            draggable={false}
-                          />
-                        </div>
-                      )}
-                      <div className="p-5 flex-1 flex items-center justify-between gap-4">
-                        <div className="min-w-0">
-                          <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
-                            {proj.tag}
-                          </span>
-                          <h4 className="text-base font-semibold text-white truncate">{proj.titulo}</h4>
-                          {proj.desc && (
-                            <p className="text-xs text-white/55 mt-1 leading-relaxed line-clamp-2">
-                              {proj.desc}
-                            </p>
+              return (
+                <motion.div
+                  key={proj.id || proj.titulo}
+                  drag={isFront && total > 1 ? "y" : false}
+                  dragConstraints={{ top: 0, bottom: 0 }}
+                  dragElastic={0.22}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.y < -30 || info.velocity.y < -300) nextProjeto();
+                    else if (info.offset.y > 30 || info.velocity.y > 300) prevProjeto();
+                  }}
+                  initial={false}
+                  animate={{ y: yOffset, scale, opacity, rotateX }}
+                  transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                  onClick={() => {
+                    if (!isFront) setActiveIndex(idx);
+                    else if (proj.url) window.open(proj.url, "_blank", "noopener,noreferrer");
+                  }}
+                  style={{
+                    zIndex,
+                    pointerEvents: abs <= 1 ? "auto" : "none",
+                    transformStyle: "preserve-3d",
+                  }}
+                  className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
+                    isFront
+                      ? "bg-neutral-950/95 border-white/35 hover:border-white/65 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                      : "bg-neutral-950/85 border-white/15 hover:border-white/30"
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row">
+                    {proj.imagem && (
+                      <div className="w-full sm:w-44 h-28 sm:h-auto shrink-0 border-b sm:border-b-0 sm:border-r border-white/10 overflow-hidden">
+                        <img
+                          src={proj.imagem}
+                          alt={proj.titulo}
+                          className="w-full h-full object-cover"
+                          draggable={false}
+                        />
+                      </div>
+                    )}
+                    <div className="p-5 flex-1 flex items-center justify-between gap-4">
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
+                          {proj.tag}
+                        </span>
+                        <h4 className="text-base font-semibold text-white truncate">{proj.titulo}</h4>
+                        {proj.desc && (
+                          <p className="text-xs text-white/55 mt-1 leading-relaxed line-clamp-2">
+                            {proj.desc}
+                          </p>
+                        )}
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/80 mt-3">
+                          {isFront ? (
+                            <>Visitar projeto <Icons.ExternalLink size={12} /></>
+                          ) : (
+                            <>Toque para trazer à frente</>
                           )}
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/80 mt-3">
-                            {isFront ? (
-                              <>Visitar projeto <Icons.ExternalLink size={12} /></>
-                            ) : (
-                              <>Toque para trazer à frente</>
-                            )}
-                          </span>
-                        </div>
-                        <div
-                          className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                            isFront ? "bg-white text-black" : "bg-white/10 text-white/70"
-                          }`}
-                        >
-                          <Icons.ArrowUpRight size={16} />
-                        </div>
+                        </span>
+                      </div>
+                      <div
+                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                          isFront ? "bg-white text-black" : "bg-white/10 text-white/70"
+                        }`}
+                      >
+                        <Icons.ArrowUpRight size={16} />
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
 
-            {/* Indicadores intuitivos */}
+          {/* Pontinhos (altura fixa) */}
+          <div className="min-h-[44px] flex flex-col items-center justify-center gap-2 mt-2">
             {total > 1 && (
-              <div className="flex flex-col items-center gap-2 mt-3">
+              <>
                 <div className="flex justify-center gap-1.5">
-                  {projetos.map((proj, idx) => (
+                  {filteredProjetos.map((proj, idx) => (
                     <button
                       key={proj.id || idx}
                       type="button"
                       aria-label={`Ir para projeto ${idx + 1}`}
                       onClick={() => setActiveIndex(idx)}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        idx === activeIndex ? "w-6 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
+                        idx === safeIndex ? "w-6 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
                       }`}
                     />
                   ))}
@@ -1533,12 +1542,32 @@ const DigitalCatalogModal = ({
                 <span className="text-[11px] text-white/45">
                   +{total - 1} {total - 1 === 1 ? "outro projeto" : "outros projetos"} — gire ou clique nos pontos acima
                 </span>
-              </div>
+              </>
             )}
           </div>
 
-          {/* Ações de contato (BOTÕES REAIS) */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          {/* Classificação dos Projetos ABAIXO do Carrossel (sem ressalte!) */}
+          {categories.length > 2 && (
+            <div className="flex flex-wrap gap-2 mt-3 mb-7">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3.5 py-1.5 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeCategory === cat
+                      ? "bg-white text-black"
+                      : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
+                  }`}
+                >
+                  {cat.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Ações de contato */}
+          <div className="flex flex-col sm:flex-row gap-3 mt-4">
             <a
               href={linkWhatsapp}
               target="_blank"
@@ -2490,6 +2519,7 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
           .map((row: any, idx: number) => ({
             id: `proj_${idx}`,
             tag: (row.projeto_tag || "Projeto Digital").trim(),
+            categoria: (row.projeto_categoria || (row.projeto_tag || "").split("•")[0] || "Geral").trim(),
             titulo: row.projeto_titulo.trim(),
             desc: (row.projeto_desc || "").trim(),
             url: (row.projeto_url || "").trim(),

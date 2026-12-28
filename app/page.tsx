@@ -112,6 +112,7 @@ async function getInitialData() {
       .map((row: any, idx: number) => ({
         id: `proj_${idx}`,
         tag: (row.projeto_tag || "Projeto Digital").trim(),
+        categoria: (row.projeto_categoria || (row.projeto_tag || "").split("•")[0] || "Geral").trim(),
         titulo: row.projeto_titulo.trim(),
         desc: (row.projeto_desc || "").trim(),
         url: (row.projeto_url || "").trim(),
