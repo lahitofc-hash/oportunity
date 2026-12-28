@@ -683,11 +683,13 @@ const LoopFilterStrip = ({
   activeItem,
   onSelect,
   variant,
+  isLight = false,
 }: {
   items: string[];
   activeItem: string;
   onSelect: (item: string) => void;
   variant: "music" | "digital";
+  isLight?: boolean;
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [needsLoop, setNeedsLoop] = useState(false);
@@ -1224,12 +1226,16 @@ const DigitalCatalogModal = ({
   emailContato,
   whatsappNumero,
   projetosSheet,
+  isLight = false,
+  onToggleTheme,
 }: {
   isOpen: boolean;
   onClose: () => void;
   emailContato: string;
   whatsappNumero: string;
   projetosSheet: DigitalProject[];
+  isLight?: boolean;
+  onToggleTheme?: () => void;
 }) => {
   const [copiado, setCopiado] = useState(false);
   const [activeCategory, setActiveCategory] = useState("TODOS");
@@ -1374,14 +1380,14 @@ const DigitalCatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-40 bg-[#050608]/95 backdrop-blur-md overflow-y-auto"
+      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto transition-colors duration-300 ${isLight ? "bg-[#f3f4f6]/95" : "bg-[#050608]/95"}`}
     >
       {/* 1. Grade arquitetônica sutil (48x48 com fade radial) */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
+            isLight ? "linear-gradient(to right, rgba(15, 23, 42, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.07) 1px, transparent 1px)" : "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
           maskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 80%)",
           WebkitMaskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 80%)",
@@ -1397,7 +1403,7 @@ const DigitalCatalogModal = ({
             "--lx": "42%",
             "--ly": "26%",
             backgroundImage:
-              "linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px)",
+              isLight ? "linear-gradient(to right, rgba(15, 23, 42, 0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.28) 1px, transparent 1px)" : "linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
             maskImage: "radial-gradient(360px circle at var(--lx) var(--ly), black 0%, transparent 72%)",
             WebkitMaskImage: "radial-gradient(360px circle at var(--lx) var(--ly), black 0%, transparent 72%)",
@@ -1415,7 +1421,7 @@ const DigitalCatalogModal = ({
             "--ly": "26%",
             background:
               "radial-gradient(460px circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.18), rgba(226, 232, 240, 0.07) 40%, transparent 72%)",
-            mixBlendMode: "screen",
+            mixBlendMode: isLight ? "multiply" : "screen", opacity: isLight ? 0.55 : 1,
           } as React.CSSProperties
         }
       />
@@ -1454,13 +1460,13 @@ const DigitalCatalogModal = ({
         <div
           className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-4 sm:p-7 md:p-9 rounded-3xl"
           style={{
-            background: "rgba(11, 13, 18, 0.64)",
+            background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(24px) saturate(140%)",
             WebkitBackdropFilter: "blur(24px) saturate(140%)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
-            borderTop: "1px solid rgba(255, 245, 225, 0.32)",
-            borderLeft: "1px solid rgba(255, 245, 225, 0.22)",
-            boxShadow: "0 35px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+            border: isLight ? "1px solid rgba(15, 23, 42, 0.10)" : "1px solid rgba(255, 255, 255, 0.08)",
+            borderTop: isLight ? "1px solid rgba(255, 255, 255, 0.9)" : "1px solid rgba(255, 245, 225, 0.32)",
+            borderLeft: isLight ? "1px solid rgba(255, 255, 255, 0.8)" : "1px solid rgba(255, 245, 225, 0.22)",
+            boxShadow: isLight ? "0 28px 65px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9)" : "0 35px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
           }}
         >
           {/* Reflexo prismático sutil na borda oposta */}
@@ -1482,7 +1488,7 @@ const DigitalCatalogModal = ({
               {LOGO_DIGITAL ? (
                 <div className="w-32 sm:w-40 h-11 sm:h-12 flex items-center justify-center shrink-0">
                   <img
-                    src={LOGO_DIGITAL}
+                    src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
                     className="w-full h-auto select-none pointer-events-none"
                   />
@@ -1493,26 +1499,38 @@ const DigitalCatalogModal = ({
                 </div>
               )}
               <div>
-                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">Soluções Digitais</h2>
-                <p className="text-white/50 text-xs md:text-base text-white/75 mt-1">
+                <h2 className={`text-2xl md:text-3xl font-semibold tracking-tight ${isLight ? "text-neutral-950" : "text-white"}`}>Soluções Digitais</h2>
+                <p className={`text-xs md:text-base mt-1 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
                   Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
                 </p>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fechar"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-            >
-              <Icons.X size={20} className="text-white/80" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {onToggleTheme && (
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                >
+                  {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar"
+                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+              >
+                <Icons.X size={20} />
+              </button>
+            </div>
           </div>
 
           {/* O que entregamos */}
-          <div className="mb-3 pb-3 sm:mb-4 sm:pb-4 border-b border-white/15">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 mb-3">
+          <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
@@ -1520,10 +1538,10 @@ const DigitalCatalogModal = ({
                 const Icon = item.Icon;
                 return (
                   <div key={item.titulo} className="flex items-start gap-2.5 select-text">
-                    <Icon size={15} className="text-white/75 mt-0.5 shrink-0" />
+                    <Icon size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-neutral-800" : "text-white/75"}`} />
                     <div>
-                      <h3 className="text-xs md:text-base font-semibold text-white">{item.titulo}</h3>
-                      <p className="text-xs md:text-sm text-white/75 leading-relaxed mt-1">{item.desc}</p>
+                      <h3 className={`text-xs md:text-base font-semibold ${isLight ? "text-neutral-950" : "text-white"}`}>{item.titulo}</h3>
+                      <p className={`text-xs md:text-sm leading-relaxed mt-1 ${isLight ? "text-neutral-600" : "text-white/75"}`}>{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1533,7 +1551,7 @@ const DigitalCatalogModal = ({
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/70 flex items-center gap-2">
+            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-2 ${isLight ? "text-neutral-600" : "text-white/70"}`}>
               <Icons.Globe size={12} /> Projetos no ar
             </p>
 
@@ -1551,14 +1569,14 @@ const DigitalCatalogModal = ({
                   />
                 ))}
               </div>
-              <span className="text-[11px] font-mono text-white/60 bg-white/5 border border-white/15 px-2 py-0.5 rounded-full">
+              <span className={`text-[11px] font-mono border px-2 py-0.5 rounded-full ${isLight ? "text-neutral-700 bg-neutral-900/5 border-neutral-900/12" : "text-white/60 bg-white/5 border-white/15"}`}>
                 {String(safeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={prevProjeto}
                 aria-label="Projeto anterior"
-                className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/15 text-neutral-700 hover:text-black" : "bg-white/5 hover:bg-white/15 border-white/15 text-white/75 hover:text-white"}`}
               >
                 <Icons.ChevronUp size={15} />
               </button>
@@ -1566,7 +1584,7 @@ const DigitalCatalogModal = ({
                 type="button"
                 onClick={nextProjeto}
                 aria-label="Próximo projeto"
-                className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/15 text-neutral-700 hover:text-black" : "bg-white/5 hover:bg-white/15 border-white/15 text-white/75 hover:text-white"}`}
               >
                 <Icons.ChevronDown size={15} />
               </button>
@@ -1629,7 +1647,7 @@ const DigitalCatalogModal = ({
                     className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
                       isFront
                         ? "bg-[#060608] border-white/55 hover:border-white/80 shadow-[0_24px_60px_rgba(0,0,0,1)]"
-                        : "bg-neutral-900 border-white/30 hover:border-white/55"
+                        : isLight ? "bg-neutral-100 border-neutral-900/15 hover:border-neutral-900/35" : "bg-neutral-900 border-white/30 hover:border-white/55"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row">
@@ -1645,16 +1663,16 @@ const DigitalCatalogModal = ({
                       )}
                       <div className="p-5 flex-1 flex items-center justify-between gap-4">
                         <div className="min-w-0">
-                          <span className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-white/60 block mb-1">
+                          <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-widest block mb-1 ${isLight ? "text-neutral-500" : "text-white/60"}`}>
                             {proj.tag}
                           </span>
-                          <h4 className="text-base md:text-xl font-semibold text-white truncate">{proj.titulo}</h4>
+                          <h4 className={`text-base md:text-xl font-semibold truncate ${isLight ? "text-neutral-950" : "text-white"}`}>{proj.titulo}</h4>
                           {proj.desc && (
-                            <p className="text-xs md:text-sm text-white/75 mt-1 leading-relaxed line-clamp-2">
+                            <p className={`text-xs md:text-sm mt-1 leading-relaxed line-clamp-2 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
                               {proj.desc}
                             </p>
                           )}
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/80 mt-3">
+                          <span className={`inline-flex items-center gap-1 text-[11px] font-medium mt-3 ${isLight ? "text-neutral-700" : "text-white/80"}`}>
                             {isFront ? (
                               <>Visitar projeto <Icons.ExternalLink size={12} /></>
                             ) : (
@@ -1664,7 +1682,7 @@ const DigitalCatalogModal = ({
                         </div>
                         <div
                           className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                            isFront ? "bg-white text-black" : "bg-white/10 text-white/70"
+                            isLight ? (isFront ? "bg-neutral-950 text-white" : "bg-neutral-900/10 text-neutral-700") : (isFront ? "bg-white text-black" : "bg-white/10 text-white/70")
                           }`}
                         >
                           <Icons.ArrowUpRight size={16} />
@@ -1684,18 +1702,18 @@ const DigitalCatalogModal = ({
                 items={categories}
                 activeItem={activeCategory}
                 onSelect={setActiveCategory}
-                variant="digital"
+                variant="digital" isLight={isLight}
               />
             </div>
           )}
 
           {/* CTA único e direto */}
-          <div className="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-white/15">
+          <div className={`mt-3 pt-3 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <a
               href={linkWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3 rounded-2xl transition-colors"
+              className={`w-full inline-flex items-center justify-center gap-2 font-bold text-sm px-6 py-3 rounded-2xl transition-colors ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
             >
               <Icons.MessageCircle size={17} />
               <span>Solicitar orçamento no WhatsApp</span>
@@ -2110,7 +2128,7 @@ const LoadingSpinner = () => (
 // ============================================================
 // COMPONENTE DO CARD DE EMAIL (MESMO ESTILO DOS CARDS 3D)
 // ============================================================
-const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontFamily, fontSize, getIcon }: any) => {
+const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontFamily, fontSize, getIcon, isLight = false }: any) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -2134,12 +2152,12 @@ const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontF
     >
       <div className="relative p-4 rounded-2xl transition-all duration-500 overflow-hidden"
 style={{
-  background: "rgba(255, 255, 255, 0.02)",
+  background: isLight ? "#ffffff" : "rgba(255, 255, 255, 0.02)",
   backdropFilter: "blur(20px)",
-  borderColor: "rgba(255,255,255,0.15)",
+  borderColor: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255,255,255,0.15)",
   borderWidth: "1px",
   borderStyle: "solid",
-  boxShadow: "none",
+  boxShadow: isLight ? "0 4px 14px rgba(15, 23, 42, 0.05)" : "none",
   transition: "all 0.3s ease",
   minHeight: "56px",
 }}
@@ -2158,7 +2176,7 @@ style={{
             {/* Ícone */}
             <motion.div whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.15 }} transition={{ duration: 0.5 }} className="relative">
               <div className="transition-all duration-300 group-hover:scale-110"
-                style={{ color: themeColor, filter: `drop-shadow(0 0 8px ${themeColor}40)` }}>
+                style={{ color: isLight ? "#171717" : themeColor }}>
                 {getIcon(link.icon)}
               </div>
               <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -2167,7 +2185,7 @@ style={{
 
             {/* Label */}
             <div>
-<span className={`${fontSize} font-medium tracking-wide text-white/90 group-hover:text-white transition-colors duration-300`}>
+<span className={`${fontSize} font-medium tracking-wide transition-colors duration-300 ${isLight ? "text-neutral-900 group-hover:text-black" : "text-white/90 group-hover:text-white"}`}>
                           {link.label}
                         </span>
             </div>
@@ -2175,7 +2193,7 @@ style={{
 
           {/* E-mail + Botão Copiar */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-white/30 font-mono group-hover:text-white/50 transition-colors duration-300">
+            <span className={`text-xs font-mono transition-colors duration-300 ${isLight ? "text-neutral-500 group-hover:text-neutral-800" : "text-white/30 group-hover:text-white/50"}`}>
               {link.url.replace("mailto:", "")}
             </span>
             <motion.div whileTap={{ scale: 0.8 }} className="cursor-pointer flex-shrink-0">
@@ -2191,7 +2209,7 @@ style={{
               ) : (
                 <Icons.Copy 
                   size={16} 
-                  className="text-white/20 group-hover:text-white/60 transition-colors" 
+                  className={isLight ? "text-neutral-400 group-hover:text-neutral-800 transition-colors" : "text-white/20 group-hover:text-white/60 transition-colors"} 
                 />
               )}
             </motion.div>
@@ -2226,7 +2244,7 @@ const useFavicon = (url: string) => {
 // ============================================================
 // CARD EXPANSÍVEL — STORYTELLING OPORTUNITY
 // ============================================================
-const StorytellingCard = () => {
+const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -2237,15 +2255,15 @@ const StorytellingCard = () => {
       className="w-full mt-1"
     >
       <div className="flex items-center gap-2 px-1 mb-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
-        <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">
+        <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-400" : "bg-white/25"}`} />
+        <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/40"}`}>
           Nossa Essência
         </span>
-        <div className="flex-1 h-px bg-white/10" />
+        <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
       </div>
 
       <div
-        className="w-full rounded-2xl bg-white/[0.02] border border-white/15 hover:border-white/30 overflow-hidden transition-colors"
+        className={`w-full rounded-2xl border overflow-hidden transition-colors ${isLight ? "bg-white border-neutral-900/12 hover:border-neutral-900/30 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] border-white/15 hover:border-white/30"}`}
         style={{ backdropFilter: "blur(20px)" }}
       >
         <button
@@ -2254,14 +2272,14 @@ const StorytellingCard = () => {
           aria-expanded={open}
           className="w-full px-4 py-3 flex items-center justify-center gap-2.5 text-center cursor-pointer group"
         >
-          <Icons.DoorOpen size={16} className="text-white/75 group-hover:text-white transition-colors shrink-0" />
-          <span className="text-sm font-medium tracking-wide text-white/90 group-hover:text-white">
+          <Icons.DoorOpen size={16} className={`transition-colors shrink-0 ${isLight ? "text-neutral-700 group-hover:text-black" : "text-white/75 group-hover:text-white"}`} />
+          <span className={`text-sm font-medium tracking-wide ${isLight ? "text-neutral-900 group-hover:text-black" : "text-white/90 group-hover:text-white"}`}>
             Por trás do nome OPORTUNITY
           </span>
           <motion.div
             animate={{ rotate: open ? 180 : 0 }}
             transition={{ duration: 0.25 }}
-            className="text-white/50 group-hover:text-white shrink-0"
+            className={`shrink-0 ${isLight ? "text-neutral-500 group-hover:text-black" : "text-white/50 group-hover:text-white"}`}
           >
             <Icons.ChevronDown size={16} />
           </motion.div>
@@ -2269,34 +2287,34 @@ const StorytellingCard = () => {
 
         <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`} aria-hidden={!open}>
           <div className="overflow-hidden">
-              <div className="px-5 pb-5 pt-2 border-t border-white/10 space-y-4 text-xs leading-relaxed text-white/65">
+              <div className={`px-5 pb-5 pt-2 border-t space-y-4 text-xs leading-relaxed ${isLight ? "border-neutral-900/10 text-neutral-600" : "border-white/10 text-white/65"}`}>
                 <div className="flex items-start gap-3">
-                  <Icons.Compass size={15} className="text-white/75 mt-0.5 shrink-0" />
+                  <Icons.Compass size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-neutral-700" : "text-white/75"}`} />
                   <p>
-                    <strong className="text-white font-semibold">Do latim <em>ob portus</em>:</strong>{" "}
-                    significa <em>“diante do porto”</em>. Na antiguidade, oportunidade era o vento favorável que guiava o navio ao destino seguro. Por isso o <strong className="text-white">P</strong> da nossa marca é uma porta aberta — o caminho entre uma ideia e o resultado.
+                    <strong className={isLight ? "text-neutral-950 font-semibold" : "text-white font-semibold"}>Do latim <em>ob portus</em>:</strong>{" "}
+                    significa <em>“diante do porto”</em>. Na antiguidade, oportunidade era o vento favorável que guiava o navio ao destino seguro. Por isso o <strong className={isLight ? "text-neutral-950" : "text-white"}>P</strong> da nossa marca é uma porta aberta — o caminho entre uma ideia e o resultado.
                   </p>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Icons.Sparkles size={15} className="text-white/75 mt-0.5 shrink-0" />
+                  <Icons.Sparkles size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-neutral-700" : "text-white/75"}`} />
                   <p>
-                    <strong className="text-white font-semibold">Em cada projeto:</strong>{" "}
+                    <strong className={isLight ? "text-neutral-950 font-semibold" : "text-white font-semibold"}>Em cada projeto:</strong>{" "}
                     seja um site, um catálogo ou uma música autoral sob encomenda, criamos ferramentas que abrem portas reais — mais clientes, mais conexão e identidade própria.
                   </p>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Icons.Rocket size={15} className="text-white/75 mt-0.5 shrink-0" />
+                  <Icons.Rocket size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-neutral-700" : "text-white/75"}`} />
                   <p>
-                    <strong className="text-white font-semibold">Além do esperado:</strong>{" "}
-                    inspiração também na sonda <em>Opportunity</em> da NASA em Marte — projetada para 90 dias, superou todos os limites e operou por quase <strong className="text-white">15 anos</strong>. Resiliência, precisão e engenharia.
+                    <strong className={isLight ? "text-neutral-950 font-semibold" : "text-white font-semibold"}>Além do esperado:</strong>{" "}
+                    inspiração também na sonda <em>Opportunity</em> da NASA em Marte — projetada para 90 dias, superou todos os limites e operou por quase <strong className={isLight ? "text-neutral-950" : "text-white"}>15 anos</strong>. Resiliência, precisão e engenharia.
                   </p>
                 </div>
 
-                <p className="pt-2 border-t border-white/10 text-[11px] italic text-white/45 text-center">
+                <p className={`pt-2 border-t text-[11px] italic text-center ${isLight ? "border-neutral-900/10 text-neutral-500" : "border-white/10 text-white/45"}`}>
                   Do papel ao palco, da ideia à tela.
-                  <span className="block not-italic mt-1 text-[10px] text-white/40">
+                  <span className={`block not-italic mt-1 text-[10px] ${isLight ? "text-neutral-500" : "text-white/40"}`}>
                     Sites, Linktrees, Catálogos Interativos, Músicas Autorais &amp; Jingles sob encomenda
                   </span>
                 </p>
@@ -2353,6 +2371,23 @@ export default function HomeClient({ initialData }: { initialData?: any }) {
   const [logoTamanho, setLogoTamanho] = useState(initialData?.logoTamanho || "h-20");
   const [showCatalog, setShowCatalog] = useState(false);
   const [showDigitalCatalog, setShowDigitalCatalog] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const isLight = theme === "light";
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("oportunity_theme");
+      if (saved === "light" || saved === "dark") setTheme(saved);
+    } catch {}
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      try { localStorage.setItem("oportunity_theme", next); } catch {}
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -2702,9 +2737,22 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
 const normalLinks = links.filter(link => !link.link_png_social);
 
   return (
-    <div className="min-h-screen relative text-white bg-black">
+    <div className={`min-h-screen relative transition-colors duration-300 ${isLight ? "text-neutral-900 bg-[#f5f6f8]" : "text-white bg-black"}`}>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+        title={isLight ? "Modo noturno" : "Modo claro"}
+        className={`fixed top-4 right-4 z-30 w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer backdrop-blur-md ${
+          isLight
+            ? "bg-white/85 hover:bg-white text-neutral-800 border-neutral-900/15 shadow-sm"
+            : "bg-white/10 hover:bg-white/20 text-white/85 border-white/15"
+        }`}
+      >
+        {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+      </button>
       {/* Fundo preto neutro na Home (ondas azuis movidas para o modal musical) */}
-      <div className="fixed inset-0 pointer-events-none bg-black -z-10" />
+      <div className={`fixed inset-0 pointer-events-none -z-10 transition-colors duration-300 ${isLight ? "bg-[#f5f6f8]" : "bg-black"}`} />
       <div
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
@@ -2743,8 +2791,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
         {/* Bio */}
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-3.5">
-{config.bio && <p className="text-sm tracking-wide" style={{ color: config.cor_bio || themeColor }}>{config.bio}</p>}          {config.slogan && (
-<p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: config.cor_slogan || themeColor }}>{config.slogan}</p>          )}
+{config.bio && <p className="text-sm tracking-wide" style={{ color: isLight ? "#171717" : (config.cor_bio || themeColor) }}>{config.bio}</p>}          {config.slogan && (
+<p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: isLight ? "#525252" : (config.cor_slogan || themeColor) }}>{config.slogan}</p>          )}
         </motion.div>
 
 {/* SEÇÕES NA ORDEM DA PLANILHA */}
@@ -2772,11 +2820,11 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+            <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-500" : "bg-white/60"}`} />
+            <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/45"}`}>
               Música &amp; Composições
             </span>
-            <div className="flex-1 h-px bg-white/10" />
+            <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
           </div>
           {musicLinks.map((link, index) => {
             const isHighlight = link.highlight === true;
@@ -2800,28 +2848,26 @@ const normalLinks = links.filter(link => !link.link_png_social);
               >
                 <div
                   className={`relative p-3.5 rounded-2xl transition-all duration-300 overflow-hidden border ${
-                    isHighlight || isCatalog
-                      ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50"
-                      : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"
+                    isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/15 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : (isHighlight || isCatalog ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35")
                   }`}
                   style={{ backdropFilter: "blur(20px)" }}
                 >
                   <div className="relative z-10 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="text-white/80 group-hover:text-white transition-all duration-300 group-hover:scale-110">
+                      <div className={`transition-all duration-300 group-hover:scale-110 ${isLight ? "text-neutral-800 group-hover:text-black" : "text-white/80 group-hover:text-white"}`}>
                         {getIcon(link.icon, "currentColor")}
                       </div>
                       <div>
-                        <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block">
+                        <span className={`text-base font-medium tracking-wide transition-colors block ${isLight ? "text-neutral-900 group-hover:text-black" : "text-white/95 group-hover:text-white"}`}>
                           {isCatalog ? "Música Autoral & Jingles" : link.label}
                         </span>
                         {isCatalog && (
-                          <span className="text-xs text-white/65 block">Composições e Jingles sob medida</span>
+                          <span className={`text-xs block ${isLight ? "text-neutral-600" : "text-white/65"}`}>Composições e Jingles sob medida</span>
                         )}
                       </div>
                     </div>
-                    {!isCatalog && !isComingSoon && <Icons.ArrowUpRight size={18} className="text-white/35 group-hover:text-white transition-colors" />}
-                    {isCatalog && <Icons.Music4 size={18} className="text-white/45 group-hover:text-white transition-colors" />}
+                    {!isCatalog && !isComingSoon && <Icons.ArrowUpRight size={18} className={`transition-colors ${isLight ? "text-neutral-400 group-hover:text-black" : "text-white/35 group-hover:text-white"}`} />}
+                    {isCatalog && <Icons.Music4 size={18} className={`transition-colors ${isLight ? "text-neutral-500 group-hover:text-black" : "text-white/45 group-hover:text-white"}`} />}
                     {isComingSoon && <Icons.Lock size={16} className="text-white/20" />}
                   </div>
                   {isNew && !isHighlight && (
@@ -2845,11 +2891,11 @@ const normalLinks = links.filter(link => !link.link_png_social);
         style={{ marginBottom: margem }}
       >
         <div className="flex items-center gap-2 px-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+          <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-900" : "bg-white"}`} />
+          <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/45"}`}>
             Soluções Digitais
           </span>
-          <div className="flex-1 h-px bg-white/10" />
+          <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
         </div>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -2862,7 +2908,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
         >
           <div
-            className="relative p-3.5 rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.06] hover:bg-white/[0.10] border border-white/30 hover:border-white/60"
+            className={`relative p-3.5 rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60"}`}
             style={{
               backdropFilter: "blur(20px)",
               boxShadow: "0 0 24px rgba(255,255,255,0.06)",
@@ -2870,15 +2916,15 @@ const normalLinks = links.filter(link => !link.link_png_social);
           >
             <div className="relative z-10 flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="text-white">
+                <div className={isLight ? "text-neutral-900" : "text-white"}>
                   <Icons.Code2 size={18} />
                 </div>
                 <div>
-                  <span className="text-base font-semibold tracking-wide text-white block">Soluções Digitais</span>
-                  <span className="text-xs text-white/70 block">Sites, Linktrees &amp; Catálogos sob medida</span>
+                  <span className={`text-base font-semibold tracking-wide block ${isLight ? "text-neutral-950" : "text-white"}`}>Soluções Digitais</span>
+                  <span className={`text-xs block ${isLight ? "text-neutral-600" : "text-white/70"}`}>Sites, Linktrees &amp; Catálogos sob medida</span>
                 </div>
               </div>
-              <Icons.Layers size={18} className="text-white/60 group-hover:text-white transition-colors" />
+              <Icons.Layers size={18} className={`transition-colors ${isLight ? "text-neutral-500 group-hover:text-black" : "text-white/60 group-hover:text-white"}`} />
             </div>
           </div>
         </motion.div>
@@ -2897,11 +2943,11 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/30" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/65">
+            <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-400" : "bg-white/30"}`} />
+            <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               Contato
             </span>
-            <div className="flex-1 h-px bg-white/10" />
+            <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
           </div>
 
           {contactLinks.map((link, index) => {
@@ -2933,15 +2979,15 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative group block p-4 rounded-2xl transition-colors duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
+                className={`relative group block p-4 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"}`}
                 style={{ backdropFilter: "blur(20px)" }}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="text-white/80 group-hover:text-white transition-colors">
+                    <div className={`transition-colors ${isLight ? "text-neutral-800 group-hover:text-black" : "text-white/80 group-hover:text-white"}`}>
                       {getIcon(iconName, "currentColor", 18)}
                     </div>
-                    <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white">
+                    <span className={`text-base font-medium tracking-wide ${isLight ? "text-neutral-900 group-hover:text-black" : "text-white/95 group-hover:text-white"}`}>
                       {isWhatsappLink(link) ? "WhatsApp" : link.label}
                     </span>
                   </div>
@@ -3047,7 +3093,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
   })()
 )}
 
-        <StorytellingCard />
+        <StorytellingCard isLight={isLight} />
 
         <motion.footer
           initial={{ opacity: 0 }}
@@ -3055,7 +3101,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
           className="mt-4 pt-2 text-center"
         >
-          <span className="text-[10px] tracking-[0.28em] uppercase text-white/40 font-medium select-none">
+          <span className={`text-[10px] tracking-[0.28em] uppercase font-medium select-none ${isLight ? "text-neutral-500" : "text-white/40"}`}>
             DEVELOPED BY OPORTUNITY
           </span>
         </motion.footer>
@@ -3114,6 +3160,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
             emailContato={(links.find((l) => l.url?.startsWith("mailto:"))?.url || "").replace(/^mailto:/i, "").trim()}
             whatsappNumero={((links.find((l) => /wa\.me\/\d+/i.test(l.url || ""))?.url || "").match(/wa\.me\/(\d+)/i) || [])[1] || WHATSAPP_DIGITAL}
           projetosSheet={digitalProjects}
+        isLight={isLight}
+        onToggleTheme={toggleTheme}
         />
         )}
       </AnimatePresence>
