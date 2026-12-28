@@ -1014,6 +1014,8 @@ const CatalogModal = ({
 };
 
 // ============================================================
+// MODAL DE SOLUÇÕES DIGITAIS (CARROSSEL 3D CIRCULAR SEM SCROLL)
+// ============================================================
 const DigitalCatalogModal = ({
   isOpen,
   onClose,
@@ -1028,14 +1030,82 @@ const DigitalCatalogModal = ({
   projetosSheet: DigitalProject[];
 }) => {
   const [copiado, setCopiado] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const deckRef = useRef<HTMLDivElement | null>(null);
+  const lastWheelRef = useRef(0);
 
+  const projetosPadrao: DigitalProject[] = [
+    {
+      id: "default_1",
+      tag: "Imobiliário • Solo",
+      titulo: "Site & Catálogo para Corretor",
+      desc: "Catálogo filtrável com galeria de fotos, vídeo do YouTube embutido, SEO completo e WhatsApp direto.",
+      url: "https://corretor-solo-whitelabel.vercel.app",
+    },
+    {
+      id: "default_2",
+      tag: "Hub Digital • Marca",
+      titulo: "OPORTUNITY — Vitrine & Bio",
+      desc: "Hub minimalista em Next.js com gestão por planilha, player integrado, SEO e abertura instantânea.",
+      url: "https://suaoportunity.vercel.app",
+    },
+    {
+      id: "default_3",
+      tag: "Música • Artista",
+      titulo: "L'A HIT — Linktree Musical",
+      desc: "Página interativa para artistas com pré-save, contador regressivo, player de áudio e fundo animado.",
+      url: "https://lahit-linktree.vercel.app",
+    },
+  ];
+  const projetos = projetosSheet.length > 0 ? projetosSheet : projetosPadrao;
+  const total = projetos.length;
+
+  const nextProjeto = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const prevProjeto = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
+  // Fechar com Voltar do navegador ou tecla Esc
   useEffect(() => {
     if (!isOpen) return;
     window.history.pushState({ digitalModalOpen: true }, "");
     const handlePopState = () => onClose();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowDown") nextProjeto();
+      if (e.key === "ArrowUp") prevProjeto();
+    };
     window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, [isOpen, onClose]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose, nextProjeto, prevProjeto]);
+
+  // Roda do mouse gira os cards em circulo sem rolar a pagina
+  useEffect(() => {
+    if (!isOpen) return;
+    const el = deckRef.current;
+    if (!el || total <= 1) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 4) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const now = Date.now();
+      if (now - lastWheelRef.current < 240) return;
+      lastWheelRef.current = now;
+      if (e.deltaY > 0) nextProjeto();
+      else prevProjeto();
+    };
+
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, [isOpen, total, nextProjeto, prevProjeto]);
 
   if (!isOpen) return null;
 
@@ -1069,24 +1139,12 @@ const DigitalCatalogModal = ({
     },
   ];
 
-  const projetosPadrao: DigitalProject[] = [
-    {
-      id: "default_1",
-      tag: "Imobiliário • Solo",
-      titulo: "Site & Catálogo para Corretor",
-      desc: "Catálogo filtrável com galeria de fotos, vídeo do YouTube embutido, SEO completo e WhatsApp direto em cada imóvel.",
-      url: "https://corretor-solo-whitelabel.vercel.app",
-    },
-  ];
-  const projetos = projetosSheet.length > 0 ? projetosSheet : projetosPadrao;
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md overflow-y-auto"
-      onClick={onClose}
     >
       {/* Fundo arquitetônico sutil (grid + brilho prata no topo) */}
       <div
@@ -1105,13 +1163,14 @@ const DigitalCatalogModal = ({
           background: "radial-gradient(ellipse 65% 38% at 50% 0%, rgba(255,255,255,0.09), transparent 70%)",
         }}
       />
-      <div className="relative z-10 min-h-screen px-6 py-8 pb-24">
-        <div className="max-w-2xl mx-auto" onClick={(e) => e.stopPropagation()}>
+
+      <div className="relative z-10 min-h-screen px-6 py-7 pb-16 flex flex-col justify-center">
+        <div className="max-w-2xl w-full mx-auto">
           {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-4 mb-8">
+          <div className="flex justify-between items-start gap-4 mb-6">
             <div className="flex items-center gap-4">
               {LOGO_DIGITAL ? (
-                <div className="w-28 h-12 flex items-center justify-center shrink-0">
+                <div className="w-24 h-10 flex items-center justify-center shrink-0">
                   <img
                     src={LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -1125,35 +1184,36 @@ const DigitalCatalogModal = ({
               )}
               <div>
                 <h2 className="text-2xl font-semibold tracking-tight text-white">Soluções Digitais</h2>
-                <p className="text-white/50 text-sm mt-0.5">
+                <p className="text-white/50 text-xs sm:text-sm mt-0.5">
                   Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
                 </p>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
               aria-label="Fechar"
-              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center transition-all shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
-              <Icons.X size={20} className="text-white/70" />
+              <Icons.X size={20} className="text-white/80" />
             </button>
           </div>
 
-          {/* O que entregamos (lista editorial limpa — NÃO parece botão) */}
-          <div className="mb-10 pb-8 border-b border-white/10">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-5">
+          {/* O que entregamos (lista editorial compacta) */}
+          <div className="mb-7 pb-6 border-b border-white/10">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
               O que fazemos
             </p>
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {solucoes.map((item) => {
                 const Icon = item.Icon;
                 return (
-                  <div key={item.titulo} className="flex items-start gap-3.5 select-text">
-                    <Icon size={17} className="text-white/75 mt-0.5 shrink-0" />
+                  <div key={item.titulo} className="flex items-start gap-2.5 select-text">
+                    <Icon size={15} className="text-white/75 mt-0.5 shrink-0" />
                     <div>
-                      <h3 className="text-sm font-semibold text-white">{item.titulo}</h3>
-                      <p className="text-xs text-white/50 leading-relaxed mt-0.5">{item.desc}</p>
+                      <h3 className="text-xs font-semibold text-white">{item.titulo}</h3>
+                      <p className="text-[11px] text-white/50 leading-relaxed mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1161,49 +1221,166 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* Projetos publicados (BOTÕES/LINKS REAIS) */}
-          <div className="mb-10">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-4 flex items-center gap-2">
-              <Icons.Globe size={12} /> Projetos no ar
-            </p>
-            <div className="space-y-3">
-              {projetos.map((proj) => (
-                <a
-                  key={proj.id || proj.titulo}
-                  href={proj.url || "#"}
-                  target={proj.url ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="group block rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-white/45 overflow-hidden transition-all"
-                >
-                  {proj.imagem && (
-                    <div className="w-full h-40 overflow-hidden border-b border-white/10">
-                      <img
-                        src={proj.imagem}
-                        alt={proj.titulo}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  )}
-                  <div className="p-5 flex items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
-                        {proj.tag}
-                      </span>
-                      <h4 className="text-base font-semibold text-white">{proj.titulo}</h4>
-                      {proj.desc && (
-                        <p className="text-xs text-white/50 mt-1 leading-relaxed">{proj.desc}</p>
-                      )}
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/75 group-hover:text-white mt-3">
-                        Visitar projeto <Icons.ExternalLink size={12} />
-                      </span>
-                    </div>
-                    <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-white group-hover:text-black flex items-center justify-center shrink-0 transition-all">
-                      <Icons.ArrowUpRight size={16} />
-                    </div>
-                  </div>
-                </a>
-              ))}
+          {/* Projetos em Carrossel 3D Circular (sem scroll) */}
+          <div className="mb-7">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45 flex items-center gap-2">
+                <Icons.Globe size={12} /> Projetos no ar
+                {total > 1 && (
+                  <span className="text-white/30 font-normal normal-case tracking-normal">
+                    • role ou arraste os cards
+                  </span>
+                )}
+              </p>
+
+              {total > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-mono text-white/45 mr-1">
+                    {String(activeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={prevProjeto}
+                    aria-label="Projeto anterior"
+                    className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Icons.ChevronUp size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextProjeto}
+                    aria-label="Próximo projeto"
+                    className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
+                  >
+                    <Icons.ChevronDown size={15} />
+                  </button>
+                </div>
+              )}
             </div>
+
+            {/* Palco 3D Circular */}
+            <div
+              ref={deckRef}
+              className="relative h-[265px] sm:h-[250px] flex items-center justify-center select-none touch-none"
+              style={{ perspective: "1200px" }}
+            >
+              {projetos.map((proj, idx) => {
+                let diff = idx - activeIndex;
+                if (total > 2) {
+                  if (diff > total / 2) diff -= total;
+                  if (diff < -total / 2) diff += total;
+                }
+
+                const isFront = diff === 0;
+                const abs = Math.abs(diff);
+
+                // Posição em arco circular vertical (cards passam à frente uns dos outros)
+                const yOffset = total === 2 && diff !== 0 ? 44 : diff * 46;
+                const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
+                const opacity = isFront ? 1 : abs === 1 ? 0.48 : 0;
+                const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
+                const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
+
+                return (
+                  <motion.div
+                    key={proj.id || proj.titulo}
+                    drag={isFront && total > 1 ? "y" : false}
+                    dragConstraints={{ top: 0, bottom: 0 }}
+                    dragElastic={0.22}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.y < -30 || info.velocity.y < -300) nextProjeto();
+                      else if (info.offset.y > 30 || info.velocity.y > 300) prevProjeto();
+                    }}
+                    initial={false}
+                    animate={{
+                      y: yOffset,
+                      scale,
+                      opacity,
+                      rotateX,
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 260,
+                      damping: 26,
+                    }}
+                    onClick={() => {
+                      if (!isFront) {
+                        setActiveIndex(idx);
+                      } else if (proj.url) {
+                        window.open(proj.url, "_blank", "noopener,noreferrer");
+                      }
+                    }}
+                    style={{
+                      zIndex,
+                      pointerEvents: abs <= 1 ? "auto" : "none",
+                      transformStyle: "preserve-3d",
+                    }}
+                    className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
+                      isFront
+                        ? "bg-neutral-950/95 border-white/35 hover:border-white/65 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                        : "bg-neutral-950/85 border-white/15 hover:border-white/30"
+                    }`}
+                  >
+                    <div className="flex flex-col sm:flex-row">
+                      {proj.imagem && (
+                        <div className="w-full sm:w-44 h-28 sm:h-auto shrink-0 border-b sm:border-b-0 sm:border-r border-white/10 overflow-hidden">
+                          <img
+                            src={proj.imagem}
+                            alt={proj.titulo}
+                            className="w-full h-full object-cover"
+                            draggable={false}
+                          />
+                        </div>
+                      )}
+                      <div className="p-5 flex-1 flex items-center justify-between gap-4">
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
+                            {proj.tag}
+                          </span>
+                          <h4 className="text-base font-semibold text-white truncate">{proj.titulo}</h4>
+                          {proj.desc && (
+                            <p className="text-xs text-white/55 mt-1 leading-relaxed line-clamp-2">
+                              {proj.desc}
+                            </p>
+                          )}
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/80 mt-3">
+                            {isFront ? (
+                              <>Visitar projeto <Icons.ExternalLink size={12} /></>
+                            ) : (
+                              <>Toque para trazer à frente</>
+                            )}
+                          </span>
+                        </div>
+                        <div
+                          className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isFront ? "bg-white text-black" : "bg-white/10 text-white/70"
+                          }`}
+                        >
+                          <Icons.ArrowUpRight size={16} />
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Indicadores discretos */}
+            {total > 1 && (
+              <div className="flex justify-center gap-1.5 mt-3">
+                {projetos.map((proj, idx) => (
+                  <button
+                    key={proj.id || idx}
+                    type="button"
+                    aria-label={`Ir para projeto ${idx + 1}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === activeIndex ? "w-6 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Ações de contato (BOTÕES REAIS) */}
@@ -1212,7 +1389,7 @@ const DigitalCatalogModal = ({
               href={linkWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3.5 rounded-2xl transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3.5 rounded-2xl transition-colors"
             >
               <Icons.MessageCircle size={17} />
               <span>Solicitar orçamento no WhatsApp</span>
@@ -1222,7 +1399,7 @@ const DigitalCatalogModal = ({
               <button
                 type="button"
                 onClick={copiarEmail}
-                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-colors cursor-pointer"
               >
                 {copiado ? (
                   <>
@@ -1244,8 +1421,6 @@ const DigitalCatalogModal = ({
   );
 };
 
-// ============================================================
-// BACKGROUND - COM IMAGEM, GRADIENTE, ONDAS OU PARTÍCULAS
 // ============================================================
 const BackgroundEffect = ({ tipo, bgImage, themeColor, highlightColor }: { 
   // EFEITO: IMAGEM DE FUNDO (prioridade máxima)
