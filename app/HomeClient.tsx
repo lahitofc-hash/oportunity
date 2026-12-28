@@ -764,9 +764,13 @@ const LoopFilterStrip = ({
                 ? isActive
                   ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
                   : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
-                : isActive
-                  ? "bg-white text-black"
-                  : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
+                : isLight
+                  ? isActive
+                    ? "bg-neutral-950 text-white"
+                    : "bg-neutral-900/10 text-neutral-700 hover:bg-neutral-900/20 hover:text-neutral-950"
+                  : isActive
+                    ? "bg-white text-black"
+                    : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
             }`}
           >
             {item === "TODOS" ? "TODOS" : item.toUpperCase()}
@@ -1380,7 +1384,7 @@ const DigitalCatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto transition-colors duration-300 ${isLight ? "bg-[#f3f4f6]/95" : "bg-[#050608]/95"}`}
+      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f3f4f6]/95" : "bg-[#050608]/95"}`}
     >
       {/* 1. Grade arquitetônica sutil (48x48 com fade radial) */}
       <div
@@ -1645,10 +1649,14 @@ const DigitalCatalogModal = ({
                       transformStyle: "preserve-3d",
                     }}
                     className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
-                      isFront
-                        ? "bg-[#060608] border-white/55 hover:border-white/80 shadow-[0_24px_60px_rgba(0,0,0,1)]"
-                        : isLight ? "bg-neutral-100 border-neutral-900/15 hover:border-neutral-900/35" : "bg-neutral-900 border-white/30 hover:border-white/55"
-                    }`}
+                    isFront
+                      ? isLight
+                        ? "bg-white border-neutral-900/25 hover:border-neutral-900/50 shadow-[0_20px_45px_rgba(15,23,42,0.12)]"
+                        : "bg-[#060608] border-white/55 hover:border-white/80 shadow-[0_24px_60px_rgba(0,0,0,1)]"
+                      : isLight
+                        ? "bg-neutral-100 border-neutral-900/15 hover:border-neutral-900/35"
+                        : "bg-neutral-900 border-white/30 hover:border-white/55"
+                  }`}
                   >
                     <div className="flex flex-col sm:flex-row">
                       {proj.imagem && (
@@ -2775,7 +2783,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 <h1 className="sr-only">OPORTUNITY</h1>
                 <div className="w-full max-w-[225px] sm:max-w-[260px] mx-auto -my-3 sm:-my-4 flex items-center justify-center">
                   <img
-                    src={LOGO_DIGITAL}
+                    src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
                     className="w-full h-auto select-none pointer-events-none drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
                   />
@@ -2964,6 +2972,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                   fontFamily={fontMap.padrao}
                   fontSize="text-base"
                   getIcon={(name: string) => getIcon(name, "currentColor", 18)}
+                  isLight={isLight}
                 />
               );
             }
