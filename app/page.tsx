@@ -184,7 +184,7 @@ const toggleMute = (e: React.MouseEvent) => {
 
   const handleButtonClick = () => {
     if (countdown.presaveLink) {
-      window.open(countdown.presaveLink, "_blank");
+      window.open(countdown.presaveLink, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -2234,7 +2234,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   if (isCatalog) setShowCatalog(true);
-                  else if (link.url && !isComingSoon) window.open(link.url, "_blank");
+                  else if (link.url && !isComingSoon) window.open(link.url, "_blank", "noopener,noreferrer");
                 }}
                 className="relative group cursor-pointer"
                 style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
