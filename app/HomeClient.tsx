@@ -926,7 +926,7 @@ const CatalogModal = ({
       className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
     >
       <DynamicTerrainCanvas />
-      <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-12 flex flex-col justify-center">
+      <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-28" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho */}
           <div className="flex justify-between items-start gap-3 mb-4">
@@ -1197,9 +1197,7 @@ const CatalogModal = ({
                 <h3 className="text-sm sm:text-base font-semibold text-white">
                   Quer uma música ou jingle exclusivo?
                 </h3>
-                <p className="text-xs sm:text-sm text-white/75">
-                  Proposta sob encomenda para sua marca ou projeto.
-                </p>
+                
               </div>
               <a
                 href={linkWhatsapp}
@@ -1410,7 +1408,7 @@ const DigitalCatalogModal = ({
         }}
       />
 
-      <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-8 flex flex-col justify-center">
+      <div className="relative z-10 min-h-dvh px-3 sm:px-6 py-2.5 sm:py-6 flex flex-col justify-center">
         <div
           className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-4 sm:p-7 md:p-9 rounded-3xl"
           style={{
@@ -1437,8 +1435,8 @@ const DigitalCatalogModal = ({
             }}
           />
           {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-3 mb-4">
-            <div className="flex items-center gap-4">
+          <div className="flex justify-between items-start gap-3 mb-3">
+            <div className="flex items-center gap-3 sm:gap-4">
               {LOGO_DIGITAL ? (
                 <div className="w-32 sm:w-40 h-11 sm:h-12 flex items-center justify-center shrink-0">
                   <img
@@ -1471,7 +1469,7 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos */}
-          <div className="mb-4 pb-4 border-b border-white/15">
+          <div className="mb-3 pb-3 sm:mb-4 sm:pb-4 border-b border-white/15">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 mb-3">
               O que fazemos
             </p>
@@ -1650,7 +1648,7 @@ const DigitalCatalogModal = ({
           )}
 
           {/* CTA único e direto */}
-          <div className="mt-4 pt-4 border-t border-white/15">
+          <div className="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-white/15">
             <a
               href={linkWhatsapp}
               target="_blank"
