@@ -671,6 +671,8 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
 // ============================================================
 // MODAL MUSICAL (EDITORIAL LIMPO + CARROSSEL 3D CIRCULAR NEON)
 // ============================================================
+// MODAL MUSICAL (EDITORIAL LIMPO + CARROSSEL 3D CIRCULAR NEON)
+// ============================================================
 const CatalogModal = ({
   isOpen,
   onClose,
