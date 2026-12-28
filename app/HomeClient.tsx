@@ -2263,6 +2263,9 @@ const StorytellingCard = () => {
 
                 <p className="pt-2 border-t border-white/10 text-[11px] italic text-white/45 text-center">
                   Do papel ao palco, da ideia à tela.
+                  <span className="block not-italic mt-1 text-[10px] text-white/40">
+                    Sites, Linktrees, Catálogos Interativos, Músicas Autorais &amp; Jingles sob encomenda
+                  </span>
                 </p>
               </div>
           </div>
@@ -3017,14 +3020,11 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 pt-3 text-center"
+          className="mt-4 pt-2 text-center"
         >
           <span className="text-[11px] tracking-[0.28em] uppercase text-white/65 font-semibold select-none">
             DEVELOPED BY OPORTUNITY
           </span>
-          <p className="mt-1.5 text-[10px] text-white/45 tracking-wide">
-            Sites, Linktrees, Catálogos Interativos, Músicas Autorais &amp; Jingles sob encomenda
-          </p>
         </motion.footer>
       </div>
 
