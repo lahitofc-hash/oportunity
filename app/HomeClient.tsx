@@ -1240,6 +1240,7 @@ const DigitalCatalogModal = ({
   const [activeCategory, setActiveCategory] = useState("TODOS");
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
+  const prismaRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef(0);
 
   const projetos = projetosSheet;
@@ -1316,6 +1317,18 @@ const DigitalCatalogModal = ({
     return () => el.removeEventListener("wheel", handleWheel);
   }, [isOpen, total, nextProjeto, prevProjeto]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onMove = (e: MouseEvent) => {
+      if (!prismaRef.current) return;
+      const x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 32;
+      const y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 32;
+      prismaRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
@@ -1353,29 +1366,76 @@ const DigitalCatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-40 bg-black/90 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-40 bg-[#050608]/95 backdrop-blur-md overflow-y-auto"
     >
-      <CrystalPrismCanvas />
-      {/* Fundo arquitetônico sutil */}
+      {/* 1. Grade arquitetônica sutil (48x48 com fade radial) */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 85%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 85%)",
+            "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 80%)",
         }}
       />
+
+      {/* 2. Luz incidente suave entrando pelo canto superior esquerdo */}
       <div
-        className="fixed inset-0 pointer-events-none z-0"
+        className="fixed pointer-events-none z-0"
         style={{
-          background: "radial-gradient(ellipse 65% 38% at 50% 0%, rgba(255,255,255,0.09), transparent 70%)",
+          top: "-120px",
+          left: "-80px",
+          width: "680px",
+          height: "140px",
+          background: "linear-gradient(90deg, rgba(255, 250, 235, 0.18), rgba(255, 255, 255, 0.02))",
+          transform: "rotate(24deg)",
+          filter: "blur(42px)",
+        }}
+      />
+
+      {/* 3. Prisma de cor atmosférico (sem polígono atrás do texto) */}
+      <div
+        ref={prismaRef}
+        className="fixed pointer-events-none z-0 transition-transform duration-300 ease-out"
+        style={{
+          top: "12%",
+          left: "16%",
+          width: "85vw",
+          height: "68vh",
+          background:
+            "conic-gradient(from 125deg at 22% 28%, transparent 0deg, rgba(255, 245, 220, 0.12) 12deg, rgba(255, 185, 100, 0.09) 22deg, rgba(255, 95, 150, 0.08) 32deg, rgba(95, 155, 255, 0.12) 44deg, rgba(70, 230, 210, 0.10) 56deg, transparent 74deg)",
+          filter: "blur(65px)",
+          mixBlendMode: "screen",
         }}
       />
 
       <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-8 flex flex-col justify-center">
-        <div className="max-w-2xl lg:max-w-4xl w-full mx-auto">
+        <div
+          className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-4 sm:p-7 md:p-9 rounded-3xl"
+          style={{
+            background: "rgba(11, 13, 18, 0.72)",
+            backdropFilter: "blur(24px) saturate(140%)",
+            WebkitBackdropFilter: "blur(24px) saturate(140%)",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+            borderTop: "1px solid rgba(255, 245, 225, 0.32)",
+            borderLeft: "1px solid rgba(255, 245, 225, 0.22)",
+            boxShadow: "0 35px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+          }}
+        >
+          {/* Reflexo prismático sutil na borda oposta */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-3xl p-[1px]"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(255, 240, 200, 0.32) 0%, transparent 35%, transparent 65%, rgba(110, 175, 255, 0.28) 85%, rgba(220, 130, 255, 0.24) 100%)",
+              mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              maskComposite: "exclude",
+              WebkitMaskComposite: "xor",
+            }}
+          />
           {/* Cabeçalho */}
           <div className="flex justify-between items-start gap-3 mb-4">
             <div className="flex items-center gap-4">
@@ -1613,197 +1673,6 @@ const DigitalCatalogModal = ({
 // EFEITO ESPECTRO DE LUZ (MODAL TECNOLÓGICO — VISÍVEL E ELEGANTE)
 // ============================================================
 // EFEITO CRISTAL & REFRAÇÃO DE LUZ (MODAL TECNOLÓGICO — SEM ONDAS)
-// ============================================================
-const CrystalPrismCanvas = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    let mouseX = 0.5;
-    let mouseY = 0.45;
-    let targetX = 0.5;
-    let targetY = 0.45;
-    let t = 0;
-    let rafId: number;
-
-    const onMouseMove = (e: MouseEvent) => {
-      targetX = e.clientX / Math.max(window.innerWidth, 1);
-      targetY = e.clientY / Math.max(window.innerHeight, 1);
-    };
-
-    const onResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    const animate = () => {
-      mouseX += (targetX - mouseX) * 0.05;
-      mouseY += (targetY - mouseY) * 0.05;
-      t += 0.012;
-
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = width * 0.5 + (mouseX - 0.5) * 35;
-      const cy = height * 0.48 + (mouseY - 0.5) * 25;
-      const size = Math.min(width, height) * 0.34;
-      const tilt = Math.sin(t * 0.6) * 0.05 + (mouseX - 0.5) * 0.14;
-
-      // Vértices de um cristal lapidado (diamante / prisma multifacetado)
-      const rot = (x: number, y: number): [number, number] => [
-        cx + (x * Math.cos(tilt) - y * Math.sin(tilt)) * size,
-        cy + (x * Math.sin(tilt) + y * Math.cos(tilt)) * size,
-      ];
-
-      const top = rot(0, -1.08);
-      const upperL = rot(-0.72, -0.32);
-      const upperR = rot(0.76, -0.26);
-      const lowerL = rot(-0.56, 0.58);
-      const lowerR = rot(0.58, 0.62);
-      const bottom = rot(0.02, 1.08);
-      const core = rot(0.02, -0.04);
-
-      const facets: Array<{ pts: [number, number][]; baseAlpha: number; phase: number }> = [
-        { pts: [top, upperL, core], baseAlpha: 0.045, phase: 0.0 },
-        { pts: [top, upperR, core], baseAlpha: 0.085, phase: 1.2 },
-        { pts: [upperL, lowerL, core], baseAlpha: 0.03, phase: 2.3 },
-        { pts: [upperR, lowerR, core], baseAlpha: 0.06, phase: 3.1 },
-        { pts: [lowerL, bottom, core], baseAlpha: 0.025, phase: 4.0 },
-        { pts: [lowerR, bottom, core], baseAlpha: 0.05, phase: 4.8 },
-      ];
-
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-
-      // 1. Raio de luz incidente entrando pela esquerda e tocando a face do cristal
-      const hitX = (upperL[0] + top[0]) * 0.52;
-      const hitY = (upperL[1] + top[1]) * 0.52;
-      const srcX = 0;
-      const srcY = hitY - height * (0.24 + (mouseY - 0.5) * 0.25);
-
-      const incGrad = ctx.createLinearGradient(srcX, srcY, hitX, hitY);
-      incGrad.addColorStop(0, "rgba(255,255,255,0)");
-      incGrad.addColorStop(0.5, "rgba(255,255,255,0.22)");
-      incGrad.addColorStop(1, "rgba(255,255,255,0.55)");
-
-      ctx.beginPath();
-      ctx.moveTo(srcX, srcY - 2);
-      ctx.lineTo(hitX, hitY);
-      ctx.lineTo(srcX, srcY + 3);
-      ctx.closePath();
-      ctx.fillStyle = incGrad;
-      ctx.fill();
-
-      // Brilho suave do feixe incidente
-      ctx.beginPath();
-      ctx.moveTo(srcX, srcY);
-      ctx.lineTo(hitX, hitY);
-      ctx.strokeStyle = "rgba(255,255,255,0.38)";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      // 2. Ponto luminoso onde a luz encosta no cristal
-      const hitGlow = ctx.createRadialGradient(hitX, hitY, 0, hitX, hitY, 55);
-      hitGlow.addColorStop(0, "rgba(255,255,255,0.45)");
-      hitGlow.addColorStop(0.4, "rgba(226,232,240,0.14)");
-      hitGlow.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = hitGlow;
-      ctx.beginPath();
-      ctx.arc(hitX, hitY, 55, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 3. Facetas do cristal iluminadas internamente
-      facets.forEach((f) => {
-        const shimmer = (Math.sin(t * 1.1 + f.phase) + 1) * 0.5;
-        const alpha = f.baseAlpha + shimmer * 0.045;
-        ctx.beginPath();
-        ctx.moveTo(f.pts[0][0], f.pts[0][1]);
-        ctx.lineTo(f.pts[1][0], f.pts[1][1]);
-        ctx.lineTo(f.pts[2][0], f.pts[2][1]);
-        ctx.closePath();
-        ctx.fillStyle = `rgba(241, 245, 249, ${alpha})`;
-        ctx.fill();
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.09 + shimmer * 0.12})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
-
-      // 4. Raios refratados saindo pelo outro lado do cristal (espectro cristalino sutil)
-      const exitX = (upperR[0] + lowerR[0]) * 0.52;
-      const exitY = (upperR[1] + lowerR[1]) * 0.48;
-
-      // Raio interno cruzando o cristal
-      const innerGrad = ctx.createLinearGradient(hitX, hitY, exitX, exitY);
-      innerGrad.addColorStop(0, "rgba(255,255,255,0.38)");
-      innerGrad.addColorStop(1, "rgba(226,232,240,0.28)");
-      ctx.beginPath();
-      ctx.moveTo(hitX, hitY);
-      ctx.lineTo(exitX, exitY);
-      ctx.strokeStyle = innerGrad;
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      const refractedRays = [
-        { angleOffset: -0.22, rgb: "255, 255, 255", alpha: 0.18, spread: 18 },
-        { angleOffset: -0.10, rgb: "224, 242, 254", alpha: 0.16, spread: 24 },
-        { angleOffset: 0.02,  rgb: "255, 255, 255", alpha: 0.20, spread: 28 },
-        { angleOffset: 0.14,  rgb: "224, 231, 255", alpha: 0.15, spread: 24 },
-        { angleOffset: 0.26,  rgb: "243, 232, 255", alpha: 0.12, spread: 20 },
-      ];
-
-      const baseAngle = 0.14 + (mouseY - 0.5) * 0.28 + Math.sin(t * 0.5) * 0.04;
-      const rayLen = Math.max(width, height) * 0.9;
-
-      refractedRays.forEach((ray) => {
-        const ang = baseAngle + ray.angleOffset;
-        const endX = exitX + Math.cos(ang) * rayLen;
-        const endY = exitY + Math.sin(ang) * rayLen;
-        const perpX = -Math.sin(ang) * ray.spread;
-        const perpY = Math.cos(ang) * ray.spread;
-
-        const rGrad = ctx.createLinearGradient(exitX, exitY, endX, endY);
-        rGrad.addColorStop(0, `rgba(${ray.rgb}, ${ray.alpha})`);
-        rGrad.addColorStop(0.55, `rgba(${ray.rgb}, 0.05)`);
-        rGrad.addColorStop(1, "rgba(255,255,255,0)");
-
-        ctx.beginPath();
-        ctx.moveTo(exitX, exitY);
-        ctx.lineTo(endX + perpX, endY + perpY);
-        ctx.lineTo(endX - perpX, endY - perpY);
-        ctx.closePath();
-        ctx.fillStyle = rGrad;
-        ctx.fill();
-      });
-
-      ctx.restore();
-      rafId = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("resize", onResize);
-    rafId = requestAnimationFrame(animate);
-
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("resize", onResize);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{ width: "100vw", height: "100vh" }}
-    />
-  );
-};
-
 // ============================================================
 const BackgroundEffect = ({ tipo, bgImage, themeColor, highlightColor }: { 
   // EFEITO: IMAGEM DE FUNDO (prioridade máxima)
