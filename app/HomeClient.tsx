@@ -669,6 +669,8 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
 // ============================================================
 // MODAL MUSICAL (EDITORIAL LIMPO + PLAYLIST NEON)
 // ============================================================
+// MODAL MUSICAL (EDITORIAL LIMPO + CARROSSEL 3D CIRCULAR NEON)
+// ============================================================
 const CatalogModal = ({
   isOpen,
   onClose,
@@ -693,6 +695,9 @@ const CatalogModal = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("TODOS");
   const [copiado, setCopiado] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const deckRef = useRef<HTMLDivElement | null>(null);
+  const lastWheelRef = useRef(0);
 
   const filters = useMemo(() => {
     const genres = new Set(tracks.map((t) => t.genre).filter(Boolean));
@@ -714,13 +719,65 @@ const CatalogModal = ({
     });
   }, [tracks, activeFilter, searchTerm]);
 
+  const total = filteredTracks.length;
+  const safeIndex = total > 0 ? activeIndex % total : 0;
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [activeFilter, searchTerm]);
+
+  useEffect(() => {
+    if (!currentTrackId || total === 0) return;
+    const found = filteredTracks.findIndex((t) => t.id === currentTrackId);
+    if (found !== -1) setActiveIndex(found);
+  }, [currentTrackId, filteredTracks, total]);
+
+  const nextTrackDeck = useCallback(() => {
+    if (total <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % total);
+  }, [total]);
+
+  const prevTrackDeck = useCallback(() => {
+    if (total <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
+
   useEffect(() => {
     if (!isOpen) return;
     window.history.pushState({ modalOpen: true }, "");
     const handlePopState = () => onClose();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowDown") nextTrackDeck();
+      if (e.key === "ArrowUp") prevTrackDeck();
+    };
     window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, [isOpen, onClose]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose, nextTrackDeck, prevTrackDeck]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const el = deckRef.current;
+    if (!el || total <= 1) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 4) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const now = Date.now();
+      if (now - lastWheelRef.current < 240) return;
+      lastWheelRef.current = now;
+      if (e.deltaY > 0) nextTrackDeck();
+      else prevTrackDeck();
+    };
+
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, [isOpen, total, nextTrackDeck, prevTrackDeck]);
 
   if (!isOpen) return null;
 
@@ -760,13 +817,12 @@ const CatalogModal = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
-      onClick={onClose}
     >
       <DynamicTerrainCanvas />
-      <div className="relative z-10 min-h-screen px-6 py-8 pb-40">
-        <div className="max-w-3xl mx-auto" onClick={(e) => e.stopPropagation()}>
+      <div className="relative z-10 min-h-screen px-6 py-7 pb-36">
+        <div className="max-w-3xl mx-auto">
           {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-4 mb-8">
+          <div className="flex justify-between items-start gap-4 mb-6">
             <div className="flex items-center gap-4">
               {logoUrl && (
                 <img
@@ -782,34 +838,35 @@ const CatalogModal = ({
                 <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
                   Música Autoral &amp; Jingles
                 </h2>
-                <p className="text-white/55 text-sm mt-1">
+                <p className="text-white/55 text-xs sm:text-sm mt-1">
                   Criação musical exclusiva para empresas, campanhas, marcas e artistas.
                 </p>
               </div>
             </div>
             <button
+              type="button"
               onClick={onClose}
               aria-label="Fechar"
-              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center transition-all shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
-              <Icons.X size={20} className="text-white/70" />
+              <Icons.X size={20} className="text-white/80" />
             </button>
           </div>
 
           {/* Serviços (lista editorial limpa — NÃO parece botão) */}
-          <div className="mb-10 pb-8 border-b border-cyan-500/15">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-5">
+          <div className="mb-7 pb-6 border-b border-cyan-500/15">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
               O que criamos
             </p>
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {servicos.map((item) => {
                 const Icon = item.Icon;
                 return (
-                  <div key={item.titulo} className="flex items-start gap-3.5 select-text">
-                    <Icon size={17} className="text-cyan-300/85 mt-0.5 shrink-0" />
+                  <div key={item.titulo} className="flex items-start gap-2.5 select-text">
+                    <Icon size={15} className="text-cyan-300/85 mt-0.5 shrink-0" />
                     <div>
-                      <h3 className="text-sm font-semibold text-white">{item.titulo}</h3>
-                      <p className="text-xs text-white/55 leading-relaxed mt-0.5">{item.desc}</p>
+                      <h3 className="text-xs font-semibold text-white">{item.titulo}</h3>
+                      <p className="text-[11px] text-white/55 leading-relaxed mt-0.5">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -817,17 +874,8 @@ const CatalogModal = ({
             </div>
           </div>
 
-          {/* Playlist / Portfólio Sonoro */}
-          <div className="mb-4 flex items-center gap-2">
-            <Icons.Headphones size={13} className="text-emerald-400" />
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300">
-              Ouça exemplos — clique na faixa para tocar
-            </p>
-            <div className="flex-1 h-px bg-white/10" />
-          </div>
-
           {/* Busca + filtros */}
-          <div className="flex flex-col sm:flex-row justify-between gap-3 mb-5">
+          <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
             <div className="relative flex-1 max-w-sm">
               <Icons.Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
               <input
@@ -835,15 +883,16 @@ const CatalogModal = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar faixa, artista ou estilo..."
-                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2 pl-9 pr-4 text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-all"
+                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2 pl-9 pr-4 text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-colors"
               />
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1">
               {filters.map((filter) => (
                 <button
                   key={filter}
+                  type="button"
                   onClick={() => setActiveFilter(filter)}
-                  className={`px-3.5 py-1.5 text-[11px] font-medium rounded-full transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-[11px] font-medium rounded-full transition-colors whitespace-nowrap cursor-pointer ${
                     activeFilter === filter
                       ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-semibold"
                       : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
@@ -855,9 +904,45 @@ const CatalogModal = ({
             </div>
           </div>
 
-          {/* Faixas retangulares em formato playlist */}
-          {filteredTracks.length === 0 ? (
-            <div className="text-center py-12 rounded-2xl bg-slate-900/40 border border-white/10 mb-10">
+          {/* Cabeçalho intuitivo do Carrossel */}
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300 flex items-center gap-2">
+              <Icons.Headphones size={12} /> Portfólio sonoro
+              {total > 1 && (
+                <span className="text-cyan-200/60 font-normal normal-case tracking-normal">
+                  • role, arraste ou use as setas
+                </span>
+              )}
+            </p>
+
+            {total > 1 && (
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-mono text-cyan-200/80 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full mr-1">
+                  {String(safeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  onClick={prevTrackDeck}
+                  aria-label="Faixa anterior"
+                  className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+                >
+                  <Icons.ChevronUp size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextTrackDeck}
+                  aria-label="Próxima faixa"
+                  className="w-8 h-8 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+                >
+                  <Icons.ChevronDown size={16} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Carrossel 3D Circular Neon */}
+          {total === 0 ? (
+            <div className="text-center py-12 rounded-2xl bg-slate-900/40 border border-white/10 mb-8">
               <Icons.Music4 size={38} className="text-cyan-400/35 mx-auto mb-3" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
@@ -865,115 +950,179 @@ const CatalogModal = ({
               </p>
             </div>
           ) : (
-            <div className="space-y-2.5 mb-12">
-              {filteredTracks.map((track, idx) => {
-                const isCurrent = currentTrackId === track.id;
-                const isActive = isCurrent && isPlaying;
-                const originalIndex = tracks.findIndex((t) => t.id === track.id);
+            <div className="mb-8">
+              <div
+                ref={deckRef}
+                className="relative h-[220px] sm:h-[210px] flex items-center justify-center select-none touch-none"
+                style={{ perspective: "1200px" }}
+              >
+                {filteredTracks.map((track, idx) => {
+                  let diff = idx - safeIndex;
+                  if (total > 2) {
+                    if (diff > total / 2) diff -= total;
+                    if (diff < -total / 2) diff += total;
+                  }
 
-                return (
-                  <motion.button
-                    type="button"
-                    key={track.id}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.04, duration: 0.3 }}
-                    onClick={() => onPlayTrack(originalIndex)}
-                    className={`relative w-full text-left flex items-center gap-3.5 sm:gap-4 px-3.5 sm:px-4 py-3 rounded-xl overflow-hidden group cursor-pointer transition-all duration-300 border ${
-                      isActive
-                        ? "bg-gradient-to-r from-emerald-500/20 via-cyan-500/12 to-slate-900/70 border-emerald-400/60 shadow-[0_0_26px_rgba(16,185,129,0.28)]"
-                        : "bg-gradient-to-r from-cyan-500/[0.08] via-slate-900/55 to-emerald-500/[0.06] border-cyan-500/20 hover:from-cyan-500/[0.18] hover:via-slate-900/65 hover:to-emerald-500/[0.16] hover:border-cyan-300/55 hover:shadow-[0_0_24px_rgba(6,182,212,0.22)] hover:translate-x-1"
-                    }`}
-                  >
-                    {/* Barra neon lateral */}
-                    <span
-                      className={`absolute left-0 top-0 bottom-0 w-1 transition-all duration-300 ${
-                        isActive
-                          ? "bg-gradient-to-b from-emerald-300 to-cyan-400 opacity-100"
-                          : "bg-gradient-to-b from-cyan-400 to-emerald-400 opacity-0 group-hover:opacity-100"
-                      }`}
-                    />
+                  const isFront = diff === 0;
+                  const abs = Math.abs(diff);
+                  const isCurrent = currentTrackId === track.id;
+                  const isActive = isCurrent && isPlaying;
+                  const originalIndex = tracks.findIndex((t) => t.id === track.id);
 
-                    {/* Reflexo deslizante no hover */}
-                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-cyan-200/10 to-transparent" />
+                  const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
+                  const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
+                  const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
+                  const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
+                  const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
 
-                    {/* Número / Equalizer */}
-                    <div className="relative z-10 w-6 text-center shrink-0">
-                      {isActive ? (
-                        <div className="flex items-end justify-center gap-0.5 h-4">
-                          {[0, 1, 2].map((bar) => (
-                            <motion.span
-                              key={bar}
-                              animate={{ height: [4, 14, 6, 12, 4] }}
-                              transition={{ duration: 0.75, repeat: Infinity, delay: bar * 0.14 }}
-                              className="w-0.5 bg-emerald-300 rounded-full"
-                            />
-                          ))}
-                        </div>
-                      ) : (
-                        <span className="text-xs font-mono text-white/35 group-hover:text-cyan-300 transition-colors">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Capa */}
-                    {track.image ? (
-                      <div className="relative z-10 w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-white/10 group-hover:border-cyan-300/40 transition-colors">
-                        <img
-                          src={track.image}
-                          alt={track.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                    ) : (
-                      <div className="relative z-10 w-12 h-12 rounded-lg bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/20 flex items-center justify-center shrink-0">
-                        <Icons.Music size={18} className="text-cyan-200" />
-                      </div>
-                    )}
-
-                    {/* Título & Artista */}
-                    <div className="relative z-10 flex-1 min-w-0">
-                      <p className={`text-sm font-semibold truncate transition-colors ${
-                        isActive ? "text-emerald-200" : "text-white group-hover:text-cyan-100"
-                      }`}>
-                        {track.title}
-                      </p>
-                      <p className="text-xs text-white/50 truncate mt-0.5">
-                        {track.artist}
-                        {track.genre ? <span className="sm:hidden"> • {track.genre}</span> : null}
-                      </p>
-                    </div>
-
-                    {/* Gênero (texto discreto no desktop, sem parecer botão) */}
-                    {track.genre && (
-                      <span className="relative z-10 hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider text-cyan-200/65 shrink-0 mr-2">
-                        {track.genre}
-                      </span>
-                    )}
-
-                    {/* Ícone Play/Pause */}
-                    <div
-                      className={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isActive
-                          ? "bg-emerald-400 text-slate-950 shadow-[0_0_16px_rgba(52,211,153,0.5)]"
-                          : "bg-white/10 text-cyan-200 group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-emerald-400 group-hover:text-slate-950 group-hover:scale-105"
+                  return (
+                    <motion.div
+                      key={track.id}
+                      drag={isFront && total > 1 ? "y" : false}
+                      dragConstraints={{ top: 0, bottom: 0 }}
+                      dragElastic={0.22}
+                      onDragEnd={(_, info) => {
+                        if (info.offset.y < -30 || info.velocity.y < -300) nextTrackDeck();
+                        else if (info.offset.y > 30 || info.velocity.y > 300) prevTrackDeck();
+                      }}
+                      initial={false}
+                      animate={{ y: yOffset, scale, opacity, rotateX }}
+                      transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                      onClick={() => {
+                        if (!isFront) setActiveIndex(idx);
+                        else onPlayTrack(originalIndex);
+                      }}
+                      style={{
+                        zIndex,
+                        pointerEvents: abs <= 1 ? "auto" : "none",
+                        transformStyle: "preserve-3d",
+                      }}
+                      className={`absolute w-full rounded-2xl overflow-hidden border group cursor-pointer transition-colors ${
+                        isFront
+                          ? isActive
+                            ? "bg-gradient-to-r from-emerald-950/95 via-slate-900/95 to-cyan-950/95 border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
+                            : "bg-gradient-to-r from-cyan-950/95 via-slate-900/95 to-emerald-950/95 border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                          : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
                       }`}
                     >
-                      {isActive ? <Icons.Pause size={15} /> : <Icons.Play size={15} className="ml-0.5" />}
-                    </div>
-                  </motion.button>
-                );
-              })}
+                      {/* Barra neon lateral */}
+                      <span
+                        className={`absolute left-0 top-0 bottom-0 w-1 ${
+                          isActive
+                            ? "bg-gradient-to-b from-emerald-300 to-cyan-400"
+                            : "bg-gradient-to-b from-cyan-400 to-emerald-400"
+                        } ${isFront ? "opacity-100" : "opacity-40"}`}
+                      />
+
+                      {/* Reflexo deslizante */}
+                      {isFront && (
+                        <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-cyan-200/10 to-transparent" />
+                      )}
+
+                      <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5">
+                        {/* Número / Equalizer */}
+                        <div className="w-7 text-center shrink-0">
+                          {isActive ? (
+                            <div className="flex items-end justify-center gap-0.5 h-5">
+                              {[0, 1, 2].map((bar) => (
+                                <motion.span
+                                  key={bar}
+                                  animate={{ height: [4, 16, 6, 14, 4] }}
+                                  transition={{ duration: 0.75, repeat: Infinity, delay: bar * 0.14 }}
+                                  className="w-1 bg-emerald-300 rounded-full"
+                                />
+                              ))}
+                            </div>
+                          ) : (
+                            <span className="text-xs font-mono text-cyan-300/80">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Capa */}
+                        {track.image ? (
+                          <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-white/15">
+                            <img
+                              src={track.image}
+                              alt={track.title}
+                              className="w-full h-full object-cover"
+                              draggable={false}
+                            />
+                          </div>
+                        ) : (
+                          <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/25 flex items-center justify-center shrink-0">
+                            <Icons.Music size={20} className="text-cyan-200" />
+                          </div>
+                        )}
+
+                        {/* Info */}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <h4 className={`text-base font-semibold truncate ${isActive ? "text-emerald-200" : "text-white"}`}>
+                              {track.title}
+                            </h4>
+                          </div>
+                          <p className="text-xs text-white/55 truncate mt-0.5">
+                            {track.artist}
+                            {track.genre ? ` • ${track.genre}` : ""}
+                          </p>
+                          <span className="inline-block text-[10px] font-medium text-cyan-300/80 mt-1.5">
+                            {isFront
+                              ? isActive
+                                ? "Tocando agora"
+                                : "Toque para ouvir amostra"
+                              : "Toque para trazer à frente"}
+                          </span>
+                        </div>
+
+                        {/* Botão Play */}
+                        <div
+                          className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isActive
+                              ? "bg-emerald-400 text-slate-950 shadow-[0_0_18px_rgba(52,211,153,0.5)]"
+                              : isFront
+                                ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
+                                : "bg-white/10 text-cyan-200"
+                          }`}
+                        >
+                          {isActive ? <Icons.Pause size={16} /> : <Icons.Play size={16} className="ml-0.5" />}
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {total > 1 && (
+                <div className="flex flex-col items-center gap-2 mt-2">
+                  <div className="flex justify-center gap-1.5">
+                    {filteredTracks.map((t, idx) => (
+                      <button
+                        key={t.id || idx}
+                        type="button"
+                        aria-label={`Ir para faixa ${idx + 1}`}
+                        onClick={() => setActiveIndex(idx)}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          idx === safeIndex ? "w-6 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-cyan-300/60"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[11px] text-cyan-200/60">
+                    +{total - 1} {total - 1 === 1 ? "outra opção" : "outras opções"} — gire ou clique nos pontos acima
+                  </span>
+                </div>
+              )}
             </div>
           )}
 
-          {/* CTA final (único bloco de conversão real) */}
-          <div className="pt-8 border-t border-cyan-500/15">
-            <h3 className="text-lg font-semibold text-white">
+          {/* CTA final */}
+          <div className="pt-6 border-t border-cyan-500/15">
+            <h3 className="text-base sm:text-lg font-semibold text-white">
               Quer uma música ou jingle exclusivo para sua marca?
             </h3>
-            <p className="text-sm text-white/55 mt-1 mb-5">
+            <p className="text-xs sm:text-sm text-white/55 mt-1 mb-4">
               Conte sua ideia, estilo e objetivo — enviamos uma proposta sob encomenda.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -990,7 +1139,7 @@ const CatalogModal = ({
                 <button
                   type="button"
                   onClick={copiarEmail}
-                  className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-colors cursor-pointer"
                 >
                   {copiado ? (
                     <>
@@ -1013,8 +1162,6 @@ const CatalogModal = ({
   );
 };
 
-// ============================================================
-// MODAL DE SOLUÇÕES DIGITAIS (CARROSSEL 3D CIRCULAR SEM SCROLL)
 // ============================================================
 const DigitalCatalogModal = ({
   isOpen,
@@ -1236,7 +1383,7 @@ const DigitalCatalogModal = ({
               {total > 1 && (
                 <div className="flex items-center gap-1.5">
                   <span className="text-[11px] font-mono text-white/45 mr-1">
-                    {String(activeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+                    {String(activeIndex + 1).padStart(2, "0")} de {String(total).padStart(2, "0")}
                   </span>
                   <button
                     type="button"
@@ -1275,9 +1422,9 @@ const DigitalCatalogModal = ({
                 const abs = Math.abs(diff);
 
                 // Posição em arco circular vertical (cards passam à frente uns dos outros)
-                const yOffset = total === 2 && diff !== 0 ? 44 : diff * 46;
+                const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
                 const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
-                const opacity = isFront ? 1 : abs === 1 ? 0.48 : 0;
+                const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
                 const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
 
@@ -1365,20 +1512,25 @@ const DigitalCatalogModal = ({
               })}
             </div>
 
-            {/* Indicadores discretos */}
+            {/* Indicadores intuitivos */}
             {total > 1 && (
-              <div className="flex justify-center gap-1.5 mt-3">
-                {projetos.map((proj, idx) => (
-                  <button
-                    key={proj.id || idx}
-                    type="button"
-                    aria-label={`Ir para projeto ${idx + 1}`}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === activeIndex ? "w-6 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
-                    }`}
-                  />
-                ))}
+              <div className="flex flex-col items-center gap-2 mt-3">
+                <div className="flex justify-center gap-1.5">
+                  {projetos.map((proj, idx) => (
+                    <button
+                      key={proj.id || idx}
+                      type="button"
+                      aria-label={`Ir para projeto ${idx + 1}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === activeIndex ? "w-6 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[11px] text-white/45">
+                  +{total - 1} {total - 1 === 1 ? "outro projeto" : "outros projetos"} — gire ou clique nos pontos acima
+                </span>
               </div>
             )}
           </div>
