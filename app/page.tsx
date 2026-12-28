@@ -1600,11 +1600,26 @@ const StarGalaxyBackground = ({ themeColor, highlightColor }: { themeColor: stri
 // LOADING
 // ============================================================
 const LoadingSpinner = () => (
-  <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-    <div className="text-center">
-      <div className="w-12 h-12 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto mb-4 shadow-[0_0_15px_rgba(0,240,255,0.3)]" />
-      <p className="text-white/40 text-sm tracking-wide">Carregando experiência...</p>
-    </div>
+  <div className="min-h-screen bg-black flex items-center justify-center px-6">
+    <motion.div
+      initial={{ opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="flex flex-col items-center gap-6"
+    >
+      <img
+        src={LOGO_DIGITAL || "/logo-oportunity.png"}
+        alt="OPORTUNITY"
+        className="w-44 sm:w-52 h-auto select-none pointer-events-none opacity-95"
+      />
+      <div className="w-28 h-[1.5px] bg-white/10 rounded-full overflow-hidden relative">
+        <motion.div
+          className="absolute inset-y-0 w-1/2 rounded-full bg-gradient-to-r from-transparent via-white/85 to-transparent"
+          animate={{ x: ["-100%", "220%"] }}
+          transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
+    </motion.div>
   </div>
 );
 
@@ -1986,8 +2001,25 @@ const getIcon = (iconName: string, color?: string) => {
     }
   }, [isPlaying]);
 
-// Buscar dados
+// Buscar dados (com abertura instantânea via cache + atualização em segundo plano)
 useEffect(() => {
+  const CACHE_KEY = "oportunity_cache_v1";
+  try {
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed?.config) {
+        setConfig(parsed.config);
+        setLinks(parsed.links || []);
+        setCatalogTracks(parsed.catalogTracks || []);
+        setCountdowns(parsed.countdowns || []);
+        setDigitalProjects(parsed.digitalProjects || []);
+        if (parsed.logoTamanho) setLogoTamanho(parsed.logoTamanho);
+        setLoading(false);
+      }
+    }
+  } catch {}
+
   const fetchData = async () => {
     try {
       const response = await fetch(URL_CSV);

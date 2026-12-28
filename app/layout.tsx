@@ -119,7 +119,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="antialiased bg-slate-950 text-white"
+        className="antialiased bg-black text-white"
         style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
       >
         {children}
