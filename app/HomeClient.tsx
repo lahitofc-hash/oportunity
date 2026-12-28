@@ -928,36 +928,36 @@ const CatalogModal = ({
       <DynamicTerrainCanvas />
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-28" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
-          {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-3 mb-3 sm:mb-4">
-            <div className="flex items-center gap-4">
-              {logoUrl && (
-                <img
-                  src={logoUrl}
-                  alt="OPORTUNITY Música"
-                  className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
-                />
-              )}
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300/90 mb-1">
+          {/* Cabeçalho compacto em largura total */}
+          <div className="mb-3 sm:mb-4">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <div className="flex items-center gap-3">
+                {logoUrl && (
+                  <img
+                    src={logoUrl}
+                    alt="OPORTUNITY Música"
+                    className="h-9 sm:h-11 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                  />
+                )}
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300/90">
                   Áudio sob encomenda
                 </p>
-                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
-                  Música Autoral &amp; Jingles
-                </h2>
-                <p className="text-white/55 text-xs md:text-base text-white/75 mt-1">
-                  Criação musical exclusiva para empresas, campanhas, marcas e artistas.
-                </p>
               </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+              >
+                <Icons.X size={18} className="text-white/80" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fechar"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-            >
-              <Icons.X size={20} className="text-white/80" />
-            </button>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-white leading-tight">
+              Música Autoral &amp; Jingles
+            </h2>
+            <p className="text-xs md:text-sm text-white/75 mt-1 leading-snug">
+              Criação musical exclusiva para empresas, campanhas, marcas e artistas.
+            </p>
           </div>
 
           {/* Serviços */}
