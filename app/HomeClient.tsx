@@ -1440,7 +1440,7 @@ const DigitalCatalogModal = ({
           <div className="flex justify-between items-start gap-3 mb-4">
             <div className="flex items-center gap-4">
               {LOGO_DIGITAL ? (
-                <div className="w-24 h-10 flex items-center justify-center shrink-0">
+                <div className="w-32 sm:w-40 h-11 sm:h-12 flex items-center justify-center shrink-0">
                   <img
                     src={LOGO_DIGITAL}
                     alt="OPORTUNITY"
