@@ -826,10 +826,10 @@ const CatalogModal = ({
       className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
     >
       <DynamicTerrainCanvas />
-      <div className="relative z-10 min-h-screen px-6 py-7 pb-36">
-        <div className="max-w-3xl mx-auto">
+      <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-24 sm:pb-12 flex flex-col justify-center">
+        <div className="max-w-3xl w-full mx-auto">
           {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-4 mb-6">
+          <div className="flex justify-between items-start gap-3 mb-4">
             <div className="flex items-center gap-4">
               {logoUrl && (
                 <img
@@ -861,11 +861,11 @@ const CatalogModal = ({
           </div>
 
           {/* Serviços */}
-          <div className="mb-6 pb-5 border-b border-cyan-500/15">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
+          <div className="mb-4 pb-4 border-b border-cyan-500/15">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-2.5">
               O que criamos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
               {servicos.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -925,7 +925,7 @@ const CatalogModal = ({
 
           {/* Carrossel 3D Circular Neon (altura fixa mesmo vazio -> ZERO ressalte) */}
           {total === 0 ? (
-            <div className="h-[188px] sm:h-[180px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
+            <div className="h-[168px] sm:h-[168px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
               <Icons.Music4 size={34} className="text-cyan-400/35 mb-2.5" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
@@ -935,7 +935,7 @@ const CatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[188px] sm:h-[180px] flex items-center justify-center select-none touch-none"
+              className="relative h-[168px] sm:h-[168px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredTracks.map((track, idx) => {
@@ -982,8 +982,8 @@ const CatalogModal = ({
                     className={`absolute w-full rounded-2xl overflow-hidden border group cursor-pointer transition-colors ${
                       isFront
                         ? isActive
-                          ? "bg-gradient-to-r from-emerald-950/95 via-slate-900/95 to-cyan-950/95 border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
-                          : "bg-gradient-to-r from-cyan-950/95 via-slate-900/95 to-emerald-950/95 border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                          ? "bg-[#051b1a] border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
+                          : "bg-[#061523] border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
                         : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
                     }`}
                   >
@@ -1070,8 +1070,8 @@ const CatalogModal = ({
           )}
 
           {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
-          <div className="mt-5 mb-2 space-y-3">
-            <div className="flex flex-wrap gap-2">
+          <div className="mt-2.5 space-y-2">
+            <div className="flex flex-nowrap overflow-x-auto gap-1.5 pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {filters.map((filter) => (
                 <button
                   key={filter}
@@ -1095,48 +1095,31 @@ const CatalogModal = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar faixa, artista ou estilo..."
-                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-colors"
+                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-colors"
               />
             </div>
           </div>
 
-          {/* CTA final */}
-          <div className="mt-10 pt-8 border-t border-cyan-500/25">
-            <h3 className="text-base sm:text-lg font-semibold text-white">
-              Quer uma música ou jingle exclusivo para sua marca?
-            </h3>
-            <p className="text-xs sm:text-sm text-white/55 mt-1 mb-4">
-              Conte sua ideia, estilo e objetivo — enviamos uma proposta sob encomenda.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+          {/* CTA final compacto */}
+          <div className="mt-4 pt-4 border-t border-cyan-500/20">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  Quer uma música ou jingle exclusivo?
+                </h3>
+                <p className="text-[11px] sm:text-xs text-white/55">
+                  Proposta sob encomenda para sua marca ou projeto.
+                </p>
+              </div>
               <a
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-2xl shadow-[0_0_24px_rgba(0,240,255,0.2)] transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-sm px-5 py-3 rounded-2xl shadow-[0_0_24px_rgba(0,240,255,0.2)] transition-all shrink-0"
               >
                 <Icons.MessageCircle size={17} />
                 <span>Solicitar orçamento no WhatsApp</span>
               </a>
-              {emailContato && (
-                <button
-                  type="button"
-                  onClick={copiarEmail}
-                  className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-colors cursor-pointer"
-                >
-                  {copiado ? (
-                    <>
-                      <Icons.Check size={16} className="text-emerald-400" />
-                      <span className="text-emerald-300">E-mail copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Icons.Mail size={16} className="text-cyan-300" />
-                      <span>Copiar e-mail</span>
-                    </>
-                  )}
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -1300,10 +1283,10 @@ const DigitalCatalogModal = ({
         }}
       />
 
-      <div className="relative z-10 min-h-screen px-6 py-7 pb-16 flex flex-col justify-center">
+      <div className="relative z-10 min-h-screen px-5 sm:px-6 py-4 sm:py-6 pb-8 flex flex-col justify-center">
         <div className="max-w-2xl w-full mx-auto">
           {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-4 mb-6">
+          <div className="flex justify-between items-start gap-3 mb-4">
             <div className="flex items-center gap-4">
               {LOGO_DIGITAL ? (
                 <div className="w-24 h-10 flex items-center justify-center shrink-0">
@@ -1337,11 +1320,11 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos */}
-          <div className="mb-7 pb-6 border-b border-white/15">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
+          <div className="mb-4 pb-4 border-b border-white/15">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-2.5">
               O que fazemos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
               {solucoes.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1401,7 +1384,7 @@ const DigitalCatalogModal = ({
 
           {/* Palco 3D Circular (ou estado vazio com altura fixa) */}
           {total === 0 ? (
-            <div className="h-[220px] sm:h-[200px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
+            <div className="h-[192px] sm:h-[186px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
               <Icons.Layers size={34} className="text-white/30 mb-2.5" />
               <p className="text-white/70 text-sm">Nenhum projeto encontrado nessa categoria.</p>
               <p className="text-white/40 text-xs mt-1">
@@ -1411,7 +1394,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[220px] sm:h-[200px] flex items-center justify-center select-none touch-none"
+              className="relative h-[192px] sm:h-[186px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -1454,7 +1437,7 @@ const DigitalCatalogModal = ({
                     }}
                     className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
                       isFront
-                        ? "bg-neutral-950/95 border-white/35 hover:border-white/65 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                        ? "bg-[#09090b] border-white/40 hover:border-white/70 shadow-[0_18px_45px_rgba(0,0,0,0.95)]"
                         : "bg-neutral-950/85 border-white/15 hover:border-white/30"
                     }`}
                   >
@@ -1505,7 +1488,7 @@ const DigitalCatalogModal = ({
 
           {/* Classificação dos Projetos ABAIXO do Carrossel */}
           {categories.length > 2 && (
-            <div className="flex flex-wrap gap-2 mt-5 mb-2">
+            <div className="flex flex-nowrap overflow-x-auto gap-1.5 mt-2.5 pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -1523,39 +1506,17 @@ const DigitalCatalogModal = ({
             </div>
           )}
 
-          {/* Separador claro antes das ações de contato */}
-          <div className="mt-10 pt-8 border-t border-white/20">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={linkWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3.5 rounded-2xl transition-colors"
-              >
-                <Icons.MessageCircle size={17} />
-                <span>Solicitar orçamento no WhatsApp</span>
-              </a>
-
-              {emailContato && (
-                <button
-                  type="button"
-                  onClick={copiarEmail}
-                  className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-colors cursor-pointer"
-                >
-                  {copiado ? (
-                    <>
-                      <Icons.Check size={16} className="text-emerald-400" />
-                      <span className="text-emerald-300">E-mail copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Icons.Mail size={16} className="text-white/80" />
-                      <span>Copiar e-mail</span>
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
+          {/* CTA único e direto */}
+          <div className="mt-4 pt-4 border-t border-white/15">
+            <a
+              href={linkWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3 rounded-2xl transition-colors"
+            >
+              <Icons.MessageCircle size={17} />
+              <span>Solicitar orçamento no WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>
