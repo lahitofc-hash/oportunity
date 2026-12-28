@@ -676,6 +676,106 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
 // ============================================================
 // MODAL MUSICAL (CARROSSEL 3D ACIMA + FILTROS/BUSCA ABAIXO SEM RESSALTE)
 // ============================================================
+// FILTRO HORIZONTAL COM DESLIZE EM LOOP INFINITO
+// ============================================================
+const LoopFilterStrip = ({
+  items,
+  activeItem,
+  onSelect,
+  variant,
+}: {
+  items: string[];
+  activeItem: string;
+  onSelect: (item: string) => void;
+  variant: "music" | "digital";
+}) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [needsLoop, setNeedsLoop] = useState(false);
+
+  // Mede se os itens ultrapassam a largura para ativar loop infinito
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const check = () => {
+      // Se ja estiver em loop, compara 1/3 do scrollWidth
+      const singleWidth = needsLoop ? el.scrollWidth / 3 : el.scrollWidth;
+      setNeedsLoop(singleWidth > el.clientWidth + 4);
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [items, needsLoop]);
+
+  // Posiciona no bloco do meio e mantem loop continuo ao rolar
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !needsLoop) return;
+    const third = el.scrollWidth / 3;
+    if (el.scrollLeft < 10) el.scrollLeft = third;
+
+    const handleScroll = () => {
+      const t = el.scrollWidth / 3;
+      if (t <= 0) return;
+      if (el.scrollLeft < t * 0.25) el.scrollLeft += t;
+      else if (el.scrollLeft > t * 1.75) el.scrollLeft -= t;
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaY;
+      }
+    };
+
+    el.addEventListener("scroll", handleScroll, { passive: true });
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      el.removeEventListener("scroll", handleScroll);
+      el.removeEventListener("wheel", handleWheel);
+    };
+  }, [needsLoop]);
+
+  const rendered = needsLoop ? [...items, ...items, ...items] : items;
+
+  return (
+    <div
+      ref={containerRef}
+      className="flex flex-nowrap overflow-x-auto gap-1.5 py-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      style={
+        needsLoop
+          ? {
+              maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+              WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
+            }
+          : undefined
+      }
+    >
+      {rendered.map((item, idx) => {
+        const isActive = activeItem.toLowerCase() === item.toLowerCase();
+        return (
+          <button
+            key={`${item}-${idx}`}
+            type="button"
+            onClick={() => onSelect(item)}
+            className={`px-3.5 py-1.5 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              variant === "music"
+                ? isActive
+                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
+                  : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
+                : isActive
+                  ? "bg-white text-black"
+                  : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
+            }`}
+          >
+            {item === "TODOS" ? "TODOS" : item.toUpperCase()}
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+// ============================================================
 const CatalogModal = ({
   isOpen,
   onClose,
@@ -925,7 +1025,7 @@ const CatalogModal = ({
 
           {/* Carrossel 3D Circular Neon (altura fixa mesmo vazio -> ZERO ressalte) */}
           {total === 0 ? (
-            <div className="h-[168px] sm:h-[168px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
+            <div className="h-[178px] sm:h-[174px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
               <Icons.Music4 size={34} className="text-cyan-400/35 mb-2.5" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
@@ -935,7 +1035,7 @@ const CatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[168px] sm:h-[168px] flex items-center justify-center select-none touch-none"
+              className="relative h-[178px] sm:h-[174px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredTracks.map((track, idx) => {
@@ -951,7 +1051,7 @@ const CatalogModal = ({
                 const isActive = isCurrent && isPlaying;
                 const originalIndex = tracks.findIndex((t) => t.id === track.id);
 
-                const yOffset = total === 2 && diff !== 0 ? 38 : diff * 38;
+                const yOffset = total === 2 && diff !== 0 ? 32 : diff * 32;
                 const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
                 const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
@@ -1071,22 +1171,12 @@ const CatalogModal = ({
 
           {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
           <div className="mt-2.5 space-y-2">
-            <div className="flex flex-nowrap overflow-x-auto gap-1.5 pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              {filters.map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`px-3.5 py-1.5 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    activeFilter === filter
-                      ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
-                      : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {filter === "TODOS" ? "TODOS" : filter.toUpperCase()}
-                </button>
-              ))}
-            </div>
+            <LoopFilterStrip
+              items={filters}
+              activeItem={activeFilter}
+              onSelect={setActiveFilter}
+              variant="music"
+            />
 
             <div className="relative w-full">
               <Icons.Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
@@ -1384,7 +1474,7 @@ const DigitalCatalogModal = ({
 
           {/* Palco 3D Circular (ou estado vazio com altura fixa) */}
           {total === 0 ? (
-            <div className="h-[192px] sm:h-[186px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
+            <div className="h-[214px] sm:h-[202px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
               <Icons.Layers size={34} className="text-white/30 mb-2.5" />
               <p className="text-white/70 text-sm">Nenhum projeto encontrado nessa categoria.</p>
               <p className="text-white/40 text-xs mt-1">
@@ -1394,7 +1484,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[192px] sm:h-[186px] flex items-center justify-center select-none touch-none"
+              className="relative h-[214px] sm:h-[202px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -1407,7 +1497,7 @@ const DigitalCatalogModal = ({
                 const isFront = diff === 0;
                 const abs = Math.abs(diff);
 
-                const yOffset = total === 2 && diff !== 0 ? 38 : diff * 38;
+                const yOffset = total === 2 && diff !== 0 ? 32 : diff * 32;
                 const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
                 const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
@@ -1488,21 +1578,13 @@ const DigitalCatalogModal = ({
 
           {/* Classificação dos Projetos ABAIXO do Carrossel */}
           {categories.length > 2 && (
-            <div className="flex flex-nowrap overflow-x-auto gap-1.5 mt-2.5 pb-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-1.5 text-[11px] font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    activeCategory === cat
-                      ? "bg-white text-black"
-                      : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
-                  }`}
-                >
-                  {cat.toUpperCase()}
-                </button>
-              ))}
+            <div className="mt-2">
+              <LoopFilterStrip
+                items={categories}
+                activeItem={activeCategory}
+                onSelect={setActiveCategory}
+                variant="digital"
+              />
             </div>
           )}
 
