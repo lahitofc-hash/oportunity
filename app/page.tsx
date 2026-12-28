@@ -1088,7 +1088,24 @@ const DigitalCatalogModal = ({
       className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
-      <div className="min-h-screen px-6 py-8 pb-24">
+      {/* Fundo arquitetônico sutil (grid + brilho prata no topo) */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+          maskImage: "radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 85%)",
+          WebkitMaskImage: "radial-gradient(ellipse 80% 65% at 50% 15%, black 20%, transparent 85%)",
+        }}
+      />
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          background: "radial-gradient(ellipse 65% 38% at 50% 0%, rgba(255,255,255,0.09), transparent 70%)",
+        }}
+      />
+      <div className="relative z-10 min-h-screen px-6 py-8 pb-24">
         <div className="max-w-2xl mx-auto" onClick={(e) => e.stopPropagation()}>
           {/* Cabeçalho */}
           <div className="flex justify-between items-start gap-4 mb-8">
