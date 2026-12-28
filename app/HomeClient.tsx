@@ -2212,25 +2212,18 @@ const StorytellingCard = () => {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="w-full px-4 py-3 flex items-center justify-between gap-4 text-left cursor-pointer group"
+          className="w-full px-4 py-3 flex items-center justify-center gap-2.5 text-center cursor-pointer group"
         >
-          <div className="flex items-center gap-3.5 min-w-0">
-            <Icons.DoorOpen size={18} className="text-white/75 group-hover:text-white transition-colors shrink-0" />
-            <div className="min-w-0">
-              <span className="text-sm font-medium tracking-wide text-white/90 group-hover:text-white block">
-                Por trás do nome OPORTUNITY
-              </span>
-              <span className="text-xs text-white/65 block">
-                {open ? "Toque para recolher" : "Conheça a história e o significado"}
-              </span>
-            </div>
-          </div>
+          <Icons.DoorOpen size={16} className="text-white/75 group-hover:text-white transition-colors shrink-0" />
+          <span className="text-sm font-medium tracking-wide text-white/90 group-hover:text-white">
+            Por trás do nome OPORTUNITY
+          </span>
           <motion.div
             animate={{ rotate: open ? 180 : 0 }}
             transition={{ duration: 0.25 }}
-            className="text-white/45 group-hover:text-white shrink-0"
+            className="text-white/50 group-hover:text-white shrink-0"
           >
-            <Icons.ChevronDown size={18} />
+            <Icons.ChevronDown size={16} />
           </motion.div>
         </button>
 
@@ -3022,7 +3015,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
           className="mt-4 pt-2 text-center"
         >
-          <span className="text-[11px] tracking-[0.28em] uppercase text-white/65 font-semibold select-none">
+          <span className="text-[10px] tracking-[0.28em] uppercase text-white/40 font-medium select-none">
             DEVELOPED BY OPORTUNITY
           </span>
         </motion.footer>
