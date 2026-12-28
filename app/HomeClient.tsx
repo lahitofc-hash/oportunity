@@ -574,7 +574,24 @@ style={{
 // ============================================================
 // MUSIC PLAYER
 // ============================================================
-const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, currentTime, duration, onSeek, isLight = false }: any) => {
+// MUSIC PLAYER COMPACTO FLUTUANTE (COM VOLUME + TOQUE + CLARO/NOTURNO)
+// ============================================================
+const MusicPlayer = ({
+  track,
+  onClose,
+  onNext,
+  onPrev,
+  isPlaying,
+  onTogglePlay,
+  currentTime,
+  duration,
+  onSeek,
+  volume,
+  isMuted,
+  onVolumeChange,
+  onToggleMute,
+  isLight = false,
+}: any) => {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -585,98 +602,197 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
     return `${mins}:${secs.toString().padStart(2, "0")}`;
   };
 
-  const handleSeek = (e: React.MouseEvent) => {
+  const seekByClientX = (clientX: number) => {
     if (!progressBarRef.current || !duration) return;
     const rect = progressBarRef.current.getBoundingClientRect();
-    const percent = Math.min(Math.max(0, (e.clientX - rect.left) / rect.width), 1);
+    const percent = Math.min(Math.max(0, (clientX - rect.left) / rect.width), 1);
     onSeek(percent * duration);
   };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-    handleSeek(e);
-  };
-
   useEffect(() => {
-    const handleGlobalMouseUp = () => setIsDragging(false);
-    window.addEventListener("mouseup", handleGlobalMouseUp);
-    return () => window.removeEventListener("mouseup", handleGlobalMouseUp);
-  }, []);
+    if (!isDragging) return;
+    const onMove = (e: MouseEvent) => seekByClientX(e.clientX);
+    const onTouch = (e: TouchEvent) => {
+      if (e.touches[0]) seekByClientX(e.touches[0].clientX);
+    };
+    const onUp = () => setIsDragging(false);
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("touchmove", onTouch);
+    window.addEventListener("mouseup", onUp);
+    window.addEventListener("touchend", onUp);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("mouseup", onUp);
+      window.removeEventListener("touchend", onUp);
+    };
+  }, [isDragging, duration]);
 
   if (!track) return null;
 
+  const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const effectiveVolume = isMuted ? 0 : volume;
+
   return (
     <motion.div
-      initial={{ y: 100, opacity: 0 }}
+      initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 100, opacity: 0 }}
-      className={`fixed bottom-0 left-0 right-0 z-50 backdrop-blur-xl border-t transition-colors ${isLight ? "bg-white/95 border-sky-600/20 shadow-[0_-16px_36px_-20px_rgba(15,23,42,0.18)]" : "bg-slate-900/95 border-cyan-500/20 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.8)]"}`}
+      exit={{ y: 80, opacity: 0 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed bottom-2.5 left-2.5 right-2.5 z-50 flex justify-center pointer-events-none"
     >
-      <div className="max-w-md mx-auto p-4">
-        <div className="flex items-center gap-4">
+      <div
+        className={`pointer-events-auto relative w-full max-w-2xl rounded-2xl overflow-hidden border backdrop-blur-xl transition-colors ${
+          isLight
+            ? "bg-white/95 border-sky-600/25 shadow-[0_14px_38px_rgba(15,23,42,0.18)]"
+            : "bg-slate-950/95 border-cyan-500/30 shadow-[0_14px_40px_rgba(0,0,0,0.85)]"
+        }`}
+      >
+        {/* Barra de progresso fina na borda superior (mouse + toque) */}
+        <div
+          ref={progressBarRef}
+          onMouseDown={(e) => {
+            setIsDragging(true);
+            seekByClientX(e.clientX);
+          }}
+          onTouchStart={(e) => {
+            setIsDragging(true);
+            if (e.touches[0]) seekByClientX(e.touches[0].clientX);
+          }}
+          className={`relative h-2 -mb-1 cursor-pointer group flex items-start ${
+            isLight ? "bg-slate-900/10" : "bg-white/10"
+          }`}
+          title="Arraste para avançar ou voltar"
+        >
+          <div
+            className={`h-[3px] transition-[width] duration-100 ${
+              isLight
+                ? "bg-gradient-to-r from-sky-500 to-emerald-500"
+                : "bg-gradient-to-r from-cyan-400 to-emerald-400"
+            }`}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        {/* Linha única compacta (~56px) */}
+        <div className="flex items-center gap-2.5 sm:gap-3 px-3 py-2">
+          {/* Capa pequena */}
           {track.image ? (
-            <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0 shadow-lg">
+            <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border border-white/10">
               <img src={track.image} alt={track.title} className="w-full h-full object-cover" />
             </div>
           ) : (
-            <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center flex-shrink-0 shadow-lg">
-              <Icons.Music size={24} className="text-white" />
+            <div
+              className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                isLight
+                  ? "bg-gradient-to-br from-sky-500 to-emerald-500 text-white"
+                  : "bg-gradient-to-br from-cyan-500/80 to-emerald-500/80 text-slate-950"
+              }`}
+            >
+              <Icons.Music size={16} />
             </div>
           )}
+
+          {/* Título + Artista + Tempo */}
           <div className="flex-1 min-w-0">
-            <p className={`text-[10px] uppercase tracking-wider font-mono ${isLight ? "text-slate-500" : "text-white/40"}`}>Tocando agora</p>
-            <p className={`font-medium truncate text-sm ${isLight ? "text-slate-950" : "text-white"}`}>{track.title}</p>
-            <p className={`text-xs truncate ${isLight ? "text-slate-600" : "text-white/40"}`}>{track.artist}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button onClick={onPrev} className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isLight ? "bg-slate-900/8 hover:bg-slate-900/15" : "bg-white/5 hover:bg-white/10"}`}>
-              <Icons.SkipBack size={16} className={isLight ? "text-slate-800" : "text-white/80"} />
-            </button>
-            <button onClick={onTogglePlay} className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 flex items-center justify-center hover:scale-105 transition-all shadow-[0_0_15px_rgba(0,240,255,0.4)]">
-              {isPlaying ? <Icons.Pause size={18} className="text-slate-950" /> : <Icons.Play size={18} className="text-slate-950 ml-0.5" />}
-            </button>
-            <button onClick={onNext} className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isLight ? "bg-slate-900/8 hover:bg-slate-900/15" : "bg-white/5 hover:bg-white/10"}`}>
-              <Icons.SkipForward size={16} className={isLight ? "text-slate-800" : "text-white/80"} />
-            </button>
-            <button onClick={onClose} className="w-8 h-8 rounded-full bg-red-500/10 hover:bg-red-500/20 flex items-center justify-center ml-1 transition-all">
-              <Icons.X size={16} className="text-red-400" />
-            </button>
-          </div>
-        </div>
-        <div className="mt-3">
-          <div className={`flex justify-between text-[10px] mb-1 font-mono ${isLight ? "text-slate-500" : "text-white/40"}`}>
-            <span>{formatTime(currentTime)}</span>
-            <span>{formatTime(duration)}</span>
-          </div>
-          <div
-            ref={progressBarRef}
-            className={`w-full h-1.5 rounded-full cursor-pointer group ${isLight ? "bg-slate-900/12" : "bg-white/10"}`}
-            onMouseDown={(e) => { setIsDragging(true); handleSeek(e); }}
-            onMouseMove={handleMouseMove}
-            onMouseUp={() => setIsDragging(false)}
-          >
-            <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full relative" style={{ width: `${(currentTime / duration) * 100 || 0}%` }}>
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-cyan-400 rounded-full opacity-0 group-hover:opacity-100 transition-all shadow-[0_0_10px_#00F0FF]" />
+            <p className={`text-xs sm:text-sm font-semibold truncate leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
+              {track.title}
+            </p>
+            <div className="flex items-center gap-2 mt-0.5">
+              <p className={`text-[11px] truncate ${isLight ? "text-slate-600" : "text-white/55"}`}>
+                {track.artist}
+              </p>
+              <span className={`hidden sm:inline text-[10px] font-mono shrink-0 ${isLight ? "text-slate-500" : "text-white/40"}`}>
+                {formatTime(currentTime)}/{formatTime(duration)}
+              </span>
             </div>
           </div>
+
+          {/* Controles compactos */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={onPrev}
+              aria-label="Anterior"
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+              }`}
+            >
+              <Icons.SkipBack size={14} />
+            </button>
+            <button
+              type="button"
+              onClick={onTogglePlay}
+              aria-label={isPlaying ? "Pausar" : "Reproduzir"}
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform hover:scale-105 cursor-pointer ${
+                isLight
+                  ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white"
+                  : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_12px_rgba(0,240,255,0.35)]"
+              }`}
+            >
+              {isPlaying ? <Icons.Pause size={15} /> : <Icons.Play size={15} className="ml-0.5" />}
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label="Próxima"
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+              }`}
+            >
+              <Icons.SkipForward size={14} />
+            </button>
+          </div>
+
+          {/* Volume (Mute no celular e desktop + slider fino no sm+) */}
+          <div className="flex items-center gap-1.5 shrink-0 pl-1 border-l border-white/10">
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-label={isMuted || effectiveVolume === 0 ? "Ativar som" : "Silenciar"}
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+              }`}
+            >
+              {isMuted || effectiveVolume === 0 ? (
+                <Icons.VolumeX size={14} />
+              ) : effectiveVolume < 0.5 ? (
+                <Icons.Volume1 size={14} />
+              ) : (
+                <Icons.Volume2 size={14} />
+              )}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.02"
+              value={effectiveVolume}
+              onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
+              aria-label="Volume"
+              className={`hidden sm:block w-16 h-1 rounded-full cursor-pointer ${
+                isLight ? "accent-sky-600" : "accent-cyan-400"
+              }`}
+            />
+          </div>
+
+          {/* Fechar */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar player"
+            className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+              isLight ? "hover:bg-red-500/15 text-slate-500 hover:text-red-600" : "hover:bg-red-500/20 text-white/50 hover:text-red-400"
+            }`}
+          >
+            <Icons.X size={14} />
+          </button>
         </div>
       </div>
     </motion.div>
   );
 };
 
-// ============================================================
-// MODAL MUSICAL (MÚSICA AUTORAL, JINGLES & TRILHAS)
-// ============================================================
-// MODAL MUSICAL (EDITORIAL LIMPO + PLAYLIST NEON)
-// ============================================================
-// MODAL MUSICAL (EDITORIAL LIMPO + CARROSSEL 3D CIRCULAR NEON)
-// ============================================================
-// MODAL MUSICAL (EDITORIAL LIMPO + CARROSSEL 3D CIRCULAR NEON)
-// ============================================================
-// MODAL MUSICAL (CARROSSEL 3D ACIMA + FILTROS/BUSCA ABAIXO SEM RESSALTE)
-// ============================================================
-// FILTRO HORIZONTAL COM DESLIZE EM LOOP INFINITO
 // ============================================================
 const LoopFilterStrip = ({
   items,
@@ -940,7 +1056,7 @@ const CatalogModal = ({
       className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/95"}`}
     >
       <DynamicTerrainCanvas isLight={isLight} />
-      <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-28" : "pb-3 sm:pb-6"}`}>
+      <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho (mesma distribuição do Modal Tecnológico) */}
           <div className="flex justify-between items-start gap-3 mb-3 sm:mb-4">
@@ -2437,6 +2553,8 @@ export default function HomeClient({ initialData }: { initialData?: any }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.85);
+  const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const fontMap: Record<string, string> = {
@@ -2560,6 +2678,7 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
     if (!currentTrack?.audioUrl) return;
 
     const audio = new Audio(currentTrack.audioUrl);
+    audio.volume = isMuted ? 0 : volume;
     audioRef.current = audio;
 
     const updateTime = () => setCurrentTime(audio.currentTime);
@@ -2588,6 +2707,12 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
       audioRef.current.pause();
     }
   }, [isPlaying]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = isMuted ? 0 : volume;
+    }
+  }, [volume, isMuted]);
 
 // Buscar dados (com abertura instantânea via cache + atualização em segundo plano)
 useEffect(() => {
@@ -3168,6 +3293,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             isOpen={showCatalog}
             onClose={() => {
               setShowCatalog(false);
+              stopAndClosePlayer();
               if (typeof window !== "undefined" && window.location.search === "?musica=1") {
                 window.history.replaceState(null, "", "/");
               }
