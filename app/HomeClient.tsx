@@ -574,7 +574,7 @@ style={{
 // ============================================================
 // MUSIC PLAYER
 // ============================================================
-const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, currentTime, duration, onSeek }: any) => {
+const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, currentTime, duration, onSeek, isLight = false }: any) => {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -610,7 +610,7 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
       initial={{ y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 100, opacity: 0 }}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-slate-900/95 backdrop-blur-xl border-t border-cyan-500/20 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.8)]"
+      className={`fixed bottom-0 left-0 right-0 z-50 backdrop-blur-xl border-t transition-colors ${isLight ? "bg-white/95 border-sky-600/20 shadow-[0_-16px_36px_-20px_rgba(15,23,42,0.18)]" : "bg-slate-900/95 border-cyan-500/20 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.8)]"}`}
     >
       <div className="max-w-md mx-auto p-4">
         <div className="flex items-center gap-4">
@@ -624,19 +624,19 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-white/40 text-[10px] uppercase tracking-wider font-mono">Tocando agora</p>
-            <p className="text-white font-medium truncate text-sm">{track.title}</p>
-            <p className="text-white/40 text-xs truncate">{track.artist}</p>
+            <p className={`text-[10px] uppercase tracking-wider font-mono ${isLight ? "text-slate-500" : "text-white/40"}`}>Tocando agora</p>
+            <p className={`font-medium truncate text-sm ${isLight ? "text-slate-950" : "text-white"}`}>{track.title}</p>
+            <p className={`text-xs truncate ${isLight ? "text-slate-600" : "text-white/40"}`}>{track.artist}</p>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={onPrev} className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all">
-              <Icons.SkipBack size={16} className="text-white/80" />
+            <button onClick={onPrev} className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isLight ? "bg-slate-900/8 hover:bg-slate-900/15" : "bg-white/5 hover:bg-white/10"}`}>
+              <Icons.SkipBack size={16} className={isLight ? "text-slate-800" : "text-white/80"} />
             </button>
             <button onClick={onTogglePlay} className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 flex items-center justify-center hover:scale-105 transition-all shadow-[0_0_15px_rgba(0,240,255,0.4)]">
               {isPlaying ? <Icons.Pause size={18} className="text-slate-950" /> : <Icons.Play size={18} className="text-slate-950 ml-0.5" />}
             </button>
-            <button onClick={onNext} className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all">
-              <Icons.SkipForward size={16} className="text-white/80" />
+            <button onClick={onNext} className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${isLight ? "bg-slate-900/8 hover:bg-slate-900/15" : "bg-white/5 hover:bg-white/10"}`}>
+              <Icons.SkipForward size={16} className={isLight ? "text-slate-800" : "text-white/80"} />
             </button>
             <button onClick={onClose} className="w-8 h-8 rounded-full bg-red-500/10 hover:bg-red-500/20 flex items-center justify-center ml-1 transition-all">
               <Icons.X size={16} className="text-red-400" />
@@ -644,13 +644,13 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
           </div>
         </div>
         <div className="mt-3">
-          <div className="flex justify-between text-[10px] text-white/40 mb-1 font-mono">
+          <div className={`flex justify-between text-[10px] mb-1 font-mono ${isLight ? "text-slate-500" : "text-white/40"}`}>
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration)}</span>
           </div>
           <div
             ref={progressBarRef}
-            className="w-full h-1.5 bg-white/10 rounded-full cursor-pointer group"
+            className={`w-full h-1.5 rounded-full cursor-pointer group ${isLight ? "bg-slate-900/12" : "bg-white/10"}`}
             onMouseDown={(e) => { setIsDragging(true); handleSeek(e); }}
             onMouseMove={handleMouseMove}
             onMouseUp={() => setIsDragging(false)}
@@ -761,9 +761,13 @@ const LoopFilterStrip = ({
             onClick={() => onSelect(item)}
             className={`px-3.5 md:px-4 py-1.5 text-[11px] md:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               variant === "music"
-                ? isActive
-                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
-                  : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
+                ? isLight
+                  ? isActive
+                    ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white"
+                    : "bg-sky-950/10 text-slate-700 hover:bg-sky-950/18 hover:text-slate-950"
+                  : isActive
+                    ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
+                    : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
                 : isLight
                   ? isActive
                     ? "bg-neutral-950 text-white"
@@ -792,6 +796,8 @@ const CatalogModal = ({
   logoUrl,
   emailContato,
   whatsappNumero,
+  isLight = false,
+  onToggleTheme,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -802,6 +808,8 @@ const CatalogModal = ({
   logoUrl?: string;
   emailContato?: string;
   whatsappNumero?: string;
+  isLight?: boolean;
+  onToggleTheme?: () => void;
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("TODOS");
@@ -929,43 +937,57 @@ const CatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
+      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/95"}`}
     >
-      <DynamicTerrainCanvas />
+      <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-28" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho (mesma distribuição do Modal Tecnológico) */}
           <div className="flex justify-between items-start gap-3 mb-3 sm:mb-4">
             <div className="flex items-center gap-3 sm:gap-4">
               {logoUrl && (
-                <img
-                  src={logoUrl}
-                  alt="OPORTUNITY Música"
-                  className="h-16 sm:h-20 w-auto object-contain shrink-0 drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
-                />
+                <div className={`shrink-0 transition-all ${isLight ? "bg-slate-950 px-2.5 py-1.5 rounded-xl shadow-md" : ""}`}>
+                  <img
+                    src={logoUrl}
+                    alt="L'A HIT Música"
+                    className="h-14 sm:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                  />
+                </div>
               )}
               <div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-white leading-tight">
+                <h2 className={`text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
                   Música Autoral &amp; Jingles
                 </h2>
-                <p className="text-xs md:text-base text-white/75 mt-1 leading-snug">
+                <p className={`text-xs md:text-base mt-1 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
                   Criação musical exclusiva para empresas, campanhas, marcas e artistas.
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Fechar"
-              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-            >
-              <Icons.X size={20} className="text-white/80" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {onToggleTheme && (
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                >
+                  {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar"
+                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+              >
+                <Icons.X size={20} />
+              </button>
+            </div>
           </div>
 
           {/* Serviços */}
-          <div className="mb-3 pb-3 sm:mb-4 sm:pb-4 border-b border-cyan-500/15">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 mb-3">
+          <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
+            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
@@ -973,10 +995,10 @@ const CatalogModal = ({
                 const Icon = item.Icon;
                 return (
                   <div key={item.titulo} className="flex items-start gap-2.5 select-text">
-                    <Icon size={15} className="text-cyan-300/85 mt-0.5 shrink-0" />
+                    <Icon size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-sky-600" : "text-cyan-300/85"}`} />
                     <div>
-                      <h3 className="text-xs md:text-base font-semibold text-white">{item.titulo}</h3>
-                      <p className="text-xs md:text-sm text-white/75 leading-relaxed mt-1">{item.desc}</p>
+                      <h3 className={`text-xs md:text-base font-semibold ${isLight ? "text-slate-950" : "text-white"}`}>{item.titulo}</h3>
+                      <p className={`text-xs md:text-sm leading-relaxed mt-1 ${isLight ? "text-slate-600" : "text-white/75"}`}>{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -986,7 +1008,7 @@ const CatalogModal = ({
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300 flex items-center gap-2">
+            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-2 ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
               <Icons.Headphones size={12} /> Portfólio sonoro
             </p>
 
@@ -999,19 +1021,19 @@ const CatalogModal = ({
                     aria-label={`Ir para faixa ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
                     className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === safeIndex ? "w-5 bg-cyan-300" : "w-1.5 bg-white/25 hover:bg-cyan-300/60"
+                      idx === safeIndex ? (isLight ? "w-5 bg-sky-600" : "w-5 bg-cyan-300") : (isLight ? "w-1.5 bg-slate-900/20 hover:bg-sky-600/60" : "w-1.5 bg-white/25 hover:bg-cyan-300/60")
                     }`}
                   />
                 ))}
               </div>
-              <span className="text-[11px] font-mono text-cyan-200/80 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full">
+              <span className={`text-[11px] font-mono border px-2 py-0.5 rounded-full ${isLight ? "text-sky-800 bg-sky-600/10 border-sky-600/25" : "text-cyan-200/80 bg-cyan-500/10 border-cyan-400/25"}`}>
                 {String(safeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={prevTrackDeck}
                 aria-label="Faixa anterior"
-                className="w-7 h-7 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/30 text-sky-700 hover:text-sky-950" : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/35 text-cyan-200 hover:text-white"}`}
               >
                 <Icons.ChevronUp size={15} />
               </button>
@@ -1019,7 +1041,7 @@ const CatalogModal = ({
                 type="button"
                 onClick={nextTrackDeck}
                 aria-label="Próxima faixa"
-                className="w-7 h-7 rounded-full bg-cyan-500/10 hover:bg-cyan-400/25 border border-cyan-400/35 flex items-center justify-center text-cyan-200 hover:text-white transition-colors cursor-pointer"
+                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/30 text-sky-700 hover:text-sky-950" : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/35 text-cyan-200 hover:text-white"}`}
               >
                 <Icons.ChevronDown size={15} />
               </button>
@@ -1085,9 +1107,15 @@ const CatalogModal = ({
                     className={`absolute w-full rounded-2xl overflow-hidden border group cursor-pointer transition-colors ${
                       isFront
                         ? isActive
-                          ? "bg-[#051b1a] border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
-                          : "bg-[#061523] border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
-                        : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
+                          ? isLight
+                            ? "bg-white border-emerald-500/80 shadow-[0_18px_40px_rgba(5,150,105,0.18)]"
+                            : "bg-[#051b1a] border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
+                          : isLight
+                            ? "bg-white border-sky-600/45 hover:border-sky-600/75 shadow-[0_18px_40px_rgba(2,132,199,0.14)]"
+                            : "bg-[#061523] border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                        : isLight
+                          ? "bg-slate-100 border-sky-600/20 hover:border-sky-600/45"
+                          : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
                     }`}
                   >
                     <span
@@ -1138,14 +1166,14 @@ const CatalogModal = ({
                       )}
 
                       <div className="flex-1 min-w-0">
-                        <h4 className={`text-base font-semibold truncate ${isActive ? "text-emerald-200" : "text-white"}`}>
+                        <h4 className={`text-base font-semibold truncate ${isActive ? (isLight ? "text-emerald-700" : "text-emerald-200") : (isLight ? "text-slate-950" : "text-white")}`}>
                           {track.title}
                         </h4>
-                        <p className="text-xs text-white/55 truncate mt-0.5">
+                        <p className={`text-xs truncate mt-0.5 ${isLight ? "text-slate-600" : "text-white/55"}`}>
                           {track.artist}
                           {track.genre ? ` • ${track.genre}` : ""}
                         </p>
-                        <span className="inline-block text-[10px] font-medium text-cyan-300/80 mt-1.5">
+                        <span className={`inline-block text-[10px] font-medium mt-1.5 ${isLight ? "text-sky-700" : "text-cyan-300/80"}`}>
                           {isFront
                             ? isActive
                               ? "Tocando agora"
@@ -1178,26 +1206,26 @@ const CatalogModal = ({
               items={filters}
               activeItem={activeFilter}
               onSelect={setActiveFilter}
-              variant="music"
+              variant="music" isLight={isLight}
             />
 
             <div className="relative w-full">
-              <Icons.Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+              <Icons.Search size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-400" : "text-white/40"}`} />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar faixa, artista ou estilo..."
-                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-colors"
+                className={`w-full border rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm outline-none transition-colors ${isLight ? "bg-white border-sky-900/15 text-slate-900 placeholder:text-slate-400 focus:border-sky-600/60" : "bg-slate-900/60 border-white/10 text-white placeholder:text-white/35 focus:border-cyan-400/60"}`}
               />
             </div>
           </div>
 
           {/* CTA final compacto */}
-          <div className="mt-2.5 pt-3 sm:mt-4 sm:pt-4 border-t border-cyan-500/20">
+          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
               <div>
-                <h3 className="text-sm sm:text-base font-semibold text-white text-center sm:text-left">
+                <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-slate-950" : "text-white"}`}>
                   Quer uma música ou jingle exclusivo?
                 </h3>
                 
@@ -1206,7 +1234,7 @@ const CatalogModal = ({
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-sm px-5 py-3 rounded-2xl shadow-[0_0_24px_rgba(0,240,255,0.2)] transition-all shrink-0"
+                className={`inline-flex items-center justify-center gap-2 hover:brightness-110 font-bold text-sm px-5 py-3 rounded-2xl transition-all shrink-0 ${isLight ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-[0_10px_24px_rgba(2,132,199,0.22)]" : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(0,240,255,0.2)]"}`}
               >
                 <Icons.MessageCircle size={17} />
                 <span>Solicitar orçamento no WhatsApp</span>
@@ -1814,7 +1842,7 @@ return <StarGalaxyBackground themeColor={themeColor} highlightColor={highlightCo
 // ============================================================
 // EFEITO DE ONDAS DINÂMICAS (ORIGINAL)
 // ============================================================
-const DynamicTerrainCanvas = () => {
+const DynamicTerrainCanvas = ({ isLight = false }: { isLight?: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   
   useEffect(() => {
@@ -1835,13 +1863,13 @@ const DynamicTerrainCanvas = () => {
       });
     }
     const animate = () => {
-ctx.fillStyle = "rgba(2, 6, 23, 0.2)";      ctx.fillRect(0, 0, width, height);
+ctx.fillStyle = isLight ? "rgba(240, 247, 252, 0.26)" : "rgba(2, 6, 23, 0.2)";      ctx.fillRect(0, 0, width, height);
       ctx.lineWidth = 1.2;
       lines.forEach((line, i) => {
         const gradient = ctx.createLinearGradient(0, 0, width, 0);
-        gradient.addColorStop(0, "rgba(2, 6, 23, 0)");
-        gradient.addColorStop(0.5, `rgba(59, 130, 246, ${0.1 + (i / rows) * 0.3})`);
-        gradient.addColorStop(1, "rgba(2, 6, 23, 0)");
+        gradient.addColorStop(0, isLight ? "rgba(240, 247, 252, 0)" : "rgba(2, 6, 23, 0)");
+        gradient.addColorStop(0.5, isLight ? `rgba(2, 132, 199, ${0.09 + (i / rows) * 0.25})` : `rgba(59, 130, 246, ${0.1 + (i / rows) * 0.3})`);
+        gradient.addColorStop(1, isLight ? "rgba(240, 247, 252, 0)" : "rgba(2, 6, 23, 0)");
         ctx.beginPath();
         ctx.strokeStyle = gradient;
         for (let x = 0; x <= width; x += 12) {
@@ -1874,7 +1902,7 @@ ctx.fillStyle = "rgba(2, 6, 23, 0.2)";      ctx.fillRect(0, 0, width, height);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isLight]);
 return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none" style={{ width: '100vw', height: '100vh', zIndex: 0 }} />;};
 
 // ============================================================
@@ -3151,6 +3179,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
             logoUrl={config.nome_artista?.startsWith("http") ? config.nome_artista : ""}
             emailContato={(links.find((l) => l.url?.startsWith("mailto:"))?.url || "").replace(/^mailto:/i, "").trim()}
             whatsappNumero={((links.find((l) => /wa\.me\/\d+/i.test(l.url || ""))?.url || "").match(/wa\.me\/(\d+)/i) || [])[1] || WHATSAPP_DIGITAL}
+            isLight={isLight}
+            onToggleTheme={toggleTheme}
           />
         )}
       </AnimatePresence>
