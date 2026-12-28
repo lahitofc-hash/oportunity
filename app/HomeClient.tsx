@@ -929,7 +929,7 @@ const CatalogModal = ({
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-28" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho */}
-          <div className="flex justify-between items-start gap-3 mb-4">
+          <div className="flex justify-between items-start gap-3 mb-3 sm:mb-4">
             <div className="flex items-center gap-4">
               {logoUrl && (
                 <img
@@ -961,7 +961,7 @@ const CatalogModal = ({
           </div>
 
           {/* Serviços */}
-          <div className="mb-4 pb-4 border-b border-cyan-500/15">
+          <div className="mb-3 pb-3 sm:mb-4 sm:pb-4 border-b border-cyan-500/15">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/65 mb-3">
               O que criamos
             </p>
@@ -1191,10 +1191,10 @@ const CatalogModal = ({
           </div>
 
           {/* CTA final compacto */}
-          <div className="mt-4 pt-4 border-t border-cyan-500/20">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mt-2.5 pt-3 sm:mt-4 sm:pt-4 border-t border-cyan-500/20">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
               <div>
-                <h3 className="text-sm sm:text-base font-semibold text-white">
+                <h3 className="text-sm sm:text-base font-semibold text-white text-center sm:text-left">
                   Quer uma música ou jingle exclusivo?
                 </h3>
                 
