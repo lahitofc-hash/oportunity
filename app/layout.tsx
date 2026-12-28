@@ -8,10 +8,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   icons: {
     icon: [
-      { url: "/icon-dark.png", media: "(prefers-color-scheme: light)", type: "image/png" },
-      { url: "/icon-light.png", media: "(prefers-color-scheme: dark)", type: "image/png" },
+      { url: "/icon-light.png?v=3", type: "image/png" },
+      { url: "/icon-dark.png?v=3", media: "(prefers-color-scheme: light)", type: "image/png" },
+      { url: "/icon-light.png?v=3", media: "(prefers-color-scheme: dark)", type: "image/png" },
     ],
-    apple: "/icon-dark.png",
+    shortcut: "/icon-light.png?v=3",
+    apple: "/icon-dark.png?v=3",
   },
   title: "OPORTUNITY | Tecnologia & Música",
   description:

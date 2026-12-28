@@ -6,7 +6,7 @@ import Papa from "papaparse";
 import * as Icons from "lucide-react";
 
 const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTXnjxOqkKTKOmnug9Funni_Z3HM43MeSjObI8Wq2HLxdwtUsuHof1HI-HcvsouhIDkB90bGt79XbL/pub?output=csv";
-const LOGO_DIGITAL = "/logo-oportunity.jpeg";
+const LOGO_DIGITAL = "/logo-oportunity.png";
 const WHATSAPP_DIGITAL = "5532998078161";
 
 // ============================================================
@@ -1094,11 +1094,11 @@ const DigitalCatalogModal = ({
           <div className="flex justify-between items-start gap-4 mb-8">
             <div className="flex items-center gap-4">
               {LOGO_DIGITAL ? (
-                <div className="w-24 h-10 bg-black overflow-hidden flex items-center justify-center shrink-0">
+                <div className="w-28 h-12 flex items-center justify-center shrink-0">
                   <img
                     src={LOGO_DIGITAL}
                     alt="OPORTUNITY"
-                    className="w-full h-auto mix-blend-screen select-none pointer-events-none"
+                    className="w-full h-auto select-none pointer-events-none"
                   />
                 </div>
               ) : (
@@ -2082,11 +2082,11 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[300px] sm:max-w-[330px] mx-auto aspect-[12/5] overflow-hidden flex items-center justify-center">
+                <div className="w-full max-w-[300px] sm:max-w-[330px] mx-auto h-auto flex items-center justify-center">
                   <img
                     src={LOGO_DIGITAL}
                     alt="OPORTUNITY"
-                    className="w-full h-auto mix-blend-screen select-none pointer-events-none drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
+                    className="w-full h-auto select-none pointer-events-none drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
                   />
                 </div>
               </>
