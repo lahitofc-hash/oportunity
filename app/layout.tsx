@@ -1,12 +1,39 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const SITE_URL = "https://suaoportunity.vercel.app";
+
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://oportunity.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  title: "OPORTUNITY | Soluções Digitais, Música Autoral & Jingles",
+  description:
+    "Criação de sites, Linktrees profissionais e catálogos interativos sob medida, além de músicas autorais, jingles e trilhas sob encomenda para empresas e artistas.",
+  keywords: [
+    "OPORTUNITY",
+    "criação de sites",
+    "linktree profissional",
+    "catálogo digital",
+    "catálogo para corretor",
+    "jingle sob encomenda",
+    "jingle para empresa",
+    "música autoral",
+    "identidade sonora",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   icons: {
     icon: [
       { url: "/icon.svg?v=5", type: "image/svg+xml" },
@@ -14,13 +41,12 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg?v=5",
     apple: "/icon-dark.png",
   },
-  title: "OPORTUNITY | Tecnologia & Música",
-  description:
-    "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida. Do papel ao palco, da ideia à tela.",
   openGraph: {
-    title: "OPORTUNITY | Tecnologia & Música",
+    title: "OPORTUNITY | Soluções Digitais, Música Autoral & Jingles",
     description:
-      "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida.",
+      "Sites, Linktrees e catálogos sob medida + criação de músicas autorais e jingles para marcas e artistas.",
+    url: SITE_URL,
+    siteName: "OPORTUNITY",
     type: "website",
     locale: "pt_BR",
     images: [
@@ -34,10 +60,42 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "OPORTUNITY | Tecnologia & Música",
+    title: "OPORTUNITY | Soluções Digitais, Música Autoral & Jingles",
     description:
-      "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida.",
+      "Sites, Linktrees e catálogos sob medida + criação de músicas autorais e jingles para marcas e artistas.",
     images: ["/og-image.jpeg"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "OPORTUNITY",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo-oportunity.png`,
+  image: `${SITE_URL}/og-image.jpeg`,
+  description:
+    "Criação de sites, Linktrees profissionais e catálogos interativos sob medida, e composição de músicas autorais, jingles e trilhas sob encomenda.",
+  areaServed: "BR",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços OPORTUNITY",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Sites, Linktrees e Catálogos Interativos",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Músicas Autorais, Jingles e Trilhas sob Encomenda",
+        },
+      },
+    ],
   },
 };
 
@@ -54,6 +112,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body
