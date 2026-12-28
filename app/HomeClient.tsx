@@ -935,7 +935,7 @@ const CatalogModal = ({
                 <img
                   src={logoUrl}
                   alt="OPORTUNITY Música"
-                  className="h-12 sm:h-14 w-auto object-contain shrink-0 drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                  className="h-16 sm:h-20 w-auto object-contain shrink-0 drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
                 />
               )}
               <div>
