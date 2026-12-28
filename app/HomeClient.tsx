@@ -2780,7 +2780,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                           {isCatalog ? "Música Autoral & Jingles" : link.label}
                         </span>
                         {isCatalog && (
-                          <span className="text-xs text-white/65 block">Para empresas, marcas e artistas • Jingles sob encomenda</span>
+                          <span className="text-xs text-white/65 block">Composições e Jingles sob medida</span>
                         )}
                       </div>
                     </div>
