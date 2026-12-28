@@ -1626,7 +1626,7 @@ const LoadingSpinner = () => (
 // ============================================================
 // COMPONENTE DO CARD DE EMAIL (MESMO ESTILO DOS CARDS 3D)
 // ============================================================
-const EmailCard = ({ link, index, themeColor, highlightColor, fontFamily, fontSize, getIcon }: any) => {
+const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontFamily, fontSize, getIcon }: any) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -1639,9 +1639,9 @@ const EmailCard = ({ link, index, themeColor, highlightColor, fontFamily, fontSi
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
+      transition={{ duration: 0.4, delay: customDelay ?? index * 0.05, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ scale: 1.01, y: -2, zIndex: 10, transition: { type: "spring", stiffness: 300, damping: 20 } }}
       whileTap={{ scale: 0.98 }}
       onClick={handleCopy}
@@ -1746,7 +1746,12 @@ const StorytellingCard = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="w-full mt-2">
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.42, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full mt-2"
+    >
       <div className="flex items-center gap-2 px-1 mb-3">
         <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
         <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">
@@ -1828,7 +1833,7 @@ const StorytellingCard = () => {
           )}
         </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -2202,7 +2207,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         )}
 
         {/* Nome neutro principal (logo musical vai dentro de Alguns Lançamentos) */}
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="text-center mb-4">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.02, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-4">
           {config.nome_artista && (
             config.nome_artista.startsWith("http") ? (
               <>
@@ -2224,7 +2229,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-center mb-10">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-10">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: config.cor_bio || themeColor }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: config.cor_slogan || themeColor }}>{config.slogan}</p>          )}
         </motion.div>
@@ -2240,10 +2245,19 @@ const normalLinks = links.filter(link => !link.link_png_social);
     const musicLinks = normalLinks.filter((l) => !isEmailLink(l) && !isWhatsappLink(l) && !isInstagramLink(l));
     const contactLinks = normalLinks.filter((l) => isEmailLink(l) || isWhatsappLink(l) || isInstagramLink(l));
 
-    const renderMusica = (margem: string) => {
+    const easeOut = [0.22, 1, 0.36, 1] as const;
+
+    const renderMusica = (margem: string, baseDelay: number) => {
       if (musicLinks.length === 0) return null;
       return (
-        <div key="musica" className="w-full space-y-3" style={{ marginBottom: margem }}>
+        <motion.div
+          key="musica"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
+          className="w-full space-y-3"
+          style={{ marginBottom: margem }}
+        >
           <div className="flex items-center gap-2 px-1">
             <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
             <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
@@ -2259,9 +2273,9 @@ const normalLinks = links.filter(link => !link.link_png_social);
             return (
               <motion.div
                 key={`music-${index}`}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
+                transition={{ duration: 0.38, delay: baseDelay + 0.04 + index * 0.05, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -3 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
@@ -2304,12 +2318,19 @@ const normalLinks = links.filter(link => !link.link_png_social);
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       );
     };
 
-    const renderDigital = (margem: string) => (
-      <div key="digital" className="w-full space-y-3" style={{ marginBottom: margem }}>
+    const renderDigital = (margem: string, baseDelay: number) => (
+      <motion.div
+        key="digital"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
+        className="w-full space-y-3"
+        style={{ marginBottom: margem }}
+      >
         <div className="flex items-center gap-2 px-1">
           <span className="w-1.5 h-1.5 rounded-full bg-white" />
           <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
@@ -2318,9 +2339,9 @@ const normalLinks = links.filter(link => !link.link_png_social);
           <div className="flex-1 h-px bg-white/10" />
         </div>
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.12, type: "spring", stiffness: 80, damping: 12 }}
+          transition={{ duration: 0.38, delay: baseDelay + 0.04, ease: easeOut }}
           whileHover={{ scale: 1.02, y: -3 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setShowDigitalCatalog(true)}
@@ -2348,13 +2369,20 @@ const normalLinks = links.filter(link => !link.link_png_social);
             </div>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     );
 
-    const renderContato = (margem: string) => {
+    const renderContato = (margem: string, baseDelay: number) => {
       if (contactLinks.length === 0) return null;
       return (
-        <div key="contato" className="w-full space-y-3" style={{ marginBottom: margem }}>
+        <motion.div
+          key="contato"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
+          className="w-full space-y-3"
+          style={{ marginBottom: margem }}
+        >
           <div className="flex items-center gap-2 px-1">
             <span className="w-1.5 h-1.5 rounded-full bg-white/30" />
             <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
@@ -2363,12 +2391,14 @@ const normalLinks = links.filter(link => !link.link_png_social);
             <div className="flex-1 h-px bg-white/10" />
           </div>
           {contactLinks.map((link, index) => {
+            const itemDelay = baseDelay + 0.04 + index * 0.05;
             if (isEmailLink(link)) {
               return (
                 <EmailCard
                   key={`email-${index}`}
                   link={link}
                   index={index}
+                  customDelay={itemDelay}
                   themeColor="#ffffff"
                   highlightColor="#e5e7eb"
                   fontFamily={fontMap.padrao}
@@ -2383,9 +2413,9 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
+                transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className="relative group block p-4 rounded-2xl transition-all duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
@@ -2405,17 +2435,19 @@ const normalLinks = links.filter(link => !link.link_png_social);
               </motion.a>
             );
           })}
-        </div>
+        </motion.div>
       );
     };
 
+    let slot = 0;
     const elementos = secoes.map((secaoTrim: string, i: number) => {
       const margem = `${(Number(espacamentos[i]) || 8) * 4}px`;
 
       if (secaoTrim === "countdown") {
         if (activeCountdowns.length === 0) return null;
+        const baseDelay = 0.15 + slot++ * 0.08;
         return (
-          <motion.div key="countdown" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}
+          <motion.div key="countdown" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
             className="w-full" style={{ marginBottom: margem }}>
             <div className="flex items-center justify-center gap-2 mb-4">
               {config.icone_countdown && getIcon(config.icone_countdown, config.cor_icone_countdown)}
@@ -2434,14 +2466,15 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
       if (secaoTrim === "social") {
         if (socialLinks.length === 0) return null;
+        const baseDelay = 0.15 + slot++ * 0.08;
         return (
-          <motion.div key="social" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+          <motion.div key="social" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
             className="w-full" style={{ marginBottom: margem }}>
             <div className="flex justify-center gap-4 flex-wrap py-2">
               {socialLinks.map((link, index) => (
                 <motion.a key={`social-${index}`} href={link.url} target="_blank" rel="noopener noreferrer"
-                  initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: index * 0.08, type: "spring", stiffness: 200 }}
+                  initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35, delay: baseDelay + index * 0.04, ease: easeOut }}
                   whileHover={{ y: -4, scale: parseFloat(link.zoom_social || "1.2"), zIndex: 50 }}
                   className="flex flex-col items-center gap-1.5 group relative" style={{ width: "70px", zIndex: 1 }}
                 >
@@ -2475,16 +2508,19 @@ const normalLinks = links.filter(link => !link.link_png_social);
         );
       }
 
-      if (secaoTrim === "digital") return renderDigital(margem);
-      if (secaoTrim === "musica") return renderMusica(margem);
-      if (secaoTrim === "contato") return renderContato(margem);
+      if (secaoTrim === "digital") return renderDigital(margem, 0.15 + slot++ * 0.08);
+      if (secaoTrim === "musica") return musicLinks.length > 0 ? renderMusica(margem, 0.15 + slot++ * 0.08) : null;
+      if (secaoTrim === "contato") return contactLinks.length > 0 ? renderContato(margem, 0.15 + slot++ * 0.08) : null;
 
       if (secaoTrim === "links") {
+        const d1 = 0.15 + slot++ * 0.08;
+        const d2 = 0.15 + slot++ * 0.08;
+        const d3 = 0.15 + slot++ * 0.08;
         return (
           <div key="links" className="w-full space-y-7" style={{ marginBottom: margem }}>
-            {renderMusica("0px")}
-            {renderDigital("0px")}
-            {renderContato("0px")}
+            {renderMusica("0px", d1)}
+            {renderDigital("0px", d2)}
+            {renderContato("0px", d3)}
           </div>
         );
       }
@@ -2498,11 +2534,16 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
         <StorytellingCard />
 
-        <footer className="mt-12 pt-8 text-center">
+        <motion.footer
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 pt-8 text-center"
+        >
           <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
             DEVELOPED BY OPORTUNITY
           </span>
-        </footer>
+        </motion.footer>
       </div>
 
       {/* Player de Música */}
