@@ -1236,6 +1236,8 @@ const DigitalCatalogModal = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
   const prismaRef = useRef<HTMLDivElement | null>(null);
+  const lightRef = useRef<HTMLDivElement | null>(null);
+  const gridLightRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef(0);
 
   const projetos = projetosSheet;
@@ -1315,10 +1317,21 @@ const DigitalCatalogModal = ({
   useEffect(() => {
     if (!isOpen) return;
     const onMove = (e: MouseEvent) => {
-      if (!prismaRef.current) return;
-      const x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 32;
-      const y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 32;
-      prismaRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      const px = (e.clientX / Math.max(window.innerWidth, 1)) * 100;
+      const py = (e.clientY / Math.max(window.innerHeight, 1)) * 100;
+      if (prismaRef.current) {
+        const x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 42;
+        const y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 42;
+        prismaRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
+      if (lightRef.current) {
+        lightRef.current.style.setProperty("--lx", `${px}%`);
+        lightRef.current.style.setProperty("--ly", `${py}%`);
+      }
+      if (gridLightRef.current) {
+        gridLightRef.current.style.setProperty("--lx", `${px}%`);
+        gridLightRef.current.style.setProperty("--ly", `${py}%`);
+      }
     };
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
@@ -1375,6 +1388,38 @@ const DigitalCatalogModal = ({
         }}
       />
 
+      {/* 1b. Grade iluminada onde a luz pura encosta */}
+      <div
+        ref={gridLightRef}
+        className="fixed inset-0 pointer-events-none z-0"
+        style={
+          {
+            "--lx": "42%",
+            "--ly": "26%",
+            backgroundImage:
+              "linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(360px circle at var(--lx) var(--ly), black 0%, transparent 72%)",
+            WebkitMaskImage: "radial-gradient(360px circle at var(--lx) var(--ly), black 0%, transparent 72%)",
+          } as React.CSSProperties
+        }
+      />
+
+      {/* 1c. Luz pura interagindo com a grade */}
+      <div
+        ref={lightRef}
+        className="fixed inset-0 pointer-events-none z-0"
+        style={
+          {
+            "--lx": "42%",
+            "--ly": "26%",
+            background:
+              "radial-gradient(460px circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.18), rgba(226, 232, 240, 0.07) 40%, transparent 72%)",
+            mixBlendMode: "screen",
+          } as React.CSSProperties
+        }
+      />
+
       {/* 2. Luz incidente suave entrando pelo canto superior esquerdo */}
       <div
         className="fixed pointer-events-none z-0"
@@ -1409,7 +1454,7 @@ const DigitalCatalogModal = ({
         <div
           className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-4 sm:p-7 md:p-9 rounded-3xl"
           style={{
-            background: "rgba(11, 13, 18, 0.72)",
+            background: "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(24px) saturate(140%)",
             WebkitBackdropFilter: "blur(24px) saturate(140%)",
             border: "1px solid rgba(255, 255, 255, 0.08)",
