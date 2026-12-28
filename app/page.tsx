@@ -2252,8 +2252,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
       return (
         <motion.div
           key="musica"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
           className="w-full space-y-3"
           style={{ marginBottom: margem }}
@@ -2377,8 +2377,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
       return (
         <motion.div
           key="contato"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
           className="w-full space-y-3"
           style={{ marginBottom: margem }}
@@ -2418,7 +2418,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative group block p-4 rounded-2xl transition-all duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
+                className="relative group block p-4 rounded-2xl transition-colors duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
                 style={{ backdropFilter: "blur(20px)" }}
               >
                 <div className="flex items-center justify-between">
