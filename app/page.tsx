@@ -6,7 +6,7 @@ import Papa from "papaparse";
 import * as Icons from "lucide-react";
 
 const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTXnjxOqkKTKOmnug9Funni_Z3HM43MeSjObI8Wq2HLxdwtUsuHof1HI-HcvsouhIDkB90bGt79XbL/pub?output=csv";
-const LOGO_DIGITAL = ""; // <-- Cole aqui a URL da nova logo de Projetos Digitais quando criar
+const LOGO_DIGITAL = "/logo-oportunity.jpeg";
 const WHATSAPP_DIGITAL = "5532998078161";
 
 // ============================================================
@@ -42,6 +42,15 @@ interface Countdown {
   icon?: string;
   iconColor?: string;
   showMute?: boolean;
+}
+
+interface DigitalProject {
+  id: string;
+  tag: string;
+  titulo: string;
+  desc: string;
+  url: string;
+  imagem?: string;
 }
 
 // ============================================================
@@ -106,21 +115,16 @@ return IconComponent ? <IconComponent size={12} /> : null;  };
     return imageExtensions.test(url);
   };
   
-const isVideo = countdown.videoUrl && !isImageUrl(countdown.videoUrl);
-const isImage = countdown.videoUrl && isImageUrl(countdown.videoUrl);
+const isImage = Boolean(countdown.videoUrl && isImageUrl(countdown.videoUrl));
+  const isYouTube = Boolean(countdown.videoUrl && (countdown.videoUrl.includes('youtube.com') || countdown.videoUrl.includes('youtu.be')));
+  const isInstagram = Boolean(countdown.videoUrl && countdown.videoUrl.includes('instagram.com'));
+  const isVideo = Boolean(countdown.videoUrl && !isImage && !isYouTube && !isInstagram);
 
-// YouTube
-const isYouTube = countdown.videoUrl && 
-  (countdown.videoUrl.includes('youtube.com') || 
-   countdown.videoUrl.includes('youtu.be'));
-
-   const isInstagram = countdown.videoUrl && 
-  countdown.videoUrl.includes('instagram.com');
-const getYouTubeId = (url?: string) => {
-  if (!url) return '';
-  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
-  return match ? match[1] : url;
-};
+  const getYouTubeId = (url?: string) => {
+    if (!url) return '';
+    const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([^&\s?/]+)/);
+    return match ? match[1] : url;
+  };
 
   const toggleVideo = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -661,9 +665,19 @@ const MusicPlayer = ({ track, onClose, onNext, onPrev, isPlaying, onTogglePlay, 
 };
 
 // ============================================================
-// CATÁLOGO MODAL
+// MODAL MUSICAL (MÚSICA AUTORAL, JINGLES & TRILHAS)
 // ============================================================
-const CatalogModal = ({ isOpen, onClose, tracks, onPlayTrack, currentTrackId, isPlaying, logoUrl }: {
+const CatalogModal = ({
+  isOpen,
+  onClose,
+  tracks,
+  onPlayTrack,
+  currentTrackId,
+  isPlaying,
+  logoUrl,
+  emailContato,
+  whatsappNumero,
+}: {
   isOpen: boolean;
   onClose: () => void;
   tracks: Track[];
@@ -671,12 +685,15 @@ const CatalogModal = ({ isOpen, onClose, tracks, onPlayTrack, currentTrackId, is
   currentTrackId: string;
   isPlaying: boolean;
   logoUrl?: string;
+  emailContato?: string;
+  whatsappNumero?: string;
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("TODOS");
+  const [copiado, setCopiado] = useState(false);
 
   const filters = useMemo(() => {
-    const genres = new Set(tracks.map(t => t.genre).filter(Boolean));
+    const genres = new Set(tracks.map((t) => t.genre).filter(Boolean));
     return ["TODOS", ...Array.from(genres)];
   }, [tracks]);
 
@@ -685,31 +702,55 @@ const CatalogModal = ({ isOpen, onClose, tracks, onPlayTrack, currentTrackId, is
       if (activeFilter !== "TODOS" && track.genre !== activeFilter) return false;
       if (searchTerm.trim() !== "") {
         const term = searchTerm.toLowerCase();
-        return track.title.toLowerCase().includes(term) ||
+        return (
+          track.title.toLowerCase().includes(term) ||
           track.artist.toLowerCase().includes(term) ||
-          track.genre.toLowerCase().includes(term);
+          track.genre.toLowerCase().includes(term)
+        );
       }
       return true;
     });
   }, [tracks, activeFilter, searchTerm]);
 
-// Botão "Voltar" do navegador
-useEffect(() => {
-  if (!isOpen) return;
-  
-  window.history.pushState({ modalOpen: true }, "");
-  
-  const handlePopState = () => {
-    onClose();
-  };
-  
-  window.addEventListener("popstate", handlePopState);
-  return () => window.removeEventListener("popstate", handlePopState);
-}, [isOpen, onClose]);
-
-
+  useEffect(() => {
+    if (!isOpen) return;
+    window.history.pushState({ modalOpen: true }, "");
+    const handlePopState = () => onClose();
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
+    "Olá! Vi o catálogo musical da OPORTUNITY e gostaria de um orçamento para música autoral / jingle sob encomenda."
+  )}`;
+
+  const copiarEmail = () => {
+    if (!emailContato) return;
+    navigator.clipboard.writeText(emailContato).then(() => {
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2200);
+    });
+  };
+
+  const servicos = [
+    {
+      titulo: "Jingles & Campanhas",
+      desc: "Músicas marcantes para anúncios, rádio, redes sociais e lançamentos de marca.",
+      Icon: Icons.Radio,
+    },
+    {
+      titulo: "Músicas Autorais",
+      desc: "Composições inéditas sob medida para artistas, duplas e projetos musicais.",
+      Icon: Icons.Mic2,
+    },
+    {
+      titulo: "Trilhas & Identidade Sonora",
+      desc: "Áudio exclusivo para vídeos, reels, podcasts, aberturas e projetos digitais.",
+      Icon: Icons.Sparkles,
+    },
+  ];
 
   return (
     <motion.div
@@ -719,47 +760,87 @@ useEffect(() => {
       className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
-      <div className="min-h-screen p-6 pb-32">
+      <DynamicTerrainCanvas />
+      <div className="relative z-10 min-h-screen p-6 pb-36">
         <div className="max-w-4xl mx-auto" onClick={(e) => e.stopPropagation()}>
-          <div className="flex justify-between items-center mb-8">
+          {/* Cabeçalho */}
+          <div className="flex justify-between items-start gap-4 mb-7">
             <div className="flex items-center gap-4">
               {logoUrl && (
                 <img
                   src={logoUrl}
-                  alt="L'A HIT Música"
+                  alt="OPORTUNITY Música"
                   className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
                 />
               )}
               <div>
-                <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">Alguns Lançamentos</h2>
-                <p className="text-white/40 text-sm mt-1">Explore as composições disponíveis</p>
+                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300 bg-cyan-500/10 border border-cyan-400/25 px-2.5 py-0.5 rounded-full mb-1.5">
+                  Áudio sob encomenda
+                </span>
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
+                  Música Autoral &amp; Jingles
+                </h2>
+                <p className="text-white/55 text-sm mt-1">
+                  Criação musical sob medida para empresas, campanhas, marcas e artistas.
+                </p>
               </div>
             </div>
-            <button onClick={onClose} className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all">
-              <Icons.X size={20} className="text-white/60" />
+            <button
+              onClick={onClose}
+              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all shrink-0"
+            >
+              <Icons.X size={20} className="text-white/70" />
             </button>
           </div>
 
-          <div className="flex flex-col md:flex-row justify-between gap-4 mb-8">
+          {/* Serviços */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-8">
+            {servicos.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <div
+                  key={item.titulo}
+                  className="rounded-2xl bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 hover:border-cyan-400/50 p-4 transition-all"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/25 flex items-center justify-center mb-3">
+                    <Icon size={16} className="text-cyan-300" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-white mb-1">{item.titulo}</h3>
+                  <p className="text-xs text-white/55 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Portfólio Sonoro */}
+          <div className="mb-3 flex items-center gap-2">
+            <Icons.Headphones size={13} className="text-emerald-400" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-300">
+              Portfólio sonoro — ouça alguns exemplos
+            </p>
+            <div className="flex-1 h-px bg-white/10" />
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-between gap-4 mb-6">
             <div className="relative flex-1 max-w-md">
               <Icons.Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Pesquisar música, artista, gênero..."
-                className="w-full bg-white/5 border border-white/10 rounded-lg py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/30 focus:border-cyan-500/50 outline-none transition-all"
+                placeholder="Pesquisar música, artista ou gênero..."
+                className="w-full bg-slate-900/60 border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/35 focus:border-cyan-400/60 outline-none transition-all"
               />
             </div>
-            <div className="flex gap-2 overflow-x-auto pb-2">
+            <div className="flex gap-2 overflow-x-auto pb-1">
               {filters.map((filter) => (
                 <button
                   key={filter}
                   onClick={() => setActiveFilter(filter)}
                   className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all whitespace-nowrap ${
-                    activeFilter === filter 
-                      ? "bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg" 
-                      : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/80"
+                    activeFilter === filter
+                      ? "bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-semibold shadow-lg"
+                      : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {filter === "TODOS" ? "TODOS" : filter.toUpperCase()}
@@ -769,26 +850,31 @@ useEffect(() => {
           </div>
 
           {filteredTracks.length === 0 ? (
-            <div className="text-center py-16">
-              <Icons.Search size={48} className="text-white/20 mx-auto mb-4" />
-              <p className="text-white/40">Nenhuma faixa encontrada</p>
+            <div className="text-center py-12 rounded-2xl bg-slate-900/40 border border-white/10 mb-8">
+              <Icons.Music4 size={40} className="text-cyan-400/30 mx-auto mb-3" />
+              <p className="text-white/55 text-sm">
+                Nenhuma amostra encontrada para esse filtro.
+              </p>
+              <p className="text-white/35 text-xs mt-1">
+                Chame no WhatsApp abaixo para ouvir referências do seu estilo!
+              </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
               {filteredTracks.map((track, idx) => {
                 const isCurrent = currentTrackId === track.id;
-                const originalIndex = tracks.findIndex(t => t.id === track.id);
-                
+                const originalIndex = tracks.findIndex((t) => t.id === track.id);
+
                 return (
                   <motion.div
                     key={track.id}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    className={`bg-white/5 backdrop-blur-sm rounded-xl border overflow-hidden transition-all group cursor-pointer ${
+                    transition={{ delay: idx * 0.04 }}
+                    className={`bg-slate-900/55 backdrop-blur-sm rounded-xl border overflow-hidden transition-all group cursor-pointer ${
                       isCurrent && isPlaying
-                        ? "border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.2)]" 
-                        : "border-white/10 hover:border-cyan-500/30 hover:bg-white/10"
+                        ? "border-emerald-400/60 shadow-[0_0_24px_rgba(16,185,129,0.22)]"
+                        : "border-white/10 hover:border-cyan-400/40 hover:bg-slate-900/75"
                     }`}
                     onClick={() => onPlayTrack(originalIndex)}
                   >
@@ -813,29 +899,27 @@ useEffect(() => {
                         </div>
                       ) : (
                         <div className="w-20 h-20 flex-shrink-0 bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 flex items-center justify-center">
-                          <Icons.Music size={24} className="text-white/40" />
+                          <Icons.Music size={24} className="text-cyan-300/60" />
                         </div>
                       )}
-                      <div className="flex-1 p-4">
+                      <div className="flex-1 p-3.5 min-w-0">
                         <h3 className="text-sm font-medium text-white line-clamp-1">{track.title}</h3>
-                        <p className="text-white/40 text-xs mt-1">{track.artist}</p>
+                        <p className="text-white/45 text-xs mt-0.5 truncate">{track.artist}</p>
                         {track.genre && (
-                          <span className="inline-block mt-2 px-2 py-0.5 bg-white/5 rounded text-[9px] text-white/40 font-mono">
+                          <span className="inline-block mt-2 px-2 py-0.5 bg-cyan-500/10 border border-cyan-400/20 rounded text-[9px] text-cyan-200/80 font-mono">
                             {track.genre.toUpperCase()}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center pr-4">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                          isCurrent && isPlaying 
-                            ? "bg-emerald-500/20 text-emerald-400" 
-                            : "bg-white/5 text-white/40 group-hover:bg-cyan-500/20 group-hover:text-cyan-400"
-                        }`}>
-                          {isCurrent && isPlaying ? (
-                            <Icons.Pause size={14} />
-                          ) : (
-                            <Icons.Play size={14} />
-                          )}
+                      <div className="flex items-center pr-3.5">
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                            isCurrent && isPlaying
+                              ? "bg-emerald-500/20 text-emerald-300"
+                              : "bg-white/5 text-white/50 group-hover:bg-cyan-500/20 group-hover:text-cyan-300"
+                          }`}
+                        >
+                          {isCurrent && isPlaying ? <Icons.Pause size={14} /> : <Icons.Play size={14} className="ml-0.5" />}
                         </div>
                       </div>
                     </div>
@@ -844,26 +928,67 @@ useEffect(() => {
               })}
             </div>
           )}
+
+          {/* CTA de Encomenda */}
+          <div className="rounded-2xl bg-gradient-to-br from-cyan-500/10 via-slate-900/70 to-emerald-500/10 border border-cyan-400/25 p-6 backdrop-blur-sm">
+            <h3 className="text-lg font-semibold text-white">
+              Precisa de uma música ou jingle para sua marca ou projeto?
+            </h3>
+            <p className="text-sm text-white/55 mt-1 mb-5">
+              Conte sua ideia, estilo e objetivo — criamos uma proposta exclusiva sob encomenda.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href={linkWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(0,240,255,0.22)] transition-all"
+              >
+                <Icons.MessageCircle size={17} />
+                <span>Solicitar jingle ou música no WhatsApp</span>
+              </a>
+              {emailContato && (
+                <button
+                  type="button"
+                  onClick={copiarEmail}
+                  className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-all"
+                >
+                  {copiado ? (
+                    <>
+                      <Icons.Check size={16} className="text-emerald-400" />
+                      <span className="text-emerald-300">E-mail copiado!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Icons.Mail size={16} className="text-cyan-300" />
+                      <span>Copiar e-mail</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>
   );
 };
 
-
 // ============================================================
-// MODAL DE PROJETOS DIGITAIS
+// MODAL DE SOLUÇÕES DIGITAIS (LIMPO E SEM FALSOS BOTÕES)
 // ============================================================
 const DigitalCatalogModal = ({
   isOpen,
   onClose,
   emailContato,
   whatsappNumero,
+  projetosSheet,
 }: {
   isOpen: boolean;
   onClose: () => void;
   emailContato: string;
   whatsappNumero: string;
+  projetosSheet: DigitalProject[];
 }) => {
   const [copiado, setCopiado] = useState(false);
 
@@ -878,7 +1003,7 @@ const DigitalCatalogModal = ({
   if (!isOpen) return null;
 
   const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
-    "Olá! Vi a OPORTUNITY e quero um orçamento para um site/catálogo sob medida."
+    "Olá! Vi a OPORTUNITY e quero um orçamento para um site, Linktree ou catálogo sob medida."
   )}`;
 
   const copiarEmail = () => {
@@ -892,114 +1017,133 @@ const DigitalCatalogModal = ({
   const solucoes = [
     {
       titulo: "Linktree Profissional",
-      desc: "Página exclusiva na bio com identidade própria, botões inteligentes e foco total em conversão.",
+      desc: "Página na bio com identidade própria e foco em conversão.",
       Icon: Icons.Sparkles,
     },
     {
       titulo: "Catálogo Interativo",
-      desc: "Vitrine para imóveis, produtos ou obras com busca, filtros, galeria de fotos, vídeo e WhatsApp direto.",
+      desc: "Vitrine com busca, filtros, fotos, vídeo e WhatsApp direto.",
       Icon: Icons.Layers,
     },
     {
-      titulo: "Gestão Simples pelo Celular",
-      desc: "Atualize textos, preços e fotos sem depender de programador nem pagar mensalidade de plataforma.",
+      titulo: "Gestão pelo Celular",
+      desc: "Atualize textos e fotos pela planilha, sem depender de programador.",
       Icon: Icons.Smartphone,
     },
   ];
 
-  const projetos = [
+  const projetosPadrao: DigitalProject[] = [
     {
+      id: "default_1",
       tag: "Imobiliário • Solo",
       titulo: "Site & Catálogo para Corretor",
       desc: "Catálogo filtrável com galeria de fotos, vídeo do YouTube embutido, SEO completo e WhatsApp direto em cada imóvel.",
       url: "https://corretor-solo-whitelabel.vercel.app",
     },
   ];
+  const projetos = projetosSheet.length > 0 ? projetosSheet : projetosPadrao;
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md overflow-y-auto"
       onClick={onClose}
     >
-      <div className="min-h-screen p-6 pb-28">
-        <div className="max-w-3xl mx-auto" onClick={(e) => e.stopPropagation()}>
+      <div className="min-h-screen px-6 py-8 pb-24">
+        <div className="max-w-2xl mx-auto" onClick={(e) => e.stopPropagation()}>
           {/* Cabeçalho */}
-          <div className="flex justify-between items-center mb-8">
+          <div className="flex justify-between items-start gap-4 mb-8">
             <div className="flex items-center gap-4">
               {LOGO_DIGITAL ? (
-                <img
-                  src={LOGO_DIGITAL}
-                  alt="OPORTUNITY"
-                  className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
-                />
+                <div className="w-24 h-10 bg-black overflow-hidden flex items-center justify-center shrink-0">
+                  <img
+                    src={LOGO_DIGITAL}
+                    alt="OPORTUNITY"
+                    className="w-full h-auto mix-blend-screen select-none pointer-events-none"
+                  />
+                </div>
               ) : (
-                <div className="w-11 h-11 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/30 flex items-center justify-center">
-                  <Icons.Code2 size={20} className="text-[#00F0FF]" />
+                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <Icons.Code2 size={18} className="text-white" />
                 </div>
               )}
               <div>
-                <h2 className="text-2xl md:text-3xl font-light tracking-wide text-white">OPORTUNITY</h2>
-                <p className="text-white/40 text-sm mt-0.5">
-                  Sites, Linktrees &amp; Catálogos sob medida
+                <h2 className="text-2xl font-semibold tracking-tight text-white">Soluções Digitais</h2>
+                <p className="text-white/50 text-sm mt-0.5">
+                  Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
                 </p>
               </div>
             </div>
 
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all"
+              aria-label="Fechar"
+              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center transition-all shrink-0 cursor-pointer"
             >
-              <Icons.X size={20} className="text-white/60" />
+              <Icons.X size={20} className="text-white/70" />
             </button>
           </div>
 
-          {/* Soluções */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-8">
-            {solucoes.map((item) => {
-              const Icon = item.Icon;
-              return (
-                <div
-                  key={item.titulo}
-                  className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#00F0FF]/40 p-4 transition-all"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[#00F0FF]/10 border border-[#00F0FF]/25 flex items-center justify-center mb-3">
-                    <Icon size={16} className="text-[#00F0FF]" />
+          {/* O que entregamos (lista editorial limpa — NÃO parece botão) */}
+          <div className="mb-10 pb-8 border-b border-white/10">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-5">
+              O que fazemos
+            </p>
+            <div className="space-y-4">
+              {solucoes.map((item) => {
+                const Icon = item.Icon;
+                return (
+                  <div key={item.titulo} className="flex items-start gap-3.5 select-text">
+                    <Icon size={17} className="text-white/75 mt-0.5 shrink-0" />
+                    <div>
+                      <h3 className="text-sm font-semibold text-white">{item.titulo}</h3>
+                      <p className="text-xs text-white/50 leading-relaxed mt-0.5">{item.desc}</p>
+                    </div>
                   </div>
-                  <h3 className="text-sm font-semibold text-white mb-1">{item.titulo}</h3>
-                  <p className="text-xs text-white/50 leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
-          {/* Projetos publicados */}
-          <div className="mb-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#DFFF00] mb-3 flex items-center gap-2">
+          {/* Projetos publicados (BOTÕES/LINKS REAIS) */}
+          <div className="mb-10">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-4 flex items-center gap-2">
               <Icons.Globe size={12} /> Projetos no ar
             </p>
             <div className="space-y-3">
               {projetos.map((proj) => (
                 <a
-                  key={proj.titulo}
-                  href={proj.url}
-                  target="_blank"
+                  key={proj.id || proj.titulo}
+                  href={proj.url || "#"}
+                  target={proj.url ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="group block rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#00F0FF]/50 p-5 transition-all"
+                  className="group block rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-white/45 overflow-hidden transition-all"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-[#DFFF00] bg-[#DFFF00]/10 border border-[#DFFF00]/20 px-2.5 py-0.5 rounded-full mb-2">
+                  {proj.imagem && (
+                    <div className="w-full h-40 overflow-hidden border-b border-white/10">
+                      <img
+                        src={proj.imagem}
+                        alt={proj.titulo}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  )}
+                  <div className="p-5 flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
                         {proj.tag}
                       </span>
-                      <h4 className="text-base font-semibold text-white group-hover:text-[#00F0FF] transition-colors">
-                        {proj.titulo}
-                      </h4>
-                      <p className="text-xs text-white/50 mt-1 leading-relaxed">{proj.desc}</p>
+                      <h4 className="text-base font-semibold text-white">{proj.titulo}</h4>
+                      {proj.desc && (
+                        <p className="text-xs text-white/50 mt-1 leading-relaxed">{proj.desc}</p>
+                      )}
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/75 group-hover:text-white mt-3">
+                        Visitar projeto <Icons.ExternalLink size={12} />
+                      </span>
                     </div>
-                    <div className="w-9 h-9 rounded-full bg-white/5 group-hover:bg-[#00F0FF] group-hover:text-slate-950 flex items-center justify-center shrink-0 transition-all">
+                    <div className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-white group-hover:text-black flex items-center justify-center shrink-0 transition-all">
                       <Icons.ArrowUpRight size={16} />
                     </div>
                   </div>
@@ -1008,13 +1152,13 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* Ações de contato */}
+          {/* Ações de contato (BOTÕES REAIS) */}
           <div className="flex flex-col sm:flex-row gap-3">
             <a
               href={linkWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-[#DFFF00] hover:bg-[#e8ff47] text-slate-950 font-bold text-sm px-6 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(223,255,0,0.25)] transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3.5 rounded-2xl transition-all"
             >
               <Icons.MessageCircle size={17} />
               <span>Solicitar orçamento no WhatsApp</span>
@@ -1024,7 +1168,7 @@ const DigitalCatalogModal = ({
               <button
                 type="button"
                 onClick={copiarEmail}
-                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-all cursor-pointer"
               >
                 {copiado ? (
                   <>
@@ -1033,7 +1177,7 @@ const DigitalCatalogModal = ({
                   </>
                 ) : (
                   <>
-                    <Icons.Mail size={16} className="text-[#00F0FF]" />
+                    <Icons.Mail size={16} className="text-white/80" />
                     <span>Copiar e-mail</span>
                   </>
                 )}
@@ -1375,47 +1519,37 @@ const StarGalaxyBackground = ({ themeColor, highlightColor }: { themeColor: stri
       />
 
       {/* ESTRELAS GRANDES (apenas 15) */}
-      {[...Array(bigStars)].map((_, i) => (
+      {useMemo(() => [...Array(bigStars)].map((_, i) => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        duration: 2 + Math.random() * 3,
+        delay: Math.random() * 3,
+      })), [bigStars]).map((st, i) => (
         <motion.div
           key={`big-${i}`}
           className="absolute rounded-full bg-white"
-          style={{
-            width: 2, height: 2,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            boxShadow: `0 0 4px rgba(255,255,255,0.5)`,
-          }}
+          style={{ width: 2, height: 2, left: `${st.left}%`, top: `${st.top}%`, boxShadow: "0 0 4px rgba(255,255,255,0.5)" }}
           animate={{ opacity: [0.3, 0.9, 0.3] }}
-          transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, delay: Math.random() * 3 }}
+          transition={{ duration: st.duration, repeat: Infinity, delay: st.delay }}
         />
       ))}
 
-      {/* ESTRELAS MÉDIAS (sem animação - só opacidade fixa) */}
-      {[...Array(midStars)].map((_, i) => (
-        <div
-          key={`mid-${i}`}
-          className="absolute rounded-full bg-white"
-          style={{
-            width: 1, height: 1,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            opacity: 0.3 + Math.random() * 0.4,
-          }}
-        />
+      {useMemo(() => [...Array(midStars)].map(() => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        opacity: 0.3 + Math.random() * 0.4,
+      })), [midStars]).map((st, i) => (
+        <div key={`mid-${i}`} className="absolute rounded-full bg-white"
+          style={{ width: 1, height: 1, left: `${st.left}%`, top: `${st.top}%`, opacity: st.opacity }} />
       ))}
 
-      {/* ESTRELAS PEQUENAS (fixas) */}
-      {[...Array(smallStars)].map((_, i) => (
-        <div
-          key={`small-${i}`}
-          className="absolute rounded-full"
-          style={{
-            width: 0.5, height: 0.5,
-            backgroundColor: `rgba(255, 255, 255, ${0.1 + Math.random() * 0.2})`,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-        />
+      {useMemo(() => [...Array(smallStars)].map(() => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        alpha: 0.1 + Math.random() * 0.2,
+      })), [smallStars]).map((st, i) => (
+        <div key={`small-${i}`} className="absolute rounded-full"
+          style={{ width: 0.5, height: 0.5, backgroundColor: `rgba(255, 255, 255, ${st.alpha})`, left: `${st.left}%`, top: `${st.top}%` }} />
       ))}
 
       {/* VIGNETTE */}
@@ -1466,10 +1600,10 @@ const EmailCard = ({ link, index, themeColor, highlightColor, fontFamily, fontSi
 style={{
   background: "rgba(255, 255, 255, 0.02)",
   backdropFilter: "blur(20px)",
-  borderColor: `${themeColor}40`,
-  borderWidth: "1.5px",
+  borderColor: "rgba(255,255,255,0.15)",
+  borderWidth: "1px",
   borderStyle: "solid",
-  boxShadow: `0 4px 15px ${themeColor}15`,
+  boxShadow: "none",
   transition: "all 0.3s ease",
   minHeight: "56px",
 }}
@@ -1560,6 +1694,7 @@ export default function Home() {
   const [links, setLinks] = useState<any[]>([]);
   const [catalogTracks, setCatalogTracks] = useState<Track[]>([]);
   const [countdowns, setCountdowns] = useState<Countdown[]>([]);
+  const [digitalProjects, setDigitalProjects] = useState<DigitalProject[]>([]);
   const [config, setConfig] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [logoTamanho, setLogoTamanho] = useState("h-20");
@@ -1684,7 +1819,10 @@ const getIcon = (iconName: string, color?: string) => {
   }, []);
 
   
-  // Efeito do áudio
+  // Efeito do áudio (recria Audio só ao trocar de faixa)
+  const isPlayingRef = useRef(isPlaying);
+  isPlayingRef.current = isPlaying;
+
   useEffect(() => {
     if (!currentTrack?.audioUrl) return;
 
@@ -1699,7 +1837,7 @@ const getIcon = (iconName: string, color?: string) => {
     audio.addEventListener("loadedmetadata", updateDuration);
     audio.addEventListener("ended", handleEnded);
 
-    if (isPlaying) audio.play();
+    if (isPlayingRef.current) audio.play().catch(() => {});
 
     return () => {
       audio.pause();
@@ -1707,7 +1845,16 @@ const getIcon = (iconName: string, color?: string) => {
       audio.removeEventListener("loadedmetadata", updateDuration);
       audio.removeEventListener("ended", handleEnded);
     };
-  }, [currentTrack, isPlaying, nextTrack]);
+  }, [currentTrack, nextTrack]);
+
+  useEffect(() => {
+    if (!audioRef.current) return;
+    if (isPlaying) {
+      audioRef.current.play().catch(() => {});
+    } else {
+      audioRef.current.pause();
+    }
+  }, [isPlaying]);
 
 // Buscar dados
 useEffect(() => {
@@ -1725,14 +1872,18 @@ useEffect(() => {
         const linksList: any[] = [];
         const catalogList: Track[] = [];
         const countdownList: Countdown[] = [];
+        const digitalList: DigitalProject[] = [];
         const ordemList: string[] = [];
         const espacamentoList: string[] = [];
 
         data.forEach((row: any) => {
           // ORDEM DAS SEÇÕES
           if (row.ordem_secoes && row.ordem_secoes.trim() !== "") {
-            ordemList.push(row.ordem_secoes.trim());
-            espacamentoList.push(row.espacamento_secoes || "8");
+            const sec = row.ordem_secoes.trim().toLowerCase();
+            if (["countdown", "social", "digital", "musica", "contato", "links"].includes(sec)) {
+              ordemList.push(sec);
+              espacamentoList.push(row.espacamento_secoes || "8");
+            }
           }
 
           // LINKS
@@ -1830,7 +1981,18 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
 
         setLinks(linksList);
         setCatalogTracks(catalogList);
+        const digitalRows = data
+          .filter((row: any) => row.projeto_titulo && row.projeto_titulo.trim() !== "")
+          .map((row: any, idx: number) => ({
+            id: `proj_${idx}`,
+            tag: (row.projeto_tag || "Projeto Digital").trim(),
+            titulo: row.projeto_titulo.trim(),
+            desc: (row.projeto_desc || "").trim(),
+            url: (row.projeto_url || "").trim(),
+            imagem: (row.projeto_imagem || "").trim(),
+          }));
         setCountdowns(countdownList);
+        setDigitalProjects(digitalRows);
       }
     } catch (error) {
       console.error("Erro ao carregar dados:", error);
@@ -1842,12 +2004,7 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
 }, []);
 
 
-// Atualiza o título da aba
-useEffect(() => {
-  if (config?.titulo_aba) {
-    document.title = config.titulo_aba;
-  }
-}, [config?.titulo_aba]);
+// Título da aba fixo em app/layout.tsx (OPORTUNITY | Tecnologia & Música)
 
 
   // Atualiza o favicon
@@ -1874,13 +2031,13 @@ useEffect(() => {
 const normalLinks = links.filter(link => !link.link_png_social);
 
   return (
-    <div className="min-h-screen relative text-white">
-<BackgroundEffect 
-  tipo={config.efeito_fundo} 
-  bgImage={config.bg_image} 
-  themeColor={themeColor}
-  highlightColor={highlightColor}
-/>
+    <div className="min-h-screen relative text-white bg-black">
+      {/* Fundo preto neutro na Home (ondas azuis movidas para o modal musical) */}
+      <div className="fixed inset-0 pointer-events-none bg-black -z-10" />
+      <div
+        className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
+        style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
+      />
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 py-12 max-w-md mx-auto pb-40">
         {/* Avatar */}
         {config.avatar && (
@@ -1896,12 +2053,14 @@ const normalLinks = links.filter(link => !link.link_png_social);
           {config.nome_artista && (
             config.nome_artista.startsWith("http") ? (
               <>
-                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                OPORTUNITY
-              </h1>
-              <p className="mt-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/50">
-                Tecnologia • Música • Criação
-              </p>
+                <h1 className="sr-only">OPORTUNITY</h1>
+                <div className="w-full max-w-[300px] sm:max-w-[330px] mx-auto aspect-[12/5] overflow-hidden flex items-center justify-center">
+                  <img
+                    src={LOGO_DIGITAL}
+                    alt="OPORTUNITY"
+                    className="w-full h-auto mix-blend-screen select-none pointer-events-none drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
+                  />
+                </div>
               </>
             ) : (
               <h1 className="text-3xl font-bold tracking-tighter" style={{ color: config.cor_nome }}>
@@ -1920,22 +2079,193 @@ const normalLinks = links.filter(link => !link.link_png_social);
 {/* SEÇÕES NA ORDEM DA PLANILHA */}
 {config.ordem_secoes && config.espacamento_secoes && (
   (() => {
-    const secoes = config.ordem_secoes.split(',');
-    const espacamentos = config.espacamento_secoes.split(',');
-    
-    // Usa um array para retornar os elementos
-    const elementos = secoes.map((secao: string, i: number) => {
-      const secaoTrim = secao.trim();
+    const secoes = config.ordem_secoes.split(",").map((x: string) => x.trim().toLowerCase()).filter(Boolean);
+    const espacamentos = config.espacamento_secoes.split(",");
+    const isEmailLink = (l: any) => l.url?.toLowerCase().startsWith("mailto:");
+    const isWhatsappLink = (l: any) => /wa\.me\/|whatsapp\.com|api\.whatsapp/i.test(l.url || "") || (l.label || "").toLowerCase().includes("whatsapp");
+    const isInstagramLink = (l: any) => /instagram\.com/i.test(l.url || "") || (l.label || "").toLowerCase().includes("instagram");
+    const musicLinks = normalLinks.filter((l) => !isEmailLink(l) && !isWhatsappLink(l) && !isInstagramLink(l));
+    const contactLinks = normalLinks.filter((l) => isEmailLink(l) || isWhatsappLink(l) || isInstagramLink(l));
+
+    const renderMusica = (margem: string) => {
+      if (musicLinks.length === 0) return null;
+      return (
+        <div key="musica" className="w-full space-y-3" style={{ marginBottom: margem }}>
+          <div className="flex items-center gap-2 px-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+              Música &amp; Composições
+            </span>
+            <div className="flex-1 h-px bg-white/10" />
+          </div>
+          {musicLinks.map((link, index) => {
+            const isHighlight = link.highlight === true;
+            const isCatalog = link.label === "Catálogo" || link.url === "#";
+            const isNew = link.is_new === true;
+            const isComingSoon = link.url === "#" && !isCatalog;
+            return (
+              <motion.div
+                key={`music-${index}`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
+                whileHover={{ scale: 1.02, y: -3 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  if (isCatalog) setShowCatalog(true);
+                  else if (link.url && !isComingSoon) window.open(link.url, "_blank");
+                }}
+                className="relative group cursor-pointer"
+                style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
+              >
+                <div
+                  className={`relative p-4 rounded-2xl transition-all duration-300 overflow-hidden border ${
+                    isHighlight || isCatalog
+                      ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50"
+                      : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"
+                  }`}
+                  style={{ backdropFilter: "blur(20px)" }}
+                >
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="text-white/80 group-hover:text-white transition-all duration-300 group-hover:scale-110">
+                        {getIcon(link.icon, "currentColor")}
+                      </div>
+                      <div>
+                        <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block">
+                          {isCatalog ? "Música Autoral & Jingles" : link.label}
+                        </span>
+                        {isCatalog && (
+                          <span className="text-[11px] text-white/45 block">Para empresas, marcas e artistas • Ouça exemplos</span>
+                        )}
+                      </div>
+                    </div>
+                    {!isCatalog && !isComingSoon && <Icons.ArrowUpRight size={18} className="text-white/35 group-hover:text-white transition-colors" />}
+                    {isCatalog && <Icons.Music4 size={18} className="text-white/45 group-hover:text-white transition-colors" />}
+                    {isComingSoon && <Icons.Lock size={16} className="text-white/20" />}
+                  </div>
+                  {isNew && !isHighlight && (
+                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-white text-black">NOVO</span>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      );
+    };
+
+    const renderDigital = (margem: string) => (
+      <div key="digital" className="w-full space-y-3" style={{ marginBottom: margem }}>
+        <div className="flex items-center gap-2 px-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-white" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+            Soluções Digitais
+          </span>
+          <div className="flex-1 h-px bg-white/10" />
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12, type: "spring", stiffness: 80, damping: 12 }}
+          whileHover={{ scale: 1.02, y: -3 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={() => setShowDigitalCatalog(true)}
+          className="relative group cursor-pointer"
+          style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
+        >
+          <div
+            className="relative p-4 rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.06] hover:bg-white/[0.10] border border-white/30 hover:border-white/60"
+            style={{
+              backdropFilter: "blur(20px)",
+              boxShadow: "0 0 24px rgba(255,255,255,0.06)",
+            }}
+          >
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="text-white">
+                  <Icons.Code2 size={18} />
+                </div>
+                <div>
+                  <span className="text-base font-semibold tracking-wide text-white block">Soluções Digitais</span>
+                  <span className="text-[11px] text-white/55 block">Sites, Linktrees &amp; Catálogos sob medida</span>
+                </div>
+              </div>
+              <Icons.Layers size={18} className="text-white/60 group-hover:text-white transition-colors" />
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    );
+
+    const renderContato = (margem: string) => {
+      if (contactLinks.length === 0) return null;
+      return (
+        <div key="contato" className="w-full space-y-3" style={{ marginBottom: margem }}>
+          <div className="flex items-center gap-2 px-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/30" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+              Contato
+            </span>
+            <div className="flex-1 h-px bg-white/10" />
+          </div>
+          {contactLinks.map((link, index) => {
+            if (isEmailLink(link)) {
+              return (
+                <EmailCard
+                  key={`email-${index}`}
+                  link={link}
+                  index={index}
+                  themeColor="#ffffff"
+                  highlightColor="#e5e7eb"
+                  fontFamily={fontMap.padrao}
+                  fontSize="text-base"
+                  getIcon={(name: string) => getIcon(name, "currentColor")}
+                />
+              );
+            }
+            return (
+              <motion.a
+                key={`contact-${index}`}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.08 }}
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="relative group block p-4 rounded-2xl transition-all duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
+                style={{ backdropFilter: "blur(20px)" }}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="text-white/80 group-hover:text-white transition-colors">
+                      {getIcon(link.icon || "MessageCircle", "currentColor")}
+                    </div>
+                    <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white capitalize">
+                      {link.label}
+                    </span>
+                  </div>
+                  <Icons.ArrowUpRight size={18} className="text-white/35 group-hover:text-white transition-colors" />
+                </div>
+              </motion.a>
+            );
+          })}
+        </div>
+      );
+    };
+
+    const elementos = secoes.map((secaoTrim: string, i: number) => {
       const margem = `${(Number(espacamentos[i]) || 8) * 4}px`;
 
-      // COUNTDOWNS
-      if (secaoTrim === 'countdown') {
+      if (secaoTrim === "countdown") {
         if (activeCountdowns.length === 0) return null;
         return (
-          <motion.div key="countdown" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} 
+          <motion.div key="countdown" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}
             className="w-full" style={{ marginBottom: margem }}>
             <div className="flex items-center justify-center gap-2 mb-4">
-{config.icone_countdown && getIcon(config.icone_countdown, config.cor_icone_countdown)}
+              {config.icone_countdown && getIcon(config.icone_countdown, config.cor_icone_countdown)}
               <h2 className="text-sm font-medium uppercase tracking-wider" style={{ color: config.cor_titulo_countdown || "#ffffff" }}>
                 {config.titulo_countdown || "Próximos Lançamentos"}
               </h2>
@@ -1948,12 +2278,11 @@ const normalLinks = links.filter(link => !link.link_png_social);
           </motion.div>
         );
       }
-      
-      // REDES SOCIAIS
-      if (secaoTrim === 'social') {
+
+      if (secaoTrim === "social") {
         if (socialLinks.length === 0) return null;
         return (
-          <motion.div key="social" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} 
+          <motion.div key="social" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
             className="w-full" style={{ marginBottom: margem }}>
             <div className="flex justify-center gap-4 flex-wrap py-2">
               {socialLinks.map((link, index) => (
@@ -1963,35 +2292,17 @@ const normalLinks = links.filter(link => !link.link_png_social);
                   whileHover={{ y: -4, scale: parseFloat(link.zoom_social || "1.2"), zIndex: 50 }}
                   className="flex flex-col items-center gap-1.5 group relative" style={{ width: "70px", zIndex: 1 }}
                 >
-<div className="relative rounded-full backdrop-blur-sm border flex items-center justify-center transition-all duration-300"
-  style={{ 
-    width: `${link.tamanho_icone ? parseInt(link.tamanho_icone) + 28 : 48}px`,
-    height: `${link.tamanho_icone ? parseInt(link.tamanho_icone) + 28 : 48}px`,
-    background: `linear-gradient(135deg, ${link.cor_fundo || themeColor}20, ${link.cor_fundo || highlightColor}10)`,
-    borderColor: link.cor_borda ? `${link.cor_borda}60` : `${themeColor}50`,
-    borderWidth: "1.5px",
-    boxShadow: `0 0 15px ${link.cor_icone || themeColor}30`,
-    transition: "all 0.3s ease",
-  }}
-  onMouseEnter={(e) => {
-    e.currentTarget.style.boxShadow = `0 0 30px ${link.cor_icone || themeColor}60, 0 0 60px ${link.cor_icone || themeColor}30`;
-    e.currentTarget.style.borderColor = link.cor_icone || themeColor;
-    e.currentTarget.style.transform = `scale(${link.zoom_social || "1.4"})`;
-  }}
-  onMouseLeave={(e) => {
-    e.currentTarget.style.boxShadow = `0 0 15px ${link.cor_icone || themeColor}30`;
-    e.currentTarget.style.borderColor = link.cor_borda ? `${link.cor_borda}60` : `${themeColor}50`;
-    e.currentTarget.style.transform = "scale(1)";
-  }}
->
-             
-         
-                    <motion.div animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.05, 0.2] }}
-                      transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute inset-0 rounded-full"
-                      style={{ backgroundColor: link.cor_icone ? `${link.cor_icone}20` : `${config.cor_icone_social || "#ffffff"}20` }} />
-                    <div className="relative z-10 transition-all duration-300"
-                      style={{ color: link.cor_icone ? `${link.cor_icone}70` : `${config.cor_icone_social || "#ffffff"}70` }}>
+                  <div className="relative rounded-full backdrop-blur-sm border flex items-center justify-center transition-all duration-300"
+                    style={{
+                      width: `${link.tamanho_icone ? parseInt(link.tamanho_icone) + 28 : 48}px`,
+                      height: `${link.tamanho_icone ? parseInt(link.tamanho_icone) + 28 : 48}px`,
+                      background: `linear-gradient(135deg, ${link.cor_fundo || themeColor}20, ${link.cor_fundo || highlightColor}10)`,
+                      borderColor: link.cor_borda ? `${link.cor_borda}60` : `${themeColor}50`,
+                      borderWidth: "1.5px",
+                      boxShadow: `0 0 15px ${link.cor_icone || themeColor}30`,
+                    }}
+                  >
+                    <div className="relative z-10" style={{ color: link.cor_icone ? `${link.cor_icone}90` : (config.cor_icone_social || "#ffffff") }}>
                       {link.link_png_social ? (
                         <img src={link.link_png_social} alt={link.label} className="object-contain"
                           style={{ width: `${link.tamanho_icone || 20}px`, height: `${link.tamanho_icone || 20}px` }} />
@@ -1999,8 +2310,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
                     </div>
                   </div>
                   {link.label && (
-                    <span className="text-[9px] transition-colors font-medium tracking-wide"
-                      style={{ color: link.cor_icone ? `${link.cor_icone}50` : `${config.cor_icone_social || "#ffffff"}50` }}>
+                    <span className="text-[9px] font-medium tracking-wide"
+                      style={{ color: link.cor_icone ? `${link.cor_icone}80` : "rgba(255,255,255,0.6)" }}>
                       {link.label}
                     </span>
                   )}
@@ -2010,175 +2321,27 @@ const normalLinks = links.filter(link => !link.link_png_social);
           </motion.div>
         );
       }
-      
-      // LINKS NORMAIS
-      if (secaoTrim === 'links') {
-        const musicLinks = normalLinks.filter((l) => !l.url?.startsWith("mailto:"));
-        const emailLinks = normalLinks.filter((l) => l.url?.startsWith("mailto:"));
 
+      if (secaoTrim === "digital") return renderDigital(margem);
+      if (secaoTrim === "musica") return renderMusica(margem);
+      if (secaoTrim === "contato") return renderContato(margem);
+
+      if (secaoTrim === "links") {
         return (
           <div key="links" className="w-full space-y-7" style={{ marginBottom: margem }}>
-            {/* UNIVERSO 1: MÚSICA */}
-            {musicLinks.length > 0 && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 px-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#DFFF00]" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
-                    Música &amp; Composições
-                  </span>
-                  <div className="flex-1 h-px bg-white/10" />
-                </div>
-
-                {musicLinks.map((link, index) => {
-                  const isHighlight = link.highlight === true;
-                  const fontFamily = fontMap[link.font_family] || fontMap.padrao;
-                  const fontSize = getFontSize(link.font_size);
-                  const isCatalog = link.label === "Catálogo" || link.url === "#";
-                  const isNew = link.is_new === true;
-                  const isComingSoon = link.url === "#" && !isCatalog;
-
-                  return (
-                    <motion.div
-                      key={`music-${index}`}
-                      initial={{ opacity: 0, y: 24 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.08, type: "spring", stiffness: 80, damping: 12 }}
-                      whileHover={{ scale: 1.02, y: -3 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => {
-                        if (isCatalog) setShowCatalog(true);
-                        else if (link.url && !isComingSoon) window.open(link.url, "_blank");
-                      }}
-                      className="relative group cursor-pointer"
-                      style={{ fontFamily, perspective: "1000px" }}
-                    >
-                      <div
-                        className="relative p-4 rounded-2xl transition-all duration-500 overflow-hidden"
-                        style={{
-                          background: isHighlight ? `linear-gradient(135deg, ${highlightColor}15, ${themeColor}10)` : "rgba(255, 255, 255, 0.02)",
-                          backdropFilter: "blur(20px)",
-                          borderColor: isHighlight ? highlightColor : `${themeColor}40`,
-                          borderWidth: "1.5px",
-                          borderStyle: "solid",
-                          boxShadow: isHighlight ? `0 0 20px ${highlightColor}40` : `0 4px 15px ${themeColor}15`,
-                        }}
-                      >
-                        <div className="relative z-10 flex items-center justify-between">
-                          <div className="flex items-center gap-4">
-                            <div className="transition-all duration-300 group-hover:scale-110" style={{ color: isHighlight ? highlightColor : themeColor }}>
-                              {getIcon(link.icon)}
-                            </div>
-                            <div>
-                              <span className={`${fontSize} font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block`}>
-                                {isCatalog ? "Alguns Lançamentos" : link.label}
-                              </span>
-                              {isCatalog && (
-                                <span className="text-[11px] text-white/45 block">
-                                  Composições disponíveis
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          {!isCatalog && !isComingSoon && <Icons.ArrowUpRight size={18} className="text-white/30 group-hover:text-white/80 transition-colors" />}
-                          {isCatalog && <Icons.Music4 size={18} className="text-white/40 group-hover:text-[#DFFF00] transition-colors" />}
-                          {isComingSoon && <Icons.Lock size={16} className="text-white/20" />}
-                        </div>
-                        {isNew && !isHighlight && (
-                          <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-cyan-500 text-white">NOVO</span>
-                        )}
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* UNIVERSO 2: PROJETOS DIGITAIS */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 px-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
-                  Soluções Digitais
-                </span>
-                <div className="flex-1 h-px bg-white/10" />
-              </div>
-
-              <motion.div
-                key="projetos-digitais"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15, type: "spring", stiffness: 80, damping: 12 }}
-                whileHover={{ scale: 1.02, y: -3 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setShowDigitalCatalog(true)}
-                className="relative group cursor-pointer"
-                style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
-              >
-                <div
-                  className="relative p-4 rounded-2xl transition-all duration-500 overflow-hidden"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(0,240,255,0.10), rgba(223,255,0,0.04))",
-                    backdropFilter: "blur(20px)",
-                    borderColor: "#00F0FF",
-                    borderWidth: "1.5px",
-                    borderStyle: "solid",
-                    boxShadow: "0 0 20px rgba(0,240,255,0.22)",
-                  }}
-                >
-                  <div className="relative z-10 flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div style={{ color: "#00F0FF", filter: "drop-shadow(0 0 8px rgba(0,240,255,0.45))" }}>
-                        <Icons.Code2 size={18} />
-                      </div>
-                      <div>
-                        <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white transition-colors block">OPORTUNITY</span>
-                        <span className="text-[11px] text-white/45 block">
-                          Sites, Linktrees &amp; Catálogos
-                        </span>
-                      </div>
-                    </div>
-                    <Icons.Layers size={18} className="text-[#00F0FF]/70 group-hover:text-[#DFFF00] transition-colors" />
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* CONTATO GERAL */}
-            {emailLinks.length > 0 && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 px-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
-                    Contato
-                  </span>
-                  <div className="flex-1 h-px bg-white/10" />
-                </div>
-
-                {emailLinks.map((link, index) => (
-                  <EmailCard
-                    key={`email-${index}`}
-                    link={link}
-                    index={index}
-                    themeColor={themeColor}
-                    highlightColor={highlightColor}
-                    fontFamily={fontMap[link.font_family] || fontMap.padrao}
-                    fontSize={getFontSize(link.font_size)}
-                    getIcon={getIcon}
-                  />
-                ))}
-              </div>
-            )}
+            {renderMusica("0px")}
+            {renderDigital("0px")}
+            {renderContato("0px")}
           </div>
         );
       }
-      
+
       return null;
     });
 
     return <div className="w-full flex flex-col" style={{ gap: "0px" }}>{elementos}</div>;
   })()
 )}
-
 
         <footer className="mt-12 pt-8 text-center">
           <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
@@ -2215,6 +2378,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
             currentTrackId={currentTrack?.id || ""}
             isPlaying={isPlaying}
             logoUrl={config.nome_artista?.startsWith("http") ? config.nome_artista : ""}
+            emailContato={(links.find((l) => l.url?.startsWith("mailto:"))?.url || "").replace(/^mailto:/i, "").trim()}
+            whatsappNumero={((links.find((l) => /wa\.me\/\d+/i.test(l.url || ""))?.url || "").match(/wa\.me\/(\d+)/i) || [])[1] || WHATSAPP_DIGITAL}
           />
         )}
       </AnimatePresence>
@@ -2227,7 +2392,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
             onClose={() => setShowDigitalCatalog(false)}
             emailContato={(links.find((l) => l.url?.startsWith("mailto:"))?.url || "").replace(/^mailto:/i, "").trim()}
             whatsappNumero={((links.find((l) => /wa\.me\/\d+/i.test(l.url || ""))?.url || "").match(/wa\.me\/(\d+)/i) || [])[1] || WHATSAPP_DIGITAL}
-          />
+          projetosSheet={digitalProjects}
+        />
         )}
       </AnimatePresence>
     </div>
