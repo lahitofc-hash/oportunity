@@ -2007,16 +2007,7 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
 // Título da aba fixo em app/layout.tsx (OPORTUNITY | Tecnologia & Música)
 
 
-  // Atualiza o favicon
-useEffect(() => {
-  if (config?.favicon) {
-    const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
-    (link as HTMLLinkElement).type = 'image/png';
-    (link as HTMLLinkElement).rel = 'icon';
-    (link as HTMLLinkElement).href = config.favicon;
-    document.head.appendChild(link);
-  }
-}, [config?.favicon]);
+  // Favicon oficial OPORTUNITY configurado em app/layout.tsx (claro e escuro)
 
 
   if (loading) return <LoadingSpinner />;

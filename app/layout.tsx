@@ -6,6 +6,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: "/icon-dark.png", media: "(prefers-color-scheme: light)", type: "image/png" },
+      { url: "/icon-light.png", media: "(prefers-color-scheme: dark)", type: "image/png" },
+    ],
+    apple: "/icon-dark.png",
+  },
   title: "OPORTUNITY | Tecnologia & Música",
   description:
     "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida. Do papel ao palco, da ideia à tela.",
