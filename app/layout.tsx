@@ -9,12 +9,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://oportunity.vercel.app"),
   icons: {
     icon: [
-      { url: "/logo-oportunity.png?v=4", type: "image/png" },
-      { url: "/logo-oportunity-dark.png?v=4", media: "(prefers-color-scheme: light)", type: "image/png" },
-      { url: "/logo-oportunity.png?v=4", media: "(prefers-color-scheme: dark)", type: "image/png" },
+      { url: "/icon.svg?v=5", type: "image/svg+xml" },
     ],
-    shortcut: "/logo-oportunity.png?v=4",
-    apple: "/logo-oportunity-dark.png?v=4",
+    shortcut: "/icon.svg?v=5",
+    apple: "/icon-dark.png",
   },
   title: "OPORTUNITY | Tecnologia & Música",
   description:
