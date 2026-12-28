@@ -1498,8 +1498,8 @@ const DigitalCatalogModal = ({
                 const abs = Math.abs(diff);
 
                 const yOffset = total === 2 && diff !== 0 ? 32 : diff * 32;
-                const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
-                const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
+                const scale = isFront ? 1 : abs === 1 ? 0.92 : 0.84;
+                const opacity = isFront ? 1 : abs === 1 ? 0.86 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
                 const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
 
@@ -1527,8 +1527,8 @@ const DigitalCatalogModal = ({
                     }}
                     className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
                       isFront
-                        ? "bg-[#09090b] border-white/40 hover:border-white/70 shadow-[0_18px_45px_rgba(0,0,0,0.95)]"
-                        : "bg-neutral-950/85 border-white/15 hover:border-white/30"
+                        ? "bg-[#060608] border-white/55 hover:border-white/80 shadow-[0_24px_60px_rgba(0,0,0,1)]"
+                        : "bg-neutral-900 border-white/30 hover:border-white/55"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row">
@@ -2127,9 +2127,9 @@ const StorytellingCard = () => {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full mt-2"
+      className="w-full mt-1"
     >
-      <div className="flex items-center gap-2 px-1 mb-3">
+      <div className="flex items-center gap-2 px-1 mb-2">
         <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
         <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">
           Nossa Essência
@@ -2145,7 +2145,7 @@ const StorytellingCard = () => {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="w-full p-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+          className="w-full px-4 py-3 flex items-center justify-between gap-4 text-left cursor-pointer group"
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <Icons.DoorOpen size={18} className="text-white/75 group-hover:text-white transition-colors shrink-0" />
@@ -2208,6 +2208,38 @@ const StorytellingCard = () => {
 // ============================================================
 // COMPONENTE PRINCIPAL
 // ============================================================
+const EmailTile = ({ link, delay, getIcon }: any) => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => {
+    const email = (link.url || "").replace(/^mailto:/i, "");
+    if (!email) return;
+    navigator.clipboard.writeText(email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    });
+  };
+  return (
+    <motion.button
+      type="button"
+      onClick={handleCopy}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.97 }}
+      title={(link.url || "").replace(/^mailto:/i, "")}
+      className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-white/15 hover:border-white/35 transition-colors cursor-pointer min-w-[84px]"
+    >
+      <div className={copied ? "text-emerald-400" : "text-white/80"}>
+        {copied ? <Icons.Check size={15} /> : getIcon(link.icon || "mail", "currentColor", 15)}
+      </div>
+      <span className={`text-[11px] font-medium tracking-wide ${copied ? "text-emerald-300" : "text-white/90"}`}>
+        {copied ? "Copiado!" : link.label}
+      </span>
+    </motion.button>
+  );
+};
+
 export default function HomeClient({ initialData }: { initialData?: any }) {
   const [links, setLinks] = useState<any[]>(initialData?.links || []);
   const [catalogTracks, setCatalogTracks] = useState<Track[]>(initialData?.catalogTracks || []);
@@ -2262,11 +2294,19 @@ export default function HomeClient({ initialData }: { initialData?: any }) {
     return tamanhos[tipo] || "h-20";
   };
 
-const getIcon = (iconName: string, color?: string) => {
+const getIcon = (iconName: string, color?: string, size = 18) => {
   const lower = (iconName || "").trim().toLowerCase();
+  if (lower === "whatsapp") {
+    return (
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color || "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+        <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+      </svg>
+    );
+  }
   if (lower === "instagram") {
     return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke={color || "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color || "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -2275,7 +2315,7 @@ const getIcon = (iconName: string, color?: string) => {
   }
   const name = lower.charAt(0).toUpperCase() + lower.slice(1);
   const Icon = (Icons as any)[name];
-  return Icon ? <Icon size={18} style={{ color: color || undefined }} /> : <Icons.ArrowUpRight size={18} style={{ color: color || undefined }} />;
+  return Icon ? <Icon size={size} style={{ color: color || undefined }} /> : <Icons.ArrowUpRight size={size} style={{ color: color || undefined }} />;
 };
 
   // Controles do Player
@@ -2566,7 +2606,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
       />
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 py-12 max-w-md mx-auto pb-40">
+      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-6 max-w-md mx-auto ${currentTrack ? "pb-36" : "pb-6"}`}>
         {/* Avatar */}
         {config.avatar && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="mb-6">
@@ -2582,7 +2622,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[300px] sm:max-w-[330px] mx-auto h-auto flex items-center justify-center">
+                <div className="w-full max-w-[235px] sm:max-w-[270px] mx-auto h-auto flex items-center justify-center">
                   <img
                     src={LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -2599,7 +2639,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-10">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-5">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: config.cor_bio || themeColor }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: config.cor_slogan || themeColor }}>{config.slogan}</p>          )}
         </motion.div>
@@ -2625,7 +2665,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-          className="w-full space-y-3"
+          className="w-full space-y-2"
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
@@ -2656,7 +2696,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
               >
                 <div
-                  className={`relative p-4 rounded-2xl transition-all duration-300 overflow-hidden border ${
+                  className={`relative p-3.5 rounded-2xl transition-all duration-300 overflow-hidden border ${
                     isHighlight || isCatalog
                       ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50"
                       : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"
@@ -2719,7 +2759,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
         >
           <div
-            className="relative p-4 rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.06] hover:bg-white/[0.10] border border-white/30 hover:border-white/60"
+            className="relative p-3.5 rounded-2xl transition-all duration-300 overflow-hidden bg-white/[0.06] hover:bg-white/[0.10] border border-white/30 hover:border-white/60"
             style={{
               backdropFilter: "blur(20px)",
               boxShadow: "0 0 24px rgba(255,255,255,0.06)",
@@ -2744,13 +2784,14 @@ const normalLinks = links.filter(link => !link.link_png_social);
 
     const renderContato = (margem: string, baseDelay: number) => {
       if (contactLinks.length === 0) return null;
+      const isRow3 = contactLinks.length <= 3;
       return (
         <motion.div
           key="contato"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-          className="w-full space-y-3"
+          className="w-full space-y-2"
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
@@ -2760,58 +2801,44 @@ const normalLinks = links.filter(link => !link.link_png_social);
             </span>
             <div className="flex-1 h-px bg-white/10" />
           </div>
-          {contactLinks.map((link, index) => {
-            const itemDelay = baseDelay + 0.04 + index * 0.05;
-            if (isEmailLink(link)) {
+
+          <div className={isRow3 ? "grid grid-cols-3 gap-2" : "flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"}>
+            {contactLinks.map((link, index) => {
+              const itemDelay = baseDelay + 0.04 + index * 0.04;
+              if (isEmailLink(link)) {
+                return <EmailTile key={`email-${index}`} link={link} delay={itemDelay} getIcon={getIcon} />;
+              }
+              const iconName = isWhatsappLink(link) ? "whatsapp" : isInstagramLink(link) ? "instagram" : (link.icon || "ExternalLink");
               return (
-                <EmailCard
-                  key={`email-${index}`}
-                  link={link}
-                  index={index}
-                  customDelay={itemDelay}
-                  themeColor="#ffffff"
-                  highlightColor="#e5e7eb"
-                  fontFamily={fontMap.padrao}
-                  fontSize="text-base"
-                  getIcon={(name: string) => getIcon(name, "currentColor")}
-                />
-              );
-            }
-            return (
-              <motion.a
-                key={`contact-${index}`}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="relative group block p-4 rounded-2xl transition-colors duration-300 bg-white/[0.02] hover:bg-white/[0.06] border border-white/15 hover:border-white/35"
-                style={{ backdropFilter: "blur(20px)" }}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="text-white/80 group-hover:text-white transition-colors">
-                      {getIcon(link.icon || "MessageCircle", "currentColor")}
-                    </div>
-                    <span className="text-base font-medium tracking-wide text-white/95 group-hover:text-white capitalize">
-                      {link.label}
-                    </span>
+                <motion.a
+                  key={`contact-${index}`}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: itemDelay, ease: easeOut }}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-white/15 hover:border-white/35 transition-colors min-w-[84px]"
+                >
+                  <div className="text-white/80">
+                    {getIcon(iconName, "currentColor", 15)}
                   </div>
-                  <Icons.ArrowUpRight size={18} className="text-white/35 group-hover:text-white transition-colors" />
-                </div>
-              </motion.a>
-            );
-          })}
+                  <span className="text-[11px] font-medium tracking-wide text-white/90 capitalize">
+                    {isWhatsappLink(link) ? "WhatsApp" : link.label}
+                  </span>
+                </motion.a>
+              );
+            })}
+          </div>
         </motion.div>
       );
     };
 
     let slot = 0;
     const elementos = secoes.map((secaoTrim: string, i: number) => {
-      const margem = `${(Number(espacamentos[i]) || 8) * 4}px`;
+      const margem = `${Math.min(Number(espacamentos[i]) || 5, 5) * 3}px`;
 
       if (secaoTrim === "countdown") {
         if (activeCountdowns.length === 0) return null;
@@ -2908,7 +2935,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 pt-8 text-center"
+          className="mt-5 pt-3 text-center"
         >
           <span className="text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium select-none">
             DEVELOPED BY OPORTUNITY
