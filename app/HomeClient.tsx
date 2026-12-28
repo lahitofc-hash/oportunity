@@ -749,7 +749,9 @@ const CatalogModal = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    window.history.pushState({ modalOpen: true }, "");
+    if (window.location.search !== "?musica=1") {
+      window.history.pushState({ modalOpen: true }, "", "/?musica=1");
+    }
     const handlePopState = () => onClose();
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -1084,7 +1086,7 @@ const CatalogModal = ({
           </div>
 
           {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
-          <div className="mt-4 mb-8 space-y-3">
+          <div className="mt-5 mb-2 space-y-3">
             <div className="flex flex-wrap gap-2">
               {filters.map((filter) => (
                 <button
@@ -1115,7 +1117,7 @@ const CatalogModal = ({
           </div>
 
           {/* CTA final */}
-          <div className="pt-6 border-t border-cyan-500/15">
+          <div className="mt-10 pt-8 border-t border-cyan-500/25">
             <h3 className="text-base sm:text-lg font-semibold text-white">
               Quer uma música ou jingle exclusivo para sua marca?
             </h3>
@@ -1162,6 +1164,8 @@ const CatalogModal = ({
 // ============================================================
 // MODAL DE SOLUÇÕES DIGITAIS (CARROSSEL 3D ACIMA + CLASSIFICAÇÃO ABAIXO)
 // ============================================================
+// MODAL DE SOLUÇÕES DIGITAIS (100% PLANILHA + SEPARADOR + URL)
+// ============================================================
 const DigitalCatalogModal = ({
   isOpen,
   onClose,
@@ -1181,34 +1185,7 @@ const DigitalCatalogModal = ({
   const deckRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef(0);
 
-  const projetosPadrao: DigitalProject[] = useMemo(() => [
-    {
-      id: "default_1",
-      tag: "Imobiliário • Solo",
-      categoria: "Imobiliário",
-      titulo: "Site & Catálogo para Corretor",
-      desc: "Catálogo filtrável com galeria de fotos, vídeo do YouTube embutido, SEO completo e WhatsApp direto.",
-      url: "https://corretor-solo-whitelabel.vercel.app",
-    },
-    {
-      id: "default_2",
-      tag: "Hub Digital • Marca",
-      categoria: "Hub Digital",
-      titulo: "OPORTUNITY — Vitrine & Bio",
-      desc: "Hub minimalista em Next.js com gestão por planilha, player integrado, SEO e abertura instantânea.",
-      url: "https://suaoportunity.vercel.app",
-    },
-    {
-      id: "default_3",
-      tag: "Música • Artista",
-      categoria: "Música",
-      titulo: "L'A HIT — Linktree Musical",
-      desc: "Página interativa para artistas com pré-save, contador regressivo, player de áudio e fundo animado.",
-      url: "https://lahit-linktree.vercel.app",
-    },
-  ], []);
-
-  const projetos = projetosSheet.length > 0 ? projetosSheet : projetosPadrao;
+  const projetos = projetosSheet;
 
   const categories = useMemo(() => {
     const cats = new Set(
@@ -1245,7 +1222,9 @@ const DigitalCatalogModal = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    window.history.pushState({ digitalModalOpen: true }, "");
+    if (window.location.search !== "?projetos=1") {
+      window.history.pushState({ digitalModalOpen: true }, "", "/?projetos=1");
+    }
     const handlePopState = () => onClose();
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -1374,7 +1353,7 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos */}
-          <div className="mb-6 pb-5 border-b border-white/10">
+          <div className="mb-7 pb-6 border-b border-white/15">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40 mb-3.5">
               O que fazemos
             </p>
@@ -1394,7 +1373,7 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* Cabeçalho Carrossel 3D (altura fixa) */}
+          {/* Cabeçalho Carrossel 3D */}
           <div className="flex items-center justify-between gap-2 mb-3 min-h-[34px]">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45 flex items-center gap-2">
               <Icons.Globe size={12} /> Projetos no ar
@@ -1428,99 +1407,109 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* Palco 3D Circular */}
-          <div
-            ref={deckRef}
-            className="relative h-[265px] sm:h-[245px] flex items-center justify-center select-none touch-none"
-            style={{ perspective: "1200px" }}
-          >
-            {filteredProjetos.map((proj, idx) => {
-              let diff = idx - safeIndex;
-              if (total > 2) {
-                if (diff > total / 2) diff -= total;
-                if (diff < -total / 2) diff += total;
-              }
+          {/* Palco 3D Circular (ou estado vazio com altura fixa) */}
+          {total === 0 ? (
+            <div className="h-[265px] sm:h-[245px] flex flex-col items-center justify-center text-center rounded-2xl bg-neutral-950/80 border border-white/15 px-6">
+              <Icons.Layers size={34} className="text-white/30 mb-2.5" />
+              <p className="text-white/70 text-sm">Nenhum projeto encontrado nessa categoria.</p>
+              <p className="text-white/40 text-xs mt-1">
+                Selecione TODOS abaixo ou solicite um orçamento no WhatsApp!
+              </p>
+            </div>
+          ) : (
+            <div
+              ref={deckRef}
+              className="relative h-[265px] sm:h-[245px] flex items-center justify-center select-none touch-none"
+              style={{ perspective: "1200px" }}
+            >
+              {filteredProjetos.map((proj, idx) => {
+                let diff = idx - safeIndex;
+                if (total > 2) {
+                  if (diff > total / 2) diff -= total;
+                  if (diff < -total / 2) diff += total;
+                }
 
-              const isFront = diff === 0;
-              const abs = Math.abs(diff);
+                const isFront = diff === 0;
+                const abs = Math.abs(diff);
 
-              const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
-              const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
-              const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
-              const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
-              const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
+                const yOffset = total === 2 && diff !== 0 ? 48 : diff * 48;
+                const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
+                const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
+                const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
+                const zIndex = isFront ? 30 : abs === 1 ? 20 : 10;
 
-              return (
-                <motion.div
-                  key={proj.id || proj.titulo}
-                  drag={isFront && total > 1 ? "y" : false}
-                  dragConstraints={{ top: 0, bottom: 0 }}
-                  dragElastic={0.22}
-                  onDragEnd={(_, info) => {
-                    if (info.offset.y < -30 || info.velocity.y < -300) nextProjeto();
-                    else if (info.offset.y > 30 || info.velocity.y > 300) prevProjeto();
-                  }}
-                  initial={false}
-                  animate={{ y: yOffset, scale, opacity, rotateX }}
-                  transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                  onClick={() => {
-                    if (!isFront) setActiveIndex(idx);
-                    else if (proj.url) window.open(proj.url, "_blank", "noopener,noreferrer");
-                  }}
-                  style={{
-                    zIndex,
-                    pointerEvents: abs <= 1 ? "auto" : "none",
-                    transformStyle: "preserve-3d",
-                  }}
-                  className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
-                    isFront
-                      ? "bg-neutral-950/95 border-white/35 hover:border-white/65 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
-                      : "bg-neutral-950/85 border-white/15 hover:border-white/30"
-                  }`}
-                >
-                  <div className="flex flex-col sm:flex-row">
-                    {proj.imagem && (
-                      <div className="w-full sm:w-44 h-28 sm:h-auto shrink-0 border-b sm:border-b-0 sm:border-r border-white/10 overflow-hidden">
-                        <img
-                          src={proj.imagem}
-                          alt={proj.titulo}
-                          className="w-full h-full object-cover"
-                          draggable={false}
-                        />
-                      </div>
-                    )}
-                    <div className="p-5 flex-1 flex items-center justify-between gap-4">
-                      <div className="min-w-0">
-                        <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
-                          {proj.tag}
-                        </span>
-                        <h4 className="text-base font-semibold text-white truncate">{proj.titulo}</h4>
-                        {proj.desc && (
-                          <p className="text-xs text-white/55 mt-1 leading-relaxed line-clamp-2">
-                            {proj.desc}
-                          </p>
-                        )}
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/80 mt-3">
-                          {isFront ? (
-                            <>Visitar projeto <Icons.ExternalLink size={12} /></>
-                          ) : (
-                            <>Toque para trazer à frente</>
+                return (
+                  <motion.div
+                    key={proj.id || proj.titulo}
+                    drag={isFront && total > 1 ? "y" : false}
+                    dragConstraints={{ top: 0, bottom: 0 }}
+                    dragElastic={0.22}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.y < -30 || info.velocity.y < -300) nextProjeto();
+                      else if (info.offset.y > 30 || info.velocity.y > 300) prevProjeto();
+                    }}
+                    initial={false}
+                    animate={{ y: yOffset, scale, opacity, rotateX }}
+                    transition={{ type: "spring", stiffness: 260, damping: 26 }}
+                    onClick={() => {
+                      if (!isFront) setActiveIndex(idx);
+                      else if (proj.url) window.open(proj.url, "_blank", "noopener,noreferrer");
+                    }}
+                    style={{
+                      zIndex,
+                      pointerEvents: abs <= 1 ? "auto" : "none",
+                      transformStyle: "preserve-3d",
+                    }}
+                    className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
+                      isFront
+                        ? "bg-neutral-950/95 border-white/35 hover:border-white/65 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                        : "bg-neutral-950/85 border-white/15 hover:border-white/30"
+                    }`}
+                  >
+                    <div className="flex flex-col sm:flex-row">
+                      {proj.imagem && (
+                        <div className="w-full sm:w-44 h-28 sm:h-auto shrink-0 border-b sm:border-b-0 sm:border-r border-white/10 overflow-hidden">
+                          <img
+                            src={proj.imagem}
+                            alt={proj.titulo}
+                            className="w-full h-full object-cover"
+                            draggable={false}
+                          />
+                        </div>
+                      )}
+                      <div className="p-5 flex-1 flex items-center justify-between gap-4">
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-semibold uppercase tracking-widest text-white/45 block mb-1">
+                            {proj.tag}
+                          </span>
+                          <h4 className="text-base font-semibold text-white truncate">{proj.titulo}</h4>
+                          {proj.desc && (
+                            <p className="text-xs text-white/55 mt-1 leading-relaxed line-clamp-2">
+                              {proj.desc}
+                            </p>
                           )}
-                        </span>
-                      </div>
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                          isFront ? "bg-white text-black" : "bg-white/10 text-white/70"
-                        }`}
-                      >
-                        <Icons.ArrowUpRight size={16} />
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/80 mt-3">
+                            {isFront ? (
+                              <>Visitar projeto <Icons.ExternalLink size={12} /></>
+                            ) : (
+                              <>Toque para trazer à frente</>
+                            )}
+                          </span>
+                        </div>
+                        <div
+                          className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isFront ? "bg-white text-black" : "bg-white/10 text-white/70"
+                          }`}
+                        >
+                          <Icons.ArrowUpRight size={16} />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
 
           {/* Pontinhos (altura fixa) */}
           <div className="min-h-[44px] flex flex-col items-center justify-center gap-2 mt-2">
@@ -1546,9 +1535,9 @@ const DigitalCatalogModal = ({
             )}
           </div>
 
-          {/* Classificação dos Projetos ABAIXO do Carrossel (sem ressalte!) */}
+          {/* Classificação dos Projetos ABAIXO do Carrossel */}
           {categories.length > 2 && (
-            <div className="flex flex-wrap gap-2 mt-3 mb-7">
+            <div className="flex flex-wrap gap-2 mt-5 mb-2">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -1566,37 +1555,39 @@ const DigitalCatalogModal = ({
             </div>
           )}
 
-          {/* Ações de contato */}
-          <div className="flex flex-col sm:flex-row gap-3 mt-4">
-            <a
-              href={linkWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3.5 rounded-2xl transition-colors"
-            >
-              <Icons.MessageCircle size={17} />
-              <span>Solicitar orçamento no WhatsApp</span>
-            </a>
-
-            {emailContato && (
-              <button
-                type="button"
-                onClick={copiarEmail}
-                className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-colors cursor-pointer"
+          {/* Separador claro antes das ações de contato */}
+          <div className="mt-10 pt-8 border-t border-white/20">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href={linkWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-black font-bold text-sm px-6 py-3.5 rounded-2xl transition-colors"
               >
-                {copiado ? (
-                  <>
-                    <Icons.Check size={16} className="text-emerald-400" />
-                    <span className="text-emerald-300">E-mail copiado!</span>
-                  </>
-                ) : (
-                  <>
-                    <Icons.Mail size={16} className="text-white/80" />
-                    <span>Copiar e-mail</span>
-                  </>
-                )}
-              </button>
-            )}
+                <Icons.MessageCircle size={17} />
+                <span>Solicitar orçamento no WhatsApp</span>
+              </a>
+
+              {emailContato && (
+                <button
+                  type="button"
+                  onClick={copiarEmail}
+                  className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-6 py-3.5 rounded-2xl transition-colors cursor-pointer"
+                >
+                  {copiado ? (
+                    <>
+                      <Icons.Check size={16} className="text-emerald-400" />
+                      <span className="text-emerald-300">E-mail copiado!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Icons.Mail size={16} className="text-white/80" />
+                      <span>Copiar e-mail</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -2221,6 +2212,7 @@ export default function HomeClient({ initialData }: { initialData?: any }) {
     if (typeof window !== "undefined") {
       const p = new URLSearchParams(window.location.search);
       if (p.get("projetos") === "1") setShowDigitalCatalog(true);
+      else if (p.get("musica") === "1") setShowCatalog(true);
     }
   }, []);
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
@@ -2938,7 +2930,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
         {showCatalog && (
           <CatalogModal
             isOpen={showCatalog}
-            onClose={() => setShowCatalog(false)}
+            onClose={() => {
+              setShowCatalog(false);
+              if (typeof window !== "undefined" && window.location.search === "?musica=1") {
+                window.history.replaceState(null, "", "/");
+              }
+            }}
             tracks={catalogTracks}
             onPlayTrack={playTrack}
             currentTrackId={currentTrack?.id || ""}
@@ -2955,7 +2952,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
         {showDigitalCatalog && (
           <DigitalCatalogModal
             isOpen={showDigitalCatalog}
-            onClose={() => setShowDigitalCatalog(false)}
+            onClose={() => {
+              setShowDigitalCatalog(false);
+              if (typeof window !== "undefined" && window.location.search === "?projetos=1") {
+                window.history.replaceState(null, "", "/");
+              }
+            }}
             emailContato={(links.find((l) => l.url?.startsWith("mailto:"))?.url || "").replace(/^mailto:/i, "").trim()}
             whatsappNumero={((links.find((l) => /wa\.me\/\d+/i.test(l.url || ""))?.url || "").match(/wa\.me\/(\d+)/i) || [])[1] || WHATSAPP_DIGITAL}
           projetosSheet={digitalProjects}
