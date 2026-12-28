@@ -6,14 +6,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://oportunity.vercel.app"),
   icons: {
     icon: [
-      { url: "/icon-light.png?v=3", type: "image/png" },
-      { url: "/icon-dark.png?v=3", media: "(prefers-color-scheme: light)", type: "image/png" },
-      { url: "/icon-light.png?v=3", media: "(prefers-color-scheme: dark)", type: "image/png" },
+      { url: "/logo-oportunity.png?v=4", type: "image/png" },
+      { url: "/logo-oportunity-dark.png?v=4", media: "(prefers-color-scheme: light)", type: "image/png" },
+      { url: "/logo-oportunity.png?v=4", media: "(prefers-color-scheme: dark)", type: "image/png" },
     ],
-    shortcut: "/icon-light.png?v=3",
-    apple: "/icon-dark.png?v=3",
+    shortcut: "/logo-oportunity.png?v=4",
+    apple: "/logo-oportunity-dark.png?v=4",
   },
   title: "OPORTUNITY | Tecnologia & Música",
   description:
@@ -24,12 +25,21 @@ export const metadata: Metadata = {
       "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida.",
     type: "website",
     locale: "pt_BR",
+    images: [
+      {
+        url: "/og-image.jpeg",
+        width: 1024,
+        height: 1024,
+        alt: "OPORTUNITY | Tecnologia & Música",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "OPORTUNITY | Tecnologia & Música",
     description:
       "Composições que conectam e criação de Linktrees, catálogos e mini-sites sob medida.",
+    images: ["/og-image.jpeg"],
   },
 };
 
