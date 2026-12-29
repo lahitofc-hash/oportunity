@@ -2082,10 +2082,10 @@ const DigitalCatalogModal = ({
           )}
 
           {/* CTA com frase de conversão */}
-          <div className={`mt-2.5 pt-2.5 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
               <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-neutral-950" : "text-white"}`}>
-                Quer um site ou catálogo sob medida?
+                Quer um site, Linktree ou catálogo sob medida?
               </h3>
               <a
                 href={linkWhatsapp}
