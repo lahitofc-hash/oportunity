@@ -1311,7 +1311,7 @@ const CatalogModal = ({
 
           <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
-          <div className="flex items-center justify-between gap-2 mb-2 min-h-[28px]">
+          <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[26px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
               <Icons.Headphones size={12} className="hidden sm:inline" /> Portfólio sonoro
             </p>
@@ -1354,7 +1354,7 @@ const CatalogModal = ({
 
           {/* Carrossel 3D Circular Neon (altura fixa mesmo vazio -> ZERO ressalte) */}
           {total === 0 ? (
-            <div className="h-[178px] sm:h-[174px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
+            <div className="h-[178px] sm:h-[174px] landscape-curto:h-[140px] landscape-curto:h-[140px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
               <Icons.Music4 size={34} className="text-cyan-400/35 mb-2.5" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
@@ -1364,7 +1364,7 @@ const CatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[178px] sm:h-[174px] flex items-center justify-center select-none touch-none"
+              className="relative h-[178px] sm:h-[174px] landscape-curto:h-[140px] landscape-curto:h-[140px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredTracks.map((track, idx) => {
@@ -1380,7 +1380,7 @@ const CatalogModal = ({
                 const isActive = isCurrent && isPlaying;
                 const originalIndex = tracks.findIndex((t) => t.id === track.id);
 
-                const yOffset = total === 2 && diff !== 0 ? 32 : diff * 32;
+                const yOffset = total === 2 && diff !== 0 ? 24 : diff * 24;
                 const scale = isFront ? 1 : abs === 1 ? 0.91 : 0.82;
                 const opacity = isFront ? 1 : abs === 1 ? 0.65 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
@@ -1434,7 +1434,7 @@ const CatalogModal = ({
                       <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-cyan-200/10 to-transparent" />
                     )}
 
-                    <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5 landscape-curto:py-2.5 landscape-curto:px-3.5 landscape-curto:pl-4">
+                    <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5 landscape-curto:py-2 landscape-curto:px-3 landscape-curto:pl-3.5">
                       <div className="w-7 text-center shrink-0">
                         {isActive ? (
                           <div className="flex items-end justify-center gap-0.5 h-5">
@@ -1455,7 +1455,7 @@ const CatalogModal = ({
                       </div>
 
                       {track.image ? (
-                        <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-white/15">
+                        <div className="w-14 h-14 landscape-curto:w-11 landscape-curto:h-11 rounded-xl overflow-hidden shrink-0 border border-white/15">
                           <img
                             src={track.image}
                             alt={track.title}
@@ -1464,7 +1464,7 @@ const CatalogModal = ({
                           />
                         </div>
                       ) : (
-                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/25 flex items-center justify-center shrink-0">
+                        <div className="w-14 h-14 landscape-curto:w-11 landscape-curto:h-11 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/25 flex items-center justify-center shrink-0">
                           <Icons.Music size={20} className="text-cyan-200" />
                         </div>
                       )}
@@ -1487,7 +1487,7 @@ const CatalogModal = ({
                       </div>
 
                       <div
-                        className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-10 h-10 landscape-curto:w-8 landscape-curto:h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                           isActive
                             ? "bg-emerald-400 text-slate-950 shadow-[0_0_18px_rgba(52,211,153,0.5)]"
                             : isFront
@@ -1505,7 +1505,7 @@ const CatalogModal = ({
           )}
 
           {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
-          <div className="mt-2 space-y-1.5">
+          <div className="mt-1.5 space-y-1">
             <LoopFilterStrip
               items={filters}
               activeItem={activeFilter}
