@@ -1146,12 +1146,31 @@ const CatalogModal = ({
             </div>
           </div>
 
-          {/* Serviços */}
-          <div className={`mb-2.5 pb-2.5 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
-            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
+          {/* Serviços: 3 selos limpos no celular + 3 colunas completas no PC */}
+          <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
+            <p className={`hidden sm:block text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4">
+            {/* Mobile (< sm): 3 selos limpos sem texto cortado */}
+            <div className="grid grid-cols-3 gap-2 sm:hidden">
+              {[
+                { label: "Jingles", Icon: Icons.Radio },
+                { label: "Autorais", Icon: Icons.Mic2 },
+                { label: "Trilhas", Icon: Icons.Sparkles },
+              ].map(({ label, Icon }) => (
+                <div
+                  key={label}
+                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-center ${
+                    isLight ? "bg-sky-950/[0.05] text-slate-800" : "bg-cyan-500/[0.08] text-cyan-100"
+                  }`}
+                >
+                  <Icon size={15} className={isLight ? "text-sky-600" : "text-cyan-300"} />
+                  <span className="text-[11px] font-medium leading-none">{label}</span>
+                </div>
+              ))}
+            </div>
+            {/* Desktop (sm+): 3 colunas editoriais completas */}
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4">
               {servicos.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1159,7 +1178,7 @@ const CatalogModal = ({
                     <Icon size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-sky-600" : "text-cyan-300/85"}`} />
                     <div>
                       <h3 className={`text-xs md:text-base font-semibold ${isLight ? "text-slate-950" : "text-white"}`}>{item.titulo}</h3>
-                      <p className={`text-[11px] sm:text-xs md:text-sm leading-snug sm:leading-relaxed mt-0.5 ${isLight ? "text-slate-600" : "text-white/75"}`}>{item.desc}</p>
+                      <p className={`text-xs md:text-sm leading-relaxed mt-0.5 ${isLight ? "text-slate-600" : "text-white/75"}`}>{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1771,12 +1790,31 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          {/* O que entregamos */}
+          {/* O que entregamos: 3 selos limpos no celular + 3 colunas completas no PC */}
           <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
-            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
+            <p className={`hidden sm:block text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
+            {/* Mobile (< sm): 3 selos limpos sem texto cortado */}
+            <div className="grid grid-cols-3 gap-2 sm:hidden">
+              {[
+                { label: "Linktrees", Icon: Icons.Sparkles },
+                { label: "Catálogos", Icon: Icons.Layers },
+                { label: "Pelo celular", Icon: Icons.Smartphone },
+              ].map(({ label, Icon }) => (
+                <div
+                  key={label}
+                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-center ${
+                    isLight ? "bg-neutral-900/[0.04] text-neutral-800" : "bg-white/[0.05] text-white/85"
+                  }`}
+                >
+                  <Icon size={15} />
+                  <span className="text-[11px] font-medium leading-none">{label}</span>
+                </div>
+              ))}
+            </div>
+            {/* Desktop (sm+): 3 colunas editoriais completas */}
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4">
               {solucoes.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1784,7 +1822,7 @@ const DigitalCatalogModal = ({
                     <Icon size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-neutral-800" : "text-white/75"}`} />
                     <div>
                       <h3 className={`text-xs md:text-base font-semibold ${isLight ? "text-neutral-950" : "text-white"}`}>{item.titulo}</h3>
-                      <p className={`text-[11px] sm:text-xs md:text-sm leading-snug sm:leading-relaxed mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>{item.desc}</p>
+                      <p className={`text-xs md:text-sm leading-relaxed mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>{item.desc}</p>
                     </div>
                   </div>
                 );
