@@ -1195,7 +1195,7 @@ const CatalogModal = ({
                 <div
                   className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border min-h-[48px] flex items-center ${
                     isLight
-                      ? "bg-sky-950/[0.05] border-sky-600/20 text-slate-700"
+                      ? "bg-white border-sky-600/25 text-slate-700 shadow-sm"
                       : "bg-cyan-500/[0.08] border-cyan-400/25 text-cyan-50/90"
                   }`}
                 >
@@ -1424,13 +1424,13 @@ const CatalogModal = ({
             />
 
             <div className="relative w-full">
-              <Icons.Search size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-400" : "text-white/40"}`} />
+              <Icons.Search size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-500" : "text-white/40"}`} />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar faixa, artista ou estilo..."
-                className={`w-full border rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm outline-none transition-colors ${isLight ? "bg-white border-sky-900/15 text-slate-900 placeholder:text-slate-400 focus:border-sky-600/60" : "bg-slate-900/60 border-white/10 text-white placeholder:text-white/35 focus:border-cyan-400/60"}`}
+                className={`w-full border rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm outline-none transition-colors ${isLight ? "bg-sky-950/[0.06] border-sky-900/15 text-slate-800 placeholder:text-slate-500 focus:border-sky-600/60" : "bg-slate-900/60 border-white/10 text-white placeholder:text-white/35 focus:border-cyan-400/60"}`}
               />
             </div>
           </div>
@@ -1497,19 +1497,27 @@ const DigitalCatalogModal = ({
   const projetos = projetosSheet;
 
   const categories = useMemo(() => {
-    const cats = new Set(
-      projetos
-        .map((p) => (p.categoria || p.tag?.split("•")[0] || "").trim())
-        .filter(Boolean)
-    );
+    const cats = new Set<string>();
+    projetos.forEach((p) => {
+      const raw = (p.categoria || p.tag?.split("•")[0] || "").trim();
+      raw.split(",").forEach((part) => {
+        const clean = part.trim();
+        if (clean) cats.add(clean);
+      });
+    });
     return ["TODOS", ...Array.from(cats)];
   }, [projetos]);
 
   const filteredProjetos = useMemo(() => {
     if (activeCategory === "TODOS") return projetos;
-    return projetos.filter(
-      (p) => (p.categoria || p.tag?.split("•")[0] || "").trim().toLowerCase() === activeCategory.toLowerCase()
-    );
+    const target = activeCategory.toLowerCase();
+    return projetos.filter((p) => {
+      const raw = (p.categoria || p.tag?.split("•")[0] || "").trim();
+      return raw
+        .split(",")
+        .map((c) => c.trim().toLowerCase())
+        .includes(target);
+    });
   }, [projetos, activeCategory]);
 
   const total = filteredProjetos.length;
@@ -1899,7 +1907,7 @@ const DigitalCatalogModal = ({
                 <div
                   className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border min-h-[48px] flex items-center ${
                     isLight
-                      ? "bg-neutral-900/[0.04] border-neutral-900/10 text-neutral-700"
+                      ? "bg-white border-neutral-900/12 text-neutral-700 shadow-sm"
                       : "bg-white/[0.06] border-white/15 text-white/80"
                   }`}
                 >
