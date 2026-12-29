@@ -3331,7 +3331,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-          className="w-full space-y-2 sm:space-y-2.5"
+          className="w-full space-y-2 sm:space-y-2 sm:space-y-2.5"
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
