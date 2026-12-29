@@ -1103,7 +1103,7 @@ const CatalogModal = ({
               </div>
             </div>
 
-            <div className="sm:hidden landscape-curto:!block">
+            <div className="sm:hidden">
               <h2 className={`text-lg sm:text-xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
                 Música Autoral &amp; Jingles
               </h2>
@@ -1128,7 +1128,7 @@ const CatalogModal = ({
                   <h2 className={`text-2xl md:text-3xl landscape-curto:text-lg font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
                     Música Autoral &amp; Jingles
                   </h2>
-                  <p className={`text-sm md:text-base mt-1 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
+                  <p className={`text-sm md:text-base landscape-curto:text-xs mt-1 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
                     Criação musical exclusiva para empresas, campanhas, marcas e artistas.
                   </p>
                 </div>
@@ -1175,7 +1175,7 @@ const CatalogModal = ({
                       key={label}
                       type="button"
                       onClick={() => { setSelectedService(idx); setServicePaused(true); }}
-                      className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
+                      className={`flex flex-col items-center justify-center gap-1 py-1.5 landscape-curto:py-1 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
                         active
                           ? isLight
                             ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white border-transparent"
@@ -1193,7 +1193,7 @@ const CatalogModal = ({
               </div>
               {servicos[selectedService] && (
                 <div
-                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border min-h-[48px] flex items-center ${
+                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[48px] landscape-curto:min-h-[30px] flex items-center ${
                     isLight
                       ? "bg-white border-sky-600/25 text-slate-700 shadow-sm"
                       : "bg-cyan-500/[0.08] border-cyan-400/25 text-cyan-50/90"
@@ -1811,7 +1811,7 @@ const DigitalCatalogModal = ({
               </div>
             </div>
 
-            <div className="sm:hidden landscape-curto:!block">
+            <div className="sm:hidden">
               <h2 className={`text-lg sm:text-xl font-semibold tracking-tight leading-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
                 Soluções Digitais
               </h2>
@@ -1840,7 +1840,7 @@ const DigitalCatalogModal = ({
                   <h2 className={`text-2xl md:text-3xl landscape-curto:text-lg font-semibold tracking-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
                     Soluções Digitais
                   </h2>
-                  <p className={`text-sm md:text-base mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                  <p className={`text-sm md:text-base landscape-curto:text-xs mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
                     Sites, páginas na bio e catálogos rápidos, sob medida e sem mensalidade.
                   </p>
                 </div>
@@ -1887,7 +1887,7 @@ const DigitalCatalogModal = ({
                       key={label}
                       type="button"
                       onClick={() => { setSelectedService(idx); setServicePaused(true); }}
-                      className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
+                      className={`flex flex-col items-center justify-center gap-1 py-1.5 landscape-curto:py-1 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
                         active
                           ? isLight
                             ? "bg-neutral-950 text-white border-neutral-950"
@@ -1905,7 +1905,7 @@ const DigitalCatalogModal = ({
               </div>
               {solucoes[selectedService] && (
                 <div
-                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border min-h-[48px] flex items-center ${
+                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[48px] landscape-curto:min-h-[30px] flex items-center ${
                     isLight
                       ? "bg-white border-neutral-900/12 text-neutral-700 shadow-sm"
                       : "bg-white/[0.06] border-white/15 text-white/80"
