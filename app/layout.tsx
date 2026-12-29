@@ -14,11 +14,13 @@ export const metadata: Metadata = {
   },
   title: "OPORTUNITY | Soluções Digitais, Música Autoral & Jingles",
   description:
-    "Criação de sites, Linktrees profissionais e catálogos interativos sob medida, além de músicas autorais, jingles e trilhas sob encomenda para empresas e artistas.",
+    "Criação de sites, páginas na bio profissionais e catálogos interativos sob medida, além de músicas autorais, jingles e trilhas sob encomenda para empresas e artistas.",
   keywords: [
     "OPORTUNITY",
     "criação de sites",
-    "linktree profissional",
+    "página na bio profissional",
+    "link na bio",
+    "hub de links",
     "catálogo digital",
     "catálogo para corretor",
     "jingle sob encomenda",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "OPORTUNITY | Soluções Digitais, Música Autoral & Jingles",
     description:
-      "Sites, Linktrees e catálogos sob medida + criação de músicas autorais e jingles para marcas e artistas.",
+      "Sites, páginas na bio e catálogos sob medida + criação de músicas autorais e jingles para marcas e artistas.",
     url: SITE_URL,
     siteName: "OPORTUNITY",
     type: "website",
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "OPORTUNITY | Soluções Digitais, Música Autoral & Jingles",
     description:
-      "Sites, Linktrees e catálogos sob medida + criação de músicas autorais e jingles para marcas e artistas.",
+      "Sites, páginas na bio e catálogos sob medida + criação de músicas autorais e jingles para marcas e artistas.",
     images: ["/og-image.jpeg"],
   },
 };
@@ -75,7 +77,7 @@ const jsonLd = {
   logo: `${SITE_URL}/logo-oportunity.png`,
   image: `${SITE_URL}/og-image.jpeg`,
   description:
-    "Criação de sites, Linktrees profissionais e catálogos interativos sob medida, e composição de músicas autorais, jingles e trilhas sob encomenda.",
+    "Criação de sites, páginas na bio profissionais e catálogos interativos sob medida, e composição de músicas autorais, jingles e trilhas sob encomenda.",
   areaServed: "BR",
   hasOfferCatalog: {
     "@type": "OfferCatalog",

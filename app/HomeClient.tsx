@@ -1628,7 +1628,7 @@ const DigitalCatalogModal = ({
   if (!isOpen) return null;
 
   const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
-    "Olá! Vi a OPORTUNITY e quero um orçamento para um site, Linktree ou catálogo sob medida."
+    "Olá! Vi a OPORTUNITY e quero um orçamento para um site, página na bio ou catálogo sob medida."
   )}`;
 
   const copiarEmail = () => {
@@ -1641,7 +1641,7 @@ const DigitalCatalogModal = ({
 
   const solucoes = [
     {
-      titulo: "Linktree Profissional",
+      titulo: "Página na Bio Exclusiva",
       desc: "Página na bio com identidade própria e foco em conversão.",
       Icon: Icons.Sparkles,
     },
@@ -1808,7 +1808,7 @@ const DigitalCatalogModal = ({
                 Soluções Digitais
               </h2>
               <p className={`text-[11px] sm:text-xs mt-0.5 leading-snug ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
+                Sites, páginas na bio e catálogos rápidos, sob medida e sem mensalidade.
               </p>
             </div>
 
@@ -1833,7 +1833,7 @@ const DigitalCatalogModal = ({
                     Soluções Digitais
                   </h2>
                   <p className={`text-sm md:text-base mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                    Sites, Linktrees e catálogos rápidos, sob medida e sem mensalidade.
+                    Sites, páginas na bio e catálogos rápidos, sob medida e sem mensalidade.
                   </p>
                 </div>
               </div>
@@ -1869,7 +1869,7 @@ const DigitalCatalogModal = ({
             <div className="sm:hidden">
               <div className="grid grid-cols-3 gap-1.5">
                 {[
-                  { label: "Linktrees", idx: 0, Icon: Icons.Sparkles },
+                  { label: "Link na bio", idx: 0, Icon: Icons.Sparkles },
                   { label: "Catálogos", idx: 1, Icon: Icons.Layers },
                   { label: "Pelo celular", idx: 2, Icon: Icons.Smartphone },
                 ].map(({ label, idx, Icon }) => {
@@ -2085,7 +2085,7 @@ const DigitalCatalogModal = ({
           <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
               <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-neutral-950" : "text-white"}`}>
-                Quer um site, Linktree ou catálogo sob medida?
+                Precisa de um site, página na bio ou catálogo?
               </h3>
               <a
                 href={linkWhatsapp}
@@ -2694,7 +2694,7 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
                 <p className={`pt-2 border-t text-[11px] italic text-center ${isLight ? "border-neutral-900/10 text-neutral-500" : "border-white/10 text-white/45"}`}>
                   Do papel ao palco, da ideia à tela.
                   <span className={`block not-italic mt-1 text-[10px] ${isLight ? "text-neutral-500" : "text-white/40"}`}>
-                    Sites, Linktrees, Catálogos Interativos, Músicas Autorais &amp; Jingles sob encomenda
+                    Sites, Páginas na Bio, Catálogos Interativos, Músicas Autorais &amp; Jingles sob encomenda
                   </span>
                 </p>
               </div>
@@ -3313,7 +3313,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 </div>
                 <div>
                   <span className={`text-base font-semibold tracking-wide block ${isLight ? "text-neutral-950" : "text-white"}`}>Soluções Digitais</span>
-                  <span className={`text-xs block ${isLight ? "text-neutral-600" : "text-white/70"}`}>Sites, Linktrees &amp; Catálogos sob medida</span>
+                  <span className={`text-xs block ${isLight ? "text-neutral-600" : "text-white/70"}`}>Sites, Páginas na bio &amp; Catálogos</span>
                 </div>
               </div>
               <Icons.Layers size={18} className={`transition-colors ${isLight ? "text-neutral-500 group-hover:text-black" : "text-white/60 group-hover:text-white"}`} />
