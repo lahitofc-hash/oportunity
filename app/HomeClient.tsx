@@ -794,6 +794,8 @@ const MusicPlayer = ({
 };
 
 // ============================================================
+// FILTRO HORIZONTAL COM SETAS LATERAIS, LOOP CÍCLICO & HOLD CONTÍNUO
+// ============================================================
 const LoopFilterStrip = ({
   items,
   activeItem,
@@ -809,13 +811,13 @@ const LoopFilterStrip = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [needsLoop, setNeedsLoop] = useState(false);
+  const holdRafRef = useRef<number>(0);
+  const holdDirRef = useRef<-1 | 1 | 0>(0);
 
-  // Mede se os itens ultrapassam a largura para ativar loop infinito
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     const check = () => {
-      // Se ja estiver em loop, compara 1/3 do scrollWidth
       const singleWidth = needsLoop ? el.scrollWidth / 3 : el.scrollWidth;
       setNeedsLoop(singleWidth > el.clientWidth + 4);
     };
@@ -824,7 +826,6 @@ const LoopFilterStrip = ({
     return () => window.removeEventListener("resize", check);
   }, [items, needsLoop]);
 
-  // Posiciona no bloco do meio e mantem loop continuo ao rolar
   useEffect(() => {
     const el = containerRef.current;
     if (!el || !needsLoop) return;
@@ -853,50 +854,122 @@ const LoopFilterStrip = ({
     };
   }, [needsLoop]);
 
+  const stopHold = useCallback(() => {
+    holdDirRef.current = 0;
+    if (holdRafRef.current) {
+      cancelAnimationFrame(holdRafRef.current);
+      holdRafRef.current = 0;
+    }
+  }, []);
+
+  useEffect(() => stopHold, [stopHold]);
+
+  const startHold = (dir: -1 | 1) => {
+    stopHold();
+    holdDirRef.current = dir;
+    const el = containerRef.current;
+    if (!el) return;
+    // Passo imediato ao clicar + rolagem continua enquanto segurar pressionado
+    el.scrollLeft += dir * 32;
+    let tick = 0;
+    const step = () => {
+      if (holdDirRef.current !== dir || !containerRef.current) return;
+      tick++;
+      if (tick > 8) {
+        containerRef.current.scrollLeft += dir * 4.2;
+      }
+      holdRafRef.current = requestAnimationFrame(step);
+    };
+    holdRafRef.current = requestAnimationFrame(step);
+  };
+
   const rendered = needsLoop ? [...items, ...items, ...items] : items;
 
+  const arrowBtnClass =
+    variant === "music"
+      ? isLight
+        ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/25 text-sky-800"
+        : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/30 text-cyan-200"
+      : isLight
+        ? "bg-neutral-900/8 hover:bg-neutral-900/15 border-neutral-900/15 text-neutral-800"
+        : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80";
+
   return (
-    <div
-      ref={containerRef}
-      className="flex flex-nowrap overflow-x-auto gap-1.5 py-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-      style={
-        needsLoop
-          ? {
-              maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
-            }
-          : undefined
-      }
-    >
-      {rendered.map((item, idx) => {
-        const isActive = activeItem.toLowerCase() === item.toLowerCase();
-        return (
-          <button
-            key={`${item}-${idx}`}
-            type="button"
-            onClick={() => onSelect(item)}
-            className={`px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              variant === "music"
-                ? isLight
-                  ? isActive
-                    ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white"
-                    : "bg-sky-950/10 text-slate-700 hover:bg-sky-950/18 hover:text-slate-950"
-                  : isActive
-                    ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
-                    : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
-                : isLight
-                  ? isActive
-                    ? "bg-neutral-950 text-white"
-                    : "bg-neutral-900/10 text-neutral-700 hover:bg-neutral-900/20 hover:text-neutral-950"
-                  : isActive
-                    ? "bg-white text-black"
-                    : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
-            }`}
-          >
-            {item === "TODOS" ? "TODOS" : item.toUpperCase()}
-          </button>
-        );
-      })}
+    <div className="flex items-center gap-1.5 w-full">
+      {needsLoop && (
+        <button
+          type="button"
+          aria-label="Rolar filtros para esquerda"
+          onMouseDown={() => startHold(-1)}
+          onMouseUp={stopHold}
+          onMouseLeave={stopHold}
+          onTouchStart={() => startHold(-1)}
+          onTouchEnd={stopHold}
+          onTouchCancel={stopHold}
+          className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center shrink-0 transition-colors cursor-pointer select-none ${arrowBtnClass}`}
+        >
+          <Icons.ChevronLeft size={14} />
+        </button>
+      )}
+
+      <div
+        ref={containerRef}
+        className="flex-1 min-w-0 flex flex-nowrap overflow-x-auto gap-1.5 py-0.5 px-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        style={
+          needsLoop
+            ? {
+                maskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+              }
+            : undefined
+        }
+      >
+        {rendered.map((item, idx) => {
+          const isActive = activeItem.toLowerCase() === item.toLowerCase();
+          return (
+            <button
+              key={`${item}-${idx}`}
+              type="button"
+              onClick={() => onSelect(item)}
+              className={`px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                variant === "music"
+                  ? isLight
+                    ? isActive
+                      ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white"
+                      : "bg-sky-950/10 text-slate-700 hover:bg-sky-950/18 hover:text-slate-950"
+                    : isActive
+                      ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
+                      : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
+                  : isLight
+                    ? isActive
+                      ? "bg-neutral-950 text-white"
+                      : "bg-neutral-900/10 text-neutral-700 hover:bg-neutral-900/20 hover:text-neutral-950"
+                    : isActive
+                      ? "bg-white text-black"
+                      : "bg-white/5 text-white/60 hover:bg-white/15 hover:text-white"
+              }`}
+            >
+              {item === "TODOS" ? "TODOS" : item.toUpperCase()}
+            </button>
+          );
+        })}
+      </div>
+
+      {needsLoop && (
+        <button
+          type="button"
+          aria-label="Rolar filtros para direita"
+          onMouseDown={() => startHold(1)}
+          onMouseUp={stopHold}
+          onMouseLeave={stopHold}
+          onTouchStart={() => startHold(1)}
+          onTouchEnd={stopHold}
+          onTouchCancel={stopHold}
+          className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center shrink-0 transition-colors cursor-pointer select-none ${arrowBtnClass}`}
+        >
+          <Icons.ChevronRight size={14} />
+        </button>
+      )}
     </div>
   );
 };
@@ -1059,11 +1132,9 @@ const CatalogModal = ({
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-2 sm:pb-6"}`}>
         <div
-          className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:p-3.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-5 landscape-curto:py-3.5 rounded-2xl sm:rounded-3xl"
           style={{
-            background: isLight ? "rgba(255, 255, 255, 0.72)" : "rgba(6, 14, 28, 0.56)",
-            backdropFilter: "blur(12px) saturate(145%)",
-            WebkitBackdropFilter: "blur(12px) saturate(145%)",
+            background: "transparent",
             border: isLight ? "1px solid rgba(2, 132, 199, 0.22)" : "1px solid rgba(34, 211, 238, 0.22)",
             boxShadow: isLight
               ? "0 24px 60px rgba(2, 132, 199, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)"
@@ -1089,7 +1160,7 @@ const CatalogModal = ({
             {/* Mobile (< sm): Logo + Botoes na linha 1, Titulo em largura cheia na linha 2 */}
             <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {logoUrl && (
-                <div className={`shrink-0 ${isLight ? "bg-slate-950 px-2 py-1 rounded-lg shadow-sm" : ""}`}>
+                <div className={`shrink-0 ${isLight ? "bg-slate-950 px-2 py-1 rounded-lg shadow-sm" : "bg-transparent px-2 py-1 rounded-lg"}`}>
                   <img
                     src={logoUrl}
                     alt="L'A HIT Música"
@@ -1132,7 +1203,7 @@ const CatalogModal = ({
             <div className="hidden sm:flex justify-between items-start gap-4">
               <div className="flex items-center gap-4">
                 {logoUrl && (
-                  <div className={`shrink-0 transition-all ${isLight ? "bg-slate-950 px-2.5 py-1.5 rounded-xl shadow-md" : ""}`}>
+                  <div className={`shrink-0 transition-all ${isLight ? "bg-slate-950 px-2.5 py-1.5 rounded-xl shadow-md" : "bg-transparent px-2.5 py-1.5 rounded-xl"}`}>
                     <img
                       src={logoUrl}
                       alt="L'A HIT Música"
@@ -1149,7 +1220,7 @@ const CatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3 landscape-curto:right-3 landscape-curto:z-20">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3.5 landscape-curto:right-4 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -1236,7 +1307,7 @@ const CatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
+          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-12">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
@@ -1762,7 +1833,7 @@ const DigitalCatalogModal = ({
 
       <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:p-3.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-2xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-5 landscape-curto:py-3.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(12px) saturate(150%)",
@@ -1860,7 +1931,7 @@ const DigitalCatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3 landscape-curto:right-3 landscape-curto:z-20">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3.5 landscape-curto:right-4 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -1948,7 +2019,7 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
+          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-12">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"} landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9`}>
@@ -2112,7 +2183,7 @@ const DigitalCatalogModal = ({
           <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
             <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-stretch sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
               <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left landscape-curto:!text-center ${isLight ? "text-neutral-950" : "text-white"}`}>
-                Precisa de um site, página na bio ou catálogo?
+                Precisa de um site, página na bio, catálogo ou planilha?
               </h3>
               <a
                 href={linkWhatsapp}
