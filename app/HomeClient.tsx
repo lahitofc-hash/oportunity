@@ -1220,7 +1220,7 @@ const CatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-span-6">
+          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
@@ -1936,7 +1936,7 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-span-6">
+          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"} landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9`}>
