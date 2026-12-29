@@ -1978,7 +1978,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[214px] sm:h-[202px] flex items-center justify-center select-none touch-none"
+              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -1991,7 +1991,7 @@ const DigitalCatalogModal = ({
                 const isFront = diff === 0;
                 const abs = Math.abs(diff);
 
-                const yOffset = total === 2 && diff !== 0 ? 28 : diff * 28;
+                const yOffset = total === 2 && diff !== 0 ? 24 : diff * 24;
                 const scale = isFront ? 1 : abs === 1 ? 0.92 : 0.84;
                 const opacity = isFront ? 1 : abs === 1 ? 0.86 : 0;
                 const rotateX = isFront ? 0 : diff > 0 ? -6 : 6;
@@ -2019,7 +2019,7 @@ const DigitalCatalogModal = ({
                       pointerEvents: abs <= 1 ? "auto" : "none",
                       transformStyle: "preserve-3d",
                     }}
-                    className={`absolute w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
+                    className={`${total <= 1 ? "relative" : "absolute"} w-full rounded-2xl overflow-hidden border transition-colors cursor-pointer ${
                     isFront
                       ? isLight
                         ? "bg-white border-neutral-900/25 hover:border-neutral-900/50 shadow-[0_20px_45px_rgba(15,23,42,0.12)]"
@@ -2041,31 +2041,19 @@ const DigitalCatalogModal = ({
                         </div>
                       )}
                       <div className="px-3.5 py-2.5 sm:p-5 flex-1 flex items-center justify-between gap-3">
-                        <div className="min-w-0 flex-1 overflow-hidden">
-                          <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-widest block mb-1 ${isLight ? "text-neutral-500" : "text-white/60"}`}>
-                            {proj.tag}
-                          </span>
-                          <h4 className={`text-base md:text-xl font-semibold truncate ${isLight ? "text-neutral-950" : "text-white"}`}>{proj.titulo}</h4>
-                          {proj.desc && (
-                          isFront ? (
-                            <>
-                              <div className="sm:hidden overflow-hidden w-full mt-1">
-                                <p className={`animate-marquee-slow text-[11px] ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                                  <span>{proj.desc}</span>
-                                  <span aria-hidden="true">{proj.desc}</span>
-                                </p>
-                              </div>
-                              <p className={`hidden sm:block text-xs md:text-sm mt-1 leading-relaxed line-clamp-2 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                                {proj.desc}
-                              </p>
-                            </>
-                          ) : (
-                            <p className={`text-[11px] sm:text-xs md:text-sm mt-1 truncate ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                              {proj.desc}
-                            </p>
-                          )
+                        <div className="min-w-0 flex-1">
+                        <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-widest block mb-0.5 ${isLight ? "text-neutral-500" : "text-white/60"}`}>
+                          {proj.tag}
+                        </span>
+                        <h4 className={`text-[14px] sm:text-base md:text-lg font-semibold leading-snug ${isLight ? "text-neutral-950" : "text-white"}`}>
+                          {proj.titulo}
+                        </h4>
+                        {proj.desc && (
+                          <p className={`text-[11px] sm:text-xs md:text-sm mt-1 leading-snug ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                            {proj.desc}
+                          </p>
                         )}
-                        </div>
+                      </div>
                         <div
                           className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                             isLight ? (isFront ? "bg-neutral-950 text-white" : "bg-neutral-900/10 text-neutral-700") : (isFront ? "bg-white text-black" : "bg-white/10 text-white/70")
@@ -2093,17 +2081,22 @@ const DigitalCatalogModal = ({
             </div>
           )}
 
-          {/* CTA único e direto */}
-          <div className={`mt-1.5 pt-2 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
-            <a
-              href={linkWhatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`w-full inline-flex items-center justify-center gap-2 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-colors ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
-            >
-              <Icons.MessageCircle size={17} />
-              <span>Solicite orçamento</span>
-            </a>
+          {/* CTA com frase de conversão */}
+          <div className={`mt-2.5 pt-2.5 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
+              <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-neutral-950" : "text-white"}`}>
+                Quer um site ou catálogo sob medida?
+              </h3>
+              <a
+                href={linkWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center justify-center gap-2 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-colors shrink-0 ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
+              >
+                <Icons.MessageCircle size={17} />
+                <span>Solicite orçamento</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
