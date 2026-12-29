@@ -2679,7 +2679,7 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full mt-1 landscape-curto:mt-2"
+      className="w-full mt-1 landscape-curto:mt-1.5"
     >
       <div className="flex items-center gap-2 px-1 mb-2 landscape-curto:hidden">
         <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-400" : "bg-white/25"}`} />
@@ -2697,7 +2697,7 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="w-full px-4 py-2 sm:py-3 flex items-center justify-center gap-2.5 text-center cursor-pointer group"
+          className="w-full px-4 py-2 sm:py-3 landscape-curto:py-1.5 flex items-center justify-center gap-2.5 text-center cursor-pointer group"
         >
           <Icons.DoorOpen size={16} className={`transition-colors shrink-0 ${isLight ? "text-neutral-700 group-hover:text-black" : "text-white/75 group-hover:text-white"}`} />
           <span className={`text-sm font-medium tracking-wide ${isLight ? "text-neutral-900 group-hover:text-black" : "text-white/90 group-hover:text-white"}`}>
@@ -3213,7 +3213,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[155px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 landscape-curto:-my-4 flex items-center justify-center">
+                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[140px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 landscape-curto:-my-6 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -3230,7 +3230,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-2">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-1">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: isLight ? "#171717" : (config.cor_bio || themeColor) }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: isLight ? "#525252" : (config.cor_slogan || themeColor) }}>{config.slogan}</p>          )}
         </motion.div>
@@ -3379,7 +3379,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-          className="w-full space-y-2 sm:space-y-2 sm:space-y-2.5"
+          className="w-full space-y-2 sm:space-y-2 sm:space-y-2.5 landscape-curto:col-span-2 landscape-curto:!mb-0"
           style={{ marginBottom: margem }}
         >
           <div className="flex items-center gap-2 px-1">
@@ -3532,7 +3532,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
       return null;
     });
 
-    return <div className="w-full flex flex-col landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-4 landscape-curto:gap-y-2 landscape-curto:items-start" style={{ gap: "0px" }}>{elementos}</div>;
+    return <div className="w-full flex flex-col landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-4 landscape-curto:gap-y-2 landscape-curto:items-start">{elementos}</div>;
   })()
 )}
 
@@ -3542,7 +3542,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-2.5 pt-1 sm:mt-4 sm:pt-2 landscape-curto:mt-2 landscape-curto:pt-1 text-center"
+          className="mt-2.5 pt-1 sm:mt-4 sm:pt-2 landscape-curto:mt-1 landscape-curto:pt-0.5 text-center"
         >
           <span className={`text-[10px] tracking-[0.28em] uppercase font-medium select-none ${isLight ? "text-neutral-500" : "text-white/40"}`}>
             DEVELOPED BY OPORTUNITY
