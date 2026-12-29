@@ -3306,7 +3306,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[140px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 landscape-curto:-my-6 flex items-center justify-center">
+                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[140px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 landscape-curto:-my-5 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -3323,7 +3323,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-1">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-3">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: isLight ? "#171717" : (config.cor_bio || themeColor) }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: isLight ? "#525252" : (config.cor_slogan || themeColor) }}>{config.slogan}</p>          )}
         </motion.div>
