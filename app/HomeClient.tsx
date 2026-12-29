@@ -930,7 +930,8 @@ const CatalogModal = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("TODOS");
   const [copiado, setCopiado] = useState(false);
-  const [selectedService, setSelectedService] = useState<number | null>(null);
+  const [selectedService, setSelectedService] = useState<number>(0);
+  const [servicePaused, setServicePaused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef(0);
@@ -1017,6 +1018,14 @@ const CatalogModal = ({
     return () => el.removeEventListener("wheel", handleWheel);
   }, [isOpen, total, nextTrackDeck, prevTrackDeck]);
 
+  useEffect(() => {
+    if (!isOpen || servicePaused) return;
+    const timer = setInterval(() => {
+      setSelectedService((prev) => (prev + 1) % 3);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isOpen, servicePaused]);
+
   if (!isOpen) return null;
 
   const linkWhatsapp = `https://wa.me/${whatsappNumero || WHATSAPP_DIGITAL}?text=${encodeURIComponent(
@@ -1068,7 +1077,7 @@ const CatalogModal = ({
                   <img
                     src={logoUrl}
                     alt="L'A HIT Música"
-                    className="h-8 w-auto object-contain"
+                    className="h-10 w-auto object-contain"
                   />
                 </div>
               )}
@@ -1165,7 +1174,7 @@ const CatalogModal = ({
                     <button
                       key={label}
                       type="button"
-                      onClick={() => setSelectedService((prev) => (prev === idx ? null : idx))}
+                      onClick={() => { setSelectedService(idx); setServicePaused(true); }}
                       className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
                         active
                           ? isLight
@@ -1182,18 +1191,15 @@ const CatalogModal = ({
                   );
                 })}
               </div>
-              {selectedService !== null && servicos[selectedService] && (
+              {servicos[selectedService] && (
                 <div
-                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border ${
+                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border min-h-[48px] flex items-center ${
                     isLight
                       ? "bg-sky-950/[0.05] border-sky-600/20 text-slate-700"
                       : "bg-cyan-500/[0.08] border-cyan-400/25 text-cyan-50/90"
                   }`}
                 >
-                  <strong className={isLight ? "text-slate-950" : "text-white"}>
-                    {servicos[selectedService].titulo}:
-                  </strong>{" "}
-                  {servicos[selectedService].desc}
+                  <span><strong className={isLight ? "text-slate-950" : "text-white"}>{servicos[selectedService].titulo}:</strong>{" "}{servicos[selectedService].desc}</span>
                 </div>
               )}
             </div>
@@ -1478,7 +1484,8 @@ const DigitalCatalogModal = ({
   onToggleTheme?: () => void;
 }) => {
   const [copiado, setCopiado] = useState(false);
-  const [selectedService, setSelectedService] = useState<number | null>(null);
+  const [selectedService, setSelectedService] = useState<number>(0);
+  const [servicePaused, setServicePaused] = useState(false);
   const [activeCategory, setActiveCategory] = useState("TODOS");
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
@@ -1563,12 +1570,14 @@ const DigitalCatalogModal = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    const onMove = (e: MouseEvent) => {
-      const px = (e.clientX / Math.max(window.innerWidth, 1)) * 100;
-      const py = (e.clientY / Math.max(window.innerHeight, 1)) * 100;
+    let lastMouseTime = 0;
+    let rafId = 0;
+    let t = 0;
+
+    const applyPos = (px: number, py: number) => {
       if (prismaRef.current) {
-        const x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 42;
-        const y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 42;
+        const x = (px / 100 - 0.5) * 44;
+        const y = (py / 100 - 0.5) * 44;
         prismaRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }
       if (lightRef.current) {
@@ -1580,9 +1589,41 @@ const DigitalCatalogModal = ({
         gridLightRef.current.style.setProperty("--ly", `${py}%`);
       }
     };
+
+    const onMove = (e: MouseEvent) => {
+      lastMouseTime = Date.now();
+      const px = (e.clientX / Math.max(window.innerWidth, 1)) * 100;
+      const py = (e.clientY / Math.max(window.innerHeight, 1)) * 100;
+      applyPos(px, py);
+    };
+
+    // Movimento suave automatico para celular/telas sem mouse
+    const drift = () => {
+      if (Date.now() - lastMouseTime > 1600) {
+        t += 0.012;
+        const px = 50 + Math.sin(t) * 34;
+        const py = 36 + Math.sin(t * 0.7) * 24;
+        applyPos(px, py);
+      }
+      rafId = requestAnimationFrame(drift);
+    };
+
     window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    rafId = requestAnimationFrame(drift);
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(rafId);
+    };
   }, [isOpen]);
+
+  // Auto-rotacao dos 3 servicos no celular (para ao clicar)
+  useEffect(() => {
+    if (!isOpen || servicePaused) return;
+    const timer = setInterval(() => {
+      setSelectedService((prev) => (prev + 1) % 3);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isOpen, servicePaused]);
 
   if (!isOpen) return null;
 
@@ -1728,7 +1769,7 @@ const DigitalCatalogModal = ({
             {/* Mobile: Logo + Botoes na mesma linha, Titulo em largura cheia abaixo */}
             <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {LOGO_DIGITAL ? (
-                <div className="w-28 h-9 flex items-center shrink-0">
+                <div className="w-32 h-10 flex items-center shrink-0">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -1837,7 +1878,7 @@ const DigitalCatalogModal = ({
                     <button
                       key={label}
                       type="button"
-                      onClick={() => setSelectedService((prev) => (prev === idx ? null : idx))}
+                      onClick={() => { setSelectedService(idx); setServicePaused(true); }}
                       className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
                         active
                           ? isLight
@@ -1854,18 +1895,15 @@ const DigitalCatalogModal = ({
                   );
                 })}
               </div>
-              {selectedService !== null && solucoes[selectedService] && (
+              {solucoes[selectedService] && (
                 <div
-                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border ${
+                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border min-h-[48px] flex items-center ${
                     isLight
                       ? "bg-neutral-900/[0.04] border-neutral-900/10 text-neutral-700"
                       : "bg-white/[0.06] border-white/15 text-white/80"
                   }`}
                 >
-                  <strong className={isLight ? "text-neutral-950" : "text-white"}>
-                    {solucoes[selectedService].titulo}:
-                  </strong>{" "}
-                  {solucoes[selectedService].desc}
+                  <span><strong className={isLight ? "text-neutral-950" : "text-white"}>{solucoes[selectedService].titulo}:</strong>{" "}{solucoes[selectedService].desc}</span>
                 </div>
               )}
             </div>
