@@ -1162,7 +1162,7 @@ const CatalogModal = ({
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-2 sm:pb-6"}`}>
         <div
-          className="relative max-w-3xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-3xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 [@media(min-width:768px)_and_(min-height:950px)]:py-12 rounded-2xl sm:rounded-3xl"
           style={{
             background: "transparent",
             border: isLight ? "1px solid rgba(2, 132, 199, 0.22)" : "1px solid rgba(34, 211, 238, 0.22)",
@@ -1256,7 +1256,7 @@ const CatalogModal = ({
                     type="button"
                     onClick={onToggleTheme}
                     aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
-                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                    className={`w-9 h-9 landscape-curto:w-8 landscape-curto:h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
                   >
                     {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
                   </button>
@@ -1265,7 +1265,7 @@ const CatalogModal = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Fechar"
-                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  className={`w-10 h-10 landscape-curto:w-8 landscape-curto:h-8 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
                 >
                   <Icons.X size={20} />
                 </button>
@@ -1310,7 +1310,7 @@ const CatalogModal = ({
               </div>
               {servicos[selectedService] && (
                 <div
-                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[48px] landscape-curto:min-h-[30px] flex items-center ${
+                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[68px] landscape-curto:min-h-[46px] flex items-center ${
                     isLight
                       ? "bg-white border-sky-600/25 text-slate-700 shadow-sm"
                       : "bg-cyan-500/[0.08] border-cyan-400/25 text-cyan-50/90"
@@ -1337,7 +1337,7 @@ const CatalogModal = ({
             </div>
           </div>
 
-          <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9">
+          <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-11">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[26px]">
             <p className={`text-[9px] sm:text-[10px] landscape-curto:text-[9px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] landscape-curto:tracking-[0.14em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
@@ -1863,7 +1863,7 @@ const DigitalCatalogModal = ({
 
       <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-2xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 [@media(min-width:768px)_and_(min-height:950px)]:py-12 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(12px) saturate(150%)",
@@ -1967,7 +1967,7 @@ const DigitalCatalogModal = ({
                     type="button"
                     onClick={onToggleTheme}
                     aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
-                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                    className={`w-9 h-9 landscape-curto:w-8 landscape-curto:h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
                   >
                     {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
                   </button>
@@ -1976,7 +1976,7 @@ const DigitalCatalogModal = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Fechar"
-                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  className={`w-10 h-10 landscape-curto:w-8 landscape-curto:h-8 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/12 text-neutral-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
                 >
                   <Icons.X size={20} />
                 </button>
@@ -2022,7 +2022,7 @@ const DigitalCatalogModal = ({
               </div>
               {solucoes[selectedService] && (
                 <div
-                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[48px] landscape-curto:min-h-[30px] flex items-center ${
+                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[68px] landscape-curto:min-h-[46px] flex items-center ${
                     isLight
                       ? "bg-white border-neutral-900/12 text-neutral-700 shadow-sm"
                       : "bg-white/[0.06] border-white/15 text-white/80"
@@ -2049,7 +2049,7 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9">
+          <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-11">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className={`text-[9px] sm:text-[10px] landscape-curto:text-[9px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] landscape-curto:tracking-[0.14em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
@@ -2701,7 +2701,7 @@ const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontF
       <div className="relative px-4 py-2.5 sm:p-4 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-all duration-500 overflow-hidden"
 style={{
   background: isLight ? "#ffffff" : "rgba(255, 255, 255, 0.02)",
-  backdropFilter: "blur(20px)",
+  backdropFilter: isLight ? undefined : "blur(20px)",
   borderColor: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255,255,255,0.15)",
   borderWidth: "1px",
   borderStyle: "solid",
@@ -3318,7 +3318,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
       />
-      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-2 sm:py-8 landscape-curto:py-2 landscape-curto:max-w-3xl max-w-md mx-auto ${currentTrack ? "pb-36" : "pb-6"}`}>
+      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-2 sm:py-4 landscape-curto:py-3 [@media(min-height:900px)]:py-10 landscape-curto:max-w-3xl max-w-md md:max-w-lg lg:max-w-xl mx-auto ${currentTrack ? "pb-36" : "pb-3 sm:pb-4 landscape-curto:pb-2 [@media(min-height:900px)]:pb-6"}`}>
         {/* Avatar */}
         {config.avatar && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="mb-6">
@@ -3334,7 +3334,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[235px] sm:max-w-[300px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[175px] mx-auto -my-3 sm:-my-2 md:my-0 lg:my-0 landscape-curto:-my-3 flex items-center justify-center">
+                <div className="w-full max-w-[235px] sm:max-w-[280px] md:max-w-[280px] lg:max-w-[295px] landscape-curto:max-w-[150px] mx-auto -my-3 sm:-my-2 md:-my-2 lg:-my-2 landscape-curto:-my-1 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -3405,13 +3405,13 @@ const normalLinks = links.filter(link => !link.link_png_social);
                   else if (link.url && !isComingSoon) window.open(link.url, "_blank", "noopener,noreferrer");
                 }}
                 className="relative group cursor-pointer"
-                style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
+                style={{ fontFamily: fontMap.padrao }}
               >
                 <div
                   className={`relative px-3.5 py-2.5 sm:p-3.5 landscape-curto:py-2 rounded-2xl transition-all duration-300 overflow-hidden border ${
                     isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/15 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : (isHighlight || isCatalog ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35")
                   }`}
-                  style={{ backdropFilter: "blur(20px)" }}
+                  style={{ backdropFilter: isLight ? undefined : "blur(20px)" }}
                 >
                   <div className="relative z-10 flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -3466,12 +3466,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
           whileTap={{ scale: 0.98 }}
           onClick={() => setShowDigitalCatalog(true)}
           className="relative group cursor-pointer"
-          style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
+          style={{ fontFamily: fontMap.padrao }}
         >
           <div
             className={`relative px-3.5 py-2.5 sm:p-3.5 landscape-curto:py-2 rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60"}`}
             style={{
-              backdropFilter: "blur(20px)",
+              backdropFilter: isLight ? undefined : "blur(20px)",
               boxShadow: "0 0 24px rgba(255,255,255,0.06)",
             }}
           >
@@ -3543,7 +3543,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className={`relative group block px-4 py-2.5 sm:p-4 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"}`}
-                style={{ backdropFilter: "blur(20px)" }}
+                style={{ backdropFilter: isLight ? undefined : "blur(20px)" }}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
