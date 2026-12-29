@@ -1063,7 +1063,7 @@ const CatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/95"}`}
+      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/92"}`}
     >
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
@@ -1323,10 +1323,10 @@ const CatalogModal = ({
                         ? isActive
                           ? isLight
                             ? "bg-white border-emerald-500/80 shadow-[0_18px_40px_rgba(5,150,105,0.18)]"
-                            : "bg-[#051b1a] border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.28)]"
+                            : "bg-gradient-to-r from-emerald-950/95 via-slate-900/95 to-cyan-950/95 border-emerald-400/70 shadow-[0_18px_45px_rgba(16,185,129,0.32)]"
                           : isLight
                             ? "bg-white border-sky-600/45 hover:border-sky-600/75 shadow-[0_18px_40px_rgba(2,132,199,0.14)]"
-                            : "bg-[#061523] border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,0,0,0.85)]"
+                            : "bg-gradient-to-r from-cyan-950/95 via-slate-900/95 to-emerald-950/95 border-cyan-400/55 hover:border-cyan-300 shadow-[0_18px_45px_rgba(0,240,255,0.16)]"
                         : isLight
                           ? "bg-slate-100 border-sky-600/20 hover:border-sky-600/45"
                           : "bg-slate-950/90 border-cyan-500/25 hover:border-cyan-400/50"
@@ -1669,7 +1669,7 @@ const DigitalCatalogModal = ({
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           backgroundImage:
-            isLight ? "linear-gradient(to right, rgba(15, 23, 42, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.07) 1px, transparent 1px)" : "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
+            isLight ? "linear-gradient(to right, rgba(15, 23, 42, 0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.11) 1px, transparent 1px)" : "linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
           maskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 80%)",
           WebkitMaskImage: "radial-gradient(circle at 50% 45%, black 35%, transparent 80%)",
@@ -1685,7 +1685,7 @@ const DigitalCatalogModal = ({
             "--lx": "42%",
             "--ly": "26%",
             backgroundImage:
-              isLight ? "linear-gradient(to right, rgba(15, 23, 42, 0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.28) 1px, transparent 1px)" : "linear-gradient(to right, rgba(255, 255, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.22) 1px, transparent 1px)",
+              isLight ? "linear-gradient(to right, rgba(15, 23, 42, 0.50) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.50) 1px, transparent 1px)" : "linear-gradient(to right, rgba(255, 255, 255, 0.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
             maskImage: "radial-gradient(360px circle at var(--lx) var(--ly), black 0%, transparent 72%)",
             WebkitMaskImage: "radial-gradient(360px circle at var(--lx) var(--ly), black 0%, transparent 72%)",
@@ -1702,7 +1702,7 @@ const DigitalCatalogModal = ({
             "--lx": "42%",
             "--ly": "26%",
             background:
-              "radial-gradient(460px circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.18), rgba(226, 232, 240, 0.07) 40%, transparent 72%)",
+              "radial-gradient(460px circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.34), rgba(186, 230, 253, 0.16) 42%, transparent 74%)",
             mixBlendMode: isLight ? "multiply" : "screen", opacity: isLight ? 0.55 : 1,
           } as React.CSSProperties
         }
@@ -1732,8 +1732,8 @@ const DigitalCatalogModal = ({
           width: "85vw",
           height: "68vh",
           background:
-            "conic-gradient(from 125deg at 22% 28%, transparent 0deg, rgba(255, 245, 220, 0.12) 12deg, rgba(255, 185, 100, 0.09) 22deg, rgba(255, 95, 150, 0.08) 32deg, rgba(95, 155, 255, 0.12) 44deg, rgba(70, 230, 210, 0.10) 56deg, transparent 74deg)",
-          filter: "blur(65px)",
+            "conic-gradient(from 125deg at 28% 30%, transparent 0deg, rgba(255, 245, 220, 0.34) 12deg, rgba(255, 180, 95, 0.26) 24deg, rgba(255, 95, 155, 0.24) 36deg, rgba(90, 155, 255, 0.36) 48deg, rgba(65, 235, 210, 0.28) 60deg, transparent 78deg)",
+          filter: "blur(50px)",
           mixBlendMode: "screen",
         }}
       />
@@ -1743,8 +1743,8 @@ const DigitalCatalogModal = ({
           className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
-            backdropFilter: "blur(24px) saturate(140%)",
-            WebkitBackdropFilter: "blur(24px) saturate(140%)",
+            backdropFilter: "blur(12px) saturate(150%)",
+            WebkitBackdropFilter: "blur(12px) saturate(150%)",
             border: isLight ? "1px solid rgba(15, 23, 42, 0.10)" : "1px solid rgba(255, 255, 255, 0.08)",
             borderTop: isLight ? "1px solid rgba(255, 255, 255, 0.9)" : "1px solid rgba(255, 245, 225, 0.32)",
             borderLeft: isLight ? "1px solid rgba(255, 255, 255, 0.8)" : "1px solid rgba(255, 245, 225, 0.22)",
