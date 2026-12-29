@@ -2579,7 +2579,11 @@ export default function HomeClient({ initialData }: { initialData?: any }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("oportunity_theme");
-      if (saved === "light" || saved === "dark") setTheme(saved);
+      if (saved === "light" || saved === "dark") {
+        setTheme(saved);
+      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        setTheme("light");
+      }
     } catch {}
   }, []);
 
