@@ -2041,23 +2041,30 @@ const DigitalCatalogModal = ({
                         </div>
                       )}
                       <div className="px-3.5 py-2.5 sm:p-5 flex-1 flex items-center justify-between gap-3">
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1 overflow-hidden">
                           <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-widest block mb-1 ${isLight ? "text-neutral-500" : "text-white/60"}`}>
                             {proj.tag}
                           </span>
                           <h4 className={`text-base md:text-xl font-semibold truncate ${isLight ? "text-neutral-950" : "text-white"}`}>{proj.titulo}</h4>
                           {proj.desc && (
-                            isFront ? (
-                            <div className="overflow-hidden w-full mt-1">
-                              <p className={`animate-marquee-slow text-[11px] sm:text-xs md:text-sm ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                                <span>{proj.desc}</span>
-                                <span aria-hidden="true">{proj.desc}</span>
+                          isFront ? (
+                            <>
+                              <div className="sm:hidden overflow-hidden w-full mt-1">
+                                <p className={`animate-marquee-slow text-[11px] ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                                  <span>{proj.desc}</span>
+                                  <span aria-hidden="true">{proj.desc}</span>
+                                </p>
+                              </div>
+                              <p className={`hidden sm:block text-xs md:text-sm mt-1 leading-relaxed line-clamp-2 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                                {proj.desc}
                               </p>
-                            </div>
+                            </>
                           ) : (
-                            <p className={`text-[11px] sm:text-xs md:text-sm mt-1 truncate ${isLight ? "text-neutral-600" : "text-white/75"}`}>{proj.desc}</p>
+                            <p className={`text-[11px] sm:text-xs md:text-sm mt-1 truncate ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                              {proj.desc}
+                            </p>
                           )
-                          )}
+                        )}
                         </div>
                         <div
                           className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
