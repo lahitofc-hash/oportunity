@@ -1310,7 +1310,7 @@ const CatalogModal = ({
               </div>
               {servicos[selectedService] && (
                 <div
-                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[68px] landscape-curto:min-h-[46px] flex items-center ${
+                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[72px] landscape-curto:min-h-[62px] flex items-center ${
                     isLight
                       ? "bg-white border-sky-600/25 text-slate-700 shadow-sm"
                       : "bg-cyan-500/[0.08] border-cyan-400/25 text-cyan-50/90"
@@ -2022,7 +2022,7 @@ const DigitalCatalogModal = ({
               </div>
               {solucoes[selectedService] && (
                 <div
-                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[68px] landscape-curto:min-h-[46px] flex items-center ${
+                  className={`mt-2 landscape-curto:mt-1 px-3 py-2 landscape-curto:py-1 rounded-xl text-[11px] leading-snug border min-h-[72px] landscape-curto:min-h-[62px] flex items-center ${
                     isLight
                       ? "bg-white border-neutral-900/12 text-neutral-700 shadow-sm"
                       : "bg-white/[0.06] border-white/15 text-white/80"
@@ -3318,7 +3318,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
       />
-      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-2 sm:py-4 landscape-curto:py-3 [@media(min-height:900px)]:py-10 landscape-curto:max-w-3xl max-w-md md:max-w-lg lg:max-w-xl mx-auto ${currentTrack ? "pb-36" : "pb-3 sm:pb-4 landscape-curto:pb-2 [@media(min-height:900px)]:pb-6"}`}>
+      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-2 sm:py-4 landscape-curto:py-1.5 [@media(min-height:900px)]:py-10 landscape-curto:max-w-3xl max-w-md md:max-w-lg lg:max-w-xl mx-auto ${currentTrack ? "pb-36" : "pb-3 sm:pb-4 landscape-curto:pb-1 [@media(min-height:900px)]:pb-6"}`}>
         {/* Avatar */}
         {config.avatar && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="mb-6">
@@ -3329,12 +3329,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
         )}
 
         {/* Nome neutro principal (logo musical vai dentro de Alguns Lançamentos) */}
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.02, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2.5 sm:mb-3 landscape-curto:mb-1.5">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.02, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2.5 sm:mb-3 landscape-curto:mb-1">
           {config.nome_artista && (
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[235px] sm:max-w-[280px] md:max-w-[280px] lg:max-w-[295px] landscape-curto:max-w-[150px] mx-auto -my-3 sm:-my-2 md:-my-2 lg:-my-2 landscape-curto:-my-1 flex items-center justify-center">
+                <div className="w-full max-w-[235px] sm:max-w-[280px] md:max-w-[280px] lg:max-w-[295px] landscape-curto:max-w-[140px] mx-auto -my-3 sm:-my-2 md:-my-2 lg:-my-2 landscape-curto:-my-2 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -3351,7 +3351,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-3">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-1.5">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: isLight ? "#171717" : (config.cor_bio || themeColor) }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: isLight ? "#525252" : (config.cor_slogan || themeColor) }}>{config.slogan}</p>          )}
         </motion.div>
