@@ -24,3 +24,14 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes oportunity-marquee {
+  0%, 15% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee-slow {
+  display: inline-flex;
+  white-space: nowrap;
+  gap: 2.5rem;
+  animation: oportunity-marquee 11s linear infinite;
+}

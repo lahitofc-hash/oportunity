@@ -930,6 +930,7 @@ const CatalogModal = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilter, setActiveFilter] = useState("TODOS");
   const [copiado, setCopiado] = useState(false);
+  const [selectedService, setSelectedService] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef(0);
@@ -1147,27 +1148,54 @@ const CatalogModal = ({
           </div>
 
           {/* Serviços: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
             <p className={`hidden sm:block text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
-            {/* Mobile (< sm): 3 selos limpos sem texto cortado */}
-            <div className="grid grid-cols-3 gap-2 sm:hidden">
-              {[
-                { label: "Jingles", Icon: Icons.Radio },
-                { label: "Autorais", Icon: Icons.Mic2 },
-                { label: "Trilhas", Icon: Icons.Sparkles },
-              ].map(({ label, Icon }) => (
+            {/* Mobile (< sm): 3 selos clicáveis — mostra descrição ao tocar */}
+            <div className="sm:hidden">
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { label: "Jingles", idx: 0, Icon: Icons.Radio },
+                  { label: "Autorais", idx: 1, Icon: Icons.Mic2 },
+                  { label: "Trilhas", idx: 2, Icon: Icons.Sparkles },
+                ].map(({ label, idx, Icon }) => {
+                  const active = selectedService === idx;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setSelectedService((prev) => (prev === idx ? null : idx))}
+                      className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
+                        active
+                          ? isLight
+                            ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white border-transparent"
+                            : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 border-transparent"
+                          : isLight
+                            ? "bg-sky-950/[0.05] text-slate-800 border-transparent hover:bg-sky-950/[0.10]"
+                            : "bg-cyan-500/[0.08] text-cyan-100 border-transparent hover:bg-cyan-500/[0.16]"
+                      }`}
+                    >
+                      <Icon size={14} className={active ? "" : (isLight ? "text-sky-600" : "text-cyan-300")} />
+                      <span className="text-[11px] font-medium leading-none">{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {selectedService !== null && servicos[selectedService] && (
                 <div
-                  key={label}
-                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-center ${
-                    isLight ? "bg-sky-950/[0.05] text-slate-800" : "bg-cyan-500/[0.08] text-cyan-100"
+                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border ${
+                    isLight
+                      ? "bg-sky-950/[0.05] border-sky-600/20 text-slate-700"
+                      : "bg-cyan-500/[0.08] border-cyan-400/25 text-cyan-50/90"
                   }`}
                 >
-                  <Icon size={15} className={isLight ? "text-sky-600" : "text-cyan-300"} />
-                  <span className="text-[11px] font-medium leading-none">{label}</span>
+                  <strong className={isLight ? "text-slate-950" : "text-white"}>
+                    {servicos[selectedService].titulo}:
+                  </strong>{" "}
+                  {servicos[selectedService].desc}
                 </div>
-              ))}
+              )}
             </div>
             {/* Desktop (sm+): 3 colunas editoriais completas */}
             <div className="hidden sm:grid sm:grid-cols-3 gap-4">
@@ -1188,11 +1216,11 @@ const CatalogModal = ({
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
-            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
-              <Icons.Headphones size={12} /> Portfólio sonoro
+            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
+              <Icons.Headphones size={12} className="hidden sm:inline" /> Portfólio sonoro
             </p>
 
-            <div className={`flex items-center gap-2 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+            <div className={`flex items-center gap-1 sm:gap-2 transition-opacity shrink-0 ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
               <div className="hidden sm:flex items-center gap-1">
                 {filteredTracks.map((t, idx) => (
                   <button
@@ -1206,14 +1234,14 @@ const CatalogModal = ({
                   />
                 ))}
               </div>
-              <span className={`text-[11px] font-mono border px-2 py-0.5 rounded-full ${isLight ? "text-sky-800 bg-sky-600/10 border-sky-600/25" : "text-cyan-200/80 bg-cyan-500/10 border-cyan-400/25"}`}>
+              <span className={`text-[11px] font-mono border px-1.5 sm:px-2 py-0.5 rounded-full ${isLight ? "text-sky-800 bg-sky-600/10 border-sky-600/25" : "text-cyan-200/80 bg-cyan-500/10 border-cyan-400/25"}`}>
                 {String(safeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={prevTrackDeck}
                 aria-label="Faixa anterior"
-                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/30 text-sky-700 hover:text-sky-950" : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/35 text-cyan-200 hover:text-white"}`}
+                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/30 text-sky-700 hover:text-sky-950" : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/35 text-cyan-200 hover:text-white"}`}
               >
                 <Icons.ChevronUp size={15} />
               </button>
@@ -1221,7 +1249,7 @@ const CatalogModal = ({
                 type="button"
                 onClick={nextTrackDeck}
                 aria-label="Próxima faixa"
-                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/30 text-sky-700 hover:text-sky-950" : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/35 text-cyan-200 hover:text-white"}`}
+                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-600/10 hover:bg-sky-600/20 border-sky-600/30 text-sky-700 hover:text-sky-950" : "bg-cyan-500/10 hover:bg-cyan-400/25 border-cyan-400/35 text-cyan-200 hover:text-white"}`}
               >
                 <Icons.ChevronDown size={15} />
               </button>
@@ -1417,7 +1445,7 @@ const CatalogModal = ({
                 className={`inline-flex items-center justify-center gap-2 hover:brightness-110 font-bold text-sm px-5 py-3 rounded-2xl transition-all shrink-0 ${isLight ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-[0_10px_24px_rgba(2,132,199,0.22)]" : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(0,240,255,0.2)]"}`}
               >
                 <Icons.MessageCircle size={17} />
-                <span>Solicitar orçamento no WhatsApp</span>
+                <span>Solicite orçamento</span>
               </a>
             </div>
           </div>
@@ -1450,6 +1478,7 @@ const DigitalCatalogModal = ({
   onToggleTheme?: () => void;
 }) => {
   const [copiado, setCopiado] = useState(false);
+  const [selectedService, setSelectedService] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState("TODOS");
   const [activeIndex, setActiveIndex] = useState(0);
   const deckRef = useRef<HTMLDivElement | null>(null);
@@ -1668,9 +1697,9 @@ const DigitalCatalogModal = ({
         }}
       />
 
-      <div className="relative z-10 min-h-dvh px-3 sm:px-6 py-2.5 sm:py-6 flex flex-col justify-center">
+      <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-2 sm:py-6 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-4 sm:p-7 md:p-9 rounded-3xl"
+          className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-3.5 sm:p-7 md:p-9 rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(24px) saturate(140%)",
@@ -1791,27 +1820,54 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <p className={`hidden sm:block text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
-            {/* Mobile (< sm): 3 selos limpos sem texto cortado */}
-            <div className="grid grid-cols-3 gap-2 sm:hidden">
-              {[
-                { label: "Linktrees", Icon: Icons.Sparkles },
-                { label: "Catálogos", Icon: Icons.Layers },
-                { label: "Pelo celular", Icon: Icons.Smartphone },
-              ].map(({ label, Icon }) => (
+            {/* Mobile (< sm): 3 selos clicáveis — mostra descrição ao tocar */}
+            <div className="sm:hidden">
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { label: "Linktrees", idx: 0, Icon: Icons.Sparkles },
+                  { label: "Catálogos", idx: 1, Icon: Icons.Layers },
+                  { label: "Pelo celular", idx: 2, Icon: Icons.Smartphone },
+                ].map(({ label, idx, Icon }) => {
+                  const active = selectedService === idx;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setSelectedService((prev) => (prev === idx ? null : idx))}
+                      className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-xl text-center transition-colors cursor-pointer border ${
+                        active
+                          ? isLight
+                            ? "bg-neutral-950 text-white border-neutral-950"
+                            : "bg-white text-black border-white"
+                          : isLight
+                            ? "bg-neutral-900/[0.04] text-neutral-800 border-transparent hover:bg-neutral-900/[0.08]"
+                            : "bg-white/[0.05] text-white/85 border-transparent hover:bg-white/[0.10]"
+                      }`}
+                    >
+                      <Icon size={14} />
+                      <span className="text-[11px] font-medium leading-none">{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {selectedService !== null && solucoes[selectedService] && (
                 <div
-                  key={label}
-                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-center ${
-                    isLight ? "bg-neutral-900/[0.04] text-neutral-800" : "bg-white/[0.05] text-white/85"
+                  className={`mt-2 px-3 py-2 rounded-xl text-[11px] leading-snug border ${
+                    isLight
+                      ? "bg-neutral-900/[0.04] border-neutral-900/10 text-neutral-700"
+                      : "bg-white/[0.06] border-white/15 text-white/80"
                   }`}
                 >
-                  <Icon size={15} />
-                  <span className="text-[11px] font-medium leading-none">{label}</span>
+                  <strong className={isLight ? "text-neutral-950" : "text-white"}>
+                    {solucoes[selectedService].titulo}:
+                  </strong>{" "}
+                  {solucoes[selectedService].desc}
                 </div>
-              ))}
+              )}
             </div>
             {/* Desktop (sm+): 3 colunas editoriais completas */}
             <div className="hidden sm:grid sm:grid-cols-3 gap-4">
@@ -1832,11 +1888,11 @@ const DigitalCatalogModal = ({
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
-              <Icons.Globe size={12} /> Projetos no ar
+            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
+              <Icons.Globe size={12} className="hidden sm:inline" /> Projetos no ar
             </p>
 
-            <div className={`flex items-center gap-2 transition-opacity ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+            <div className={`flex items-center gap-1 sm:gap-2 transition-opacity shrink-0 ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
               <div className="hidden sm:flex items-center gap-1">
                 {filteredProjetos.map((proj, idx) => (
                   <button
@@ -1850,14 +1906,14 @@ const DigitalCatalogModal = ({
                   />
                 ))}
               </div>
-              <span className={`text-[11px] font-mono border px-2 py-0.5 rounded-full ${isLight ? "text-neutral-700 bg-neutral-900/5 border-neutral-900/12" : "text-white/60 bg-white/5 border-white/15"}`}>
+              <span className={`text-[11px] font-mono border px-1.5 sm:px-2 py-0.5 rounded-full ${isLight ? "text-neutral-700 bg-neutral-900/5 border-neutral-900/12" : "text-white/60 bg-white/5 border-white/15"}`}>
                 {String(safeIndex + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={prevProjeto}
                 aria-label="Projeto anterior"
-                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/15 text-neutral-700 hover:text-black" : "bg-white/5 hover:bg-white/15 border-white/15 text-white/75 hover:text-white"}`}
+                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/15 text-neutral-700 hover:text-black" : "bg-white/5 hover:bg-white/15 border-white/15 text-white/75 hover:text-white"}`}
               >
                 <Icons.ChevronUp size={15} />
               </button>
@@ -1865,7 +1921,7 @@ const DigitalCatalogModal = ({
                 type="button"
                 onClick={nextProjeto}
                 aria-label="Próximo projeto"
-                className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/15 text-neutral-700 hover:text-black" : "bg-white/5 hover:bg-white/15 border-white/15 text-white/75 hover:text-white"}`}
+                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-neutral-900/5 hover:bg-neutral-900/12 border-neutral-900/15 text-neutral-700 hover:text-black" : "bg-white/5 hover:bg-white/15 border-white/15 text-white/75 hover:text-white"}`}
               >
                 <Icons.ChevronDown size={15} />
               </button>
@@ -1946,16 +2002,23 @@ const DigitalCatalogModal = ({
                           />
                         </div>
                       )}
-                      <div className="p-5 flex-1 flex items-center justify-between gap-4">
+                      <div className="p-3.5 sm:p-5 flex-1 flex items-center justify-between gap-3">
                         <div className="min-w-0">
                           <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-widest block mb-1 ${isLight ? "text-neutral-500" : "text-white/60"}`}>
                             {proj.tag}
                           </span>
                           <h4 className={`text-base md:text-xl font-semibold truncate ${isLight ? "text-neutral-950" : "text-white"}`}>{proj.titulo}</h4>
                           {proj.desc && (
-                            <p className={`text-xs md:text-sm mt-1 leading-relaxed line-clamp-2 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                              {proj.desc}
-                            </p>
+                            isFront ? (
+                            <div className="overflow-hidden w-full mt-1">
+                              <p className={`animate-marquee-slow text-xs md:text-sm ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                                <span>{proj.desc}</span>
+                                <span aria-hidden="true">{proj.desc}</span>
+                              </p>
+                            </div>
+                          ) : (
+                            <p className={`text-xs md:text-sm mt-1 truncate ${isLight ? "text-neutral-600" : "text-white/75"}`}>{proj.desc}</p>
+                          )
                           )}
                           <span className={`inline-flex items-center gap-1 text-[11px] font-medium mt-3 ${isLight ? "text-neutral-700" : "text-white/80"}`}>
                             {isFront ? (
@@ -1993,15 +2056,15 @@ const DigitalCatalogModal = ({
           )}
 
           {/* CTA único e direto */}
-          <div className={`mt-3 pt-3 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+          <div className={`mt-2 pt-2.5 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <a
               href={linkWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full inline-flex items-center justify-center gap-2 font-bold text-sm px-6 py-3 rounded-2xl transition-colors ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
+              className={`w-full inline-flex items-center justify-center gap-2 font-bold text-sm px-6 py-2.5 sm:py-3 rounded-2xl transition-colors ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
             >
               <Icons.MessageCircle size={17} />
-              <span>Solicitar orçamento no WhatsApp</span>
+              <span>Solicite orçamento</span>
             </a>
           </div>
         </div>
@@ -2486,7 +2549,7 @@ style={{
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="flex items-center gap-1 bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full text-[10px] font-medium"
+                  className="flex items-center gap-1 bg-green-500/20 text-green-400 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-medium"
                 >
                   <Icons.Check size={12} />
                   COPIADO
@@ -3169,7 +3232,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                     {isComingSoon && <Icons.Lock size={16} className="text-white/20" />}
                   </div>
                   {isNew && !isHighlight && (
-                    <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-white text-black">NOVO</span>
+                    <span className="absolute top-2 right-2 px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] font-bold bg-white text-black">NOVO</span>
                   )}
                 </div>
               </motion.div>
