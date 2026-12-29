@@ -1066,7 +1066,7 @@ const CatalogModal = ({
       className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/92"}`}
     >
       <DynamicTerrainCanvas isLight={isLight} />
-      <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
+      <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
           {/* Cabeçalho (compacto em 2 linhas no celular, horizontal no PC) */}
           <div className="mb-3 sm:mb-4">
@@ -1103,7 +1103,7 @@ const CatalogModal = ({
               </div>
             </div>
 
-            <div className="sm:hidden">
+            <div className="sm:hidden landscape-curto:!block">
               <h2 className={`text-lg sm:text-xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
                 Música Autoral &amp; Jingles
               </h2>
@@ -1120,12 +1120,12 @@ const CatalogModal = ({
                     <img
                       src={logoUrl}
                       alt="L'A HIT Música"
-                      className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                      className="h-14 md:h-16 landscape-curto:h-9 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
                     />
                   </div>
                 )}
                 <div>
-                  <h2 className={`text-2xl md:text-3xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
+                  <h2 className={`text-2xl md:text-3xl landscape-curto:text-lg font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
                     Música Autoral &amp; Jingles
                   </h2>
                   <p className={`text-sm md:text-base mt-1 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
@@ -1157,12 +1157,12 @@ const CatalogModal = ({
           </div>
 
           {/* Serviços: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
-            <p className={`hidden sm:block text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
+            <p className={`hidden sm:block landscape-curto:!hidden text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
             {/* Mobile (< sm): 3 selos clicáveis — mostra descrição ao tocar */}
-            <div className="sm:hidden">
+            <div className="sm:hidden landscape-curto:!block">
               <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { label: "Jingles", idx: 0, Icon: Icons.Radio },
@@ -1204,7 +1204,7 @@ const CatalogModal = ({
               )}
             </div>
             {/* Desktop (sm+): 3 colunas editoriais completas */}
-            <div className="hidden sm:grid sm:grid-cols-3 gap-4">
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4 landscape-curto:!hidden">
               {servicos.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1436,7 +1436,7 @@ const CatalogModal = ({
           </div>
 
           {/* CTA final compacto */}
-          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"}`}>
+          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
               <div>
                 <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-slate-950" : "text-white"}`}>
@@ -1448,7 +1448,7 @@ const CatalogModal = ({
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 hover:brightness-110 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all shrink-0 ${isLight ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-[0_10px_24px_rgba(2,132,199,0.22)]" : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(0,240,255,0.2)]"}`}
+                className={`inline-flex items-center justify-center gap-2 hover:brightness-110 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 landscape-curto:py-1.5 rounded-xl sm:rounded-2xl transition-all shrink-0 ${isLight ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-[0_10px_24px_rgba(2,132,199,0.22)]" : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(0,240,255,0.2)]"}`}
               >
                 <Icons.MessageCircle size={17} />
                 <span>Solicite orçamento</span>
@@ -1746,9 +1746,9 @@ const DigitalCatalogModal = ({
         }}
       />
 
-      <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 flex flex-col justify-center">
+      <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:p-3.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(12px) saturate(150%)",
@@ -1811,7 +1811,7 @@ const DigitalCatalogModal = ({
               </div>
             </div>
 
-            <div className="sm:hidden">
+            <div className="sm:hidden landscape-curto:!block">
               <h2 className={`text-lg sm:text-xl font-semibold tracking-tight leading-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
                 Soluções Digitais
               </h2>
@@ -1824,7 +1824,7 @@ const DigitalCatalogModal = ({
             <div className="hidden sm:flex justify-between items-start gap-4">
               <div className="flex items-center gap-4">
                 {LOGO_DIGITAL ? (
-                  <div className="w-36 md:w-40 h-12 flex items-center justify-center shrink-0">
+                  <div className="w-36 md:w-40 h-12 landscape-curto:w-28 landscape-curto:h-8 flex items-center justify-center shrink-0">
                     <img
                       src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                       alt="OPORTUNITY"
@@ -1837,7 +1837,7 @@ const DigitalCatalogModal = ({
                   </div>
                 )}
                 <div>
-                  <h2 className={`text-2xl md:text-3xl font-semibold tracking-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
+                  <h2 className={`text-2xl md:text-3xl landscape-curto:text-lg font-semibold tracking-tight ${isLight ? "text-neutral-950" : "text-white"}`}>
                     Soluções Digitais
                   </h2>
                   <p className={`text-sm md:text-base mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
@@ -1869,12 +1869,12 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
-            <p className={`hidden sm:block text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+            <p className={`hidden sm:block landscape-curto:!hidden text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
             {/* Mobile (< sm): 3 selos clicáveis — mostra descrição ao tocar */}
-            <div className="sm:hidden">
+            <div className="sm:hidden landscape-curto:!block">
               <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { label: "Link na bio", idx: 0, Icon: Icons.Sparkles },
@@ -1916,7 +1916,7 @@ const DigitalCatalogModal = ({
               )}
             </div>
             {/* Desktop (sm+): 3 colunas editoriais completas */}
-            <div className="hidden sm:grid sm:grid-cols-3 gap-4">
+            <div className="hidden sm:grid sm:grid-cols-3 gap-4 landscape-curto:!hidden">
               {solucoes.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1986,7 +1986,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
+              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[126px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -2090,7 +2090,7 @@ const DigitalCatalogModal = ({
           )}
 
           {/* CTA com frase de conversão */}
-          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
               <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-neutral-950" : "text-white"}`}>
                 Precisa de um site, página na bio ou catálogo?
@@ -2099,7 +2099,7 @@ const DigitalCatalogModal = ({
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-colors shrink-0 ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
+                className={`inline-flex items-center justify-center gap-2 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 landscape-curto:py-1.5 rounded-xl sm:rounded-2xl transition-colors shrink-0 ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
               >
                 <Icons.MessageCircle size={17} />
                 <span>Solicite orçamento</span>
