@@ -961,7 +961,7 @@ const LoopFilterStrip = ({
               key={`${item}-${idx}`}
               type="button"
               onClick={() => onSelect(item)}
-              className={`px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 landscape-curto:px-2.5 md:px-4 py-1 sm:py-1.5 landscape-curto:py-1 text-[10px] sm:text-[11px] landscape-curto:text-[10px] md:text-xs font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 variant === "music"
                   ? isLight
                     ? isActive
@@ -1162,7 +1162,7 @@ const CatalogModal = ({
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-2 sm:pb-6"}`}>
         <div
-          className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-3xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: "transparent",
             border: isLight ? "1px solid rgba(2, 132, 199, 0.22)" : "1px solid rgba(34, 211, 238, 0.22)",
@@ -1250,7 +1250,7 @@ const CatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3.5 landscape-curto:right-4 landscape-curto:z-20">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-2.5 landscape-curto:right-3.5 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -1340,12 +1340,12 @@ const CatalogModal = ({
           <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[26px]">
-            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
-              <Icons.Headphones size={12} className="hidden sm:inline" /> Portfólio sonoro
+            <p className={`text-[9px] sm:text-[10px] landscape-curto:text-[9px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] landscape-curto:tracking-[0.14em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
+              <Icons.Headphones size={12} className="hidden sm:inline landscape-curto:!hidden" /> Portfólio sonoro
             </p>
 
-            <div className={`flex items-center gap-1 sm:gap-2 transition-opacity shrink-0 ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-              <div className="hidden sm:flex items-center gap-1">
+            <div className={`flex items-center gap-1 sm:gap-2 landscape-curto:gap-1 transition-opacity shrink-0 ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+              <div className="hidden sm:flex landscape-curto:!hidden items-center gap-1">
                 {filteredTracks.map((t, idx) => (
                   <button
                     key={t.id || idx}
@@ -1863,7 +1863,7 @@ const DigitalCatalogModal = ({
 
       <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-2xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(12px) saturate(150%)",
@@ -1961,7 +1961,7 @@ const DigitalCatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3.5 landscape-curto:right-4 landscape-curto:z-20">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-2.5 landscape-curto:right-3.5 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -2052,12 +2052,12 @@ const DigitalCatalogModal = ({
           <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
-              <Icons.Globe size={12} className="hidden sm:inline" /> Projetos no ar
+            <p className={`text-[9px] sm:text-[10px] landscape-curto:text-[9px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] landscape-curto:tracking-[0.14em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
+              <Icons.Globe size={12} className="hidden sm:inline landscape-curto:!hidden" /> Projetos no ar
             </p>
 
-            <div className={`flex items-center gap-1 sm:gap-2 transition-opacity shrink-0 ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-              <div className="hidden sm:flex items-center gap-1">
+            <div className={`flex items-center gap-1 sm:gap-2 landscape-curto:gap-1 transition-opacity shrink-0 ${total > 1 ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+              <div className="hidden sm:flex landscape-curto:!hidden items-center gap-1">
                 {filteredProjetos.map((proj, idx) => (
                   <button
                     key={proj.id || idx}
@@ -2065,7 +2065,7 @@ const DigitalCatalogModal = ({
                     aria-label={`Ir para projeto ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
                     className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === safeIndex ? "w-5 bg-white" : "w-1.5 bg-white/25 hover:bg-white/50"
+                      idx === safeIndex ? (isLight ? "w-5 bg-neutral-900" : "w-5 bg-white") : (isLight ? "w-1.5 bg-neutral-900/20 hover:bg-neutral-900/50" : "w-1.5 bg-white/25 hover:bg-white/50")
                     }`}
                   />
                 ))}
