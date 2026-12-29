@@ -2577,7 +2577,7 @@ const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontF
       className="relative group cursor-pointer"
       style={{ fontFamily, perspective: "1000px" }}
     >
-      <div className="relative px-4 py-2.5 sm:p-4 rounded-2xl transition-all duration-500 overflow-hidden"
+      <div className="relative px-4 py-2.5 sm:p-4 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-all duration-500 overflow-hidden"
 style={{
   background: isLight ? "#ffffff" : "rgba(255, 255, 255, 0.02)",
   backdropFilter: "blur(20px)",
@@ -2620,7 +2620,7 @@ style={{
 
           {/* E-mail + Botão Copiar */}
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-mono transition-colors duration-300 ${isLight ? "text-neutral-700 group-hover:text-black" : "text-white/70 group-hover:text-white/95"}`}>
+            <span className={`text-xs font-mono transition-colors duration-300 landscape-curto:hidden ${isLight ? "text-neutral-700 group-hover:text-black" : "text-white/70 group-hover:text-white/95"}`}>
               {link.url.replace("mailto:", "")}
             </span>
             <motion.div whileTap={{ scale: 0.8 }} className="cursor-pointer flex-shrink-0">
@@ -2679,9 +2679,9 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full mt-1"
+      className="w-full mt-1 landscape-curto:mt-2"
     >
-      <div className="flex items-center gap-2 px-1 mb-2">
+      <div className="flex items-center gap-2 px-1 mb-2 landscape-curto:hidden">
         <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-400" : "bg-white/25"}`} />
         <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/40"}`}>
           Nossa Essência
@@ -3197,7 +3197,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}
       />
-      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-2 sm:py-8 max-w-md mx-auto ${currentTrack ? "pb-36" : "pb-6"}`}>
+      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-5 py-2 sm:py-8 landscape-curto:py-2 landscape-curto:max-w-3xl max-w-md mx-auto ${currentTrack ? "pb-36" : "pb-6"}`}>
         {/* Avatar */}
         {config.avatar && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="mb-6">
@@ -3213,7 +3213,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 flex items-center justify-center">
+                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[155px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 landscape-curto:-my-4 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -3230,7 +3230,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </motion.div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-2">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: isLight ? "#171717" : (config.cor_bio || themeColor) }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: isLight ? "#525252" : (config.cor_slogan || themeColor) }}>{config.slogan}</p>          )}
         </motion.div>
@@ -3287,7 +3287,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
               >
                 <div
-                  className={`relative px-3.5 py-2.5 sm:p-3.5 rounded-2xl transition-all duration-300 overflow-hidden border ${
+                  className={`relative px-3.5 py-2.5 sm:p-3.5 landscape-curto:py-2 rounded-2xl transition-all duration-300 overflow-hidden border ${
                     isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/15 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : (isHighlight || isCatalog ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35")
                   }`}
                   style={{ backdropFilter: "blur(20px)" }}
@@ -3348,7 +3348,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ fontFamily: fontMap.padrao, perspective: "1000px" }}
         >
           <div
-            className={`relative px-3.5 py-2.5 sm:p-3.5 rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60"}`}
+            className={`relative px-3.5 py-2.5 sm:p-3.5 landscape-curto:py-2 rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60"}`}
             style={{
               backdropFilter: "blur(20px)",
               boxShadow: "0 0 24px rgba(255,255,255,0.06)",
@@ -3390,6 +3390,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
             <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
           </div>
 
+          <div className="space-y-2 sm:space-y-2.5 landscape-curto:space-y-0 landscape-curto:grid landscape-curto:grid-cols-3 landscape-curto:gap-2">
           {contactLinks.map((link, index) => {
             const itemDelay = baseDelay + 0.04 + index * 0.05;
             if (isEmailLink(link)) {
@@ -3420,7 +3421,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className={`relative group block px-4 py-2.5 sm:p-4 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"}`}
+                className={`relative group block px-4 py-2.5 sm:p-4 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"}`}
                 style={{ backdropFilter: "blur(20px)" }}
               >
                 <div className="flex items-center justify-between">
@@ -3437,6 +3438,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
               </motion.a>
             );
           })}
+          </div>
         </motion.div>
       );
     };
@@ -3530,7 +3532,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
       return null;
     });
 
-    return <div className="w-full flex flex-col" style={{ gap: "0px" }}>{elementos}</div>;
+    return <div className="w-full flex flex-col landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-4 landscape-curto:gap-y-2 landscape-curto:items-start" style={{ gap: "0px" }}>{elementos}</div>;
   })()
 )}
 
@@ -3540,7 +3542,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-2.5 pt-1 sm:mt-4 sm:pt-2 text-center"
+          className="mt-2.5 pt-1 sm:mt-4 sm:pt-2 landscape-curto:mt-2 landscape-curto:pt-1 text-center"
         >
           <span className={`text-[10px] tracking-[0.28em] uppercase font-medium select-none ${isLight ? "text-neutral-500" : "text-white/40"}`}>
             DEVELOPED BY OPORTUNITY
