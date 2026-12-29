@@ -1067,9 +1067,9 @@ const CatalogModal = ({
     >
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
-        <div className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto landscape-curto:grid landscape-curto:grid-cols-12 landscape-curto:gap-x-5 landscape-curto:items-center">
+        <div className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto em 2 linhas no celular, horizontal no PC) */}
-          <div className="mb-3 sm:mb-4">
+          <div className="mb-3 sm:mb-4 landscape-curto:col-start-1 landscape-curto:row-start-1">
             {/* Mobile (< sm): Logo + Botoes na linha 1, Titulo em largura cheia na linha 2 */}
             <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {logoUrl && (
@@ -1157,7 +1157,7 @@ const CatalogModal = ({
           </div>
 
           {/* Serviços: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"} landscape-curto:col-start-1 landscape-curto:row-start-2`}>
             <p className={`hidden sm:block landscape-curto:!hidden text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
@@ -1220,7 +1220,7 @@ const CatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-span-6 landscape-curto:col-start-7 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-6">
+          <div className="landscape-curto:col-span-6">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
@@ -1439,8 +1439,8 @@ const CatalogModal = ({
           </div>
 
           {/* CTA final compacto */}
-          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"}`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
+          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
+            <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-start sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
               <div>
                 <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-slate-950" : "text-white"}`}>
                   Quer uma música ou jingle exclusivo?
@@ -1775,9 +1775,9 @@ const DigitalCatalogModal = ({
               WebkitMaskComposite: "xor",
             }}
           />
-          <div className="landscape-curto:grid landscape-curto:grid-cols-12 landscape-curto:gap-x-5 landscape-curto:items-center">
+          <div className="landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto no celular sem estourar, horizontal no PC) */}
-          <div className="mb-3 sm:mb-4">
+          <div className="mb-3 sm:mb-4 landscape-curto:col-start-1 landscape-curto:row-start-1">
             {/* Mobile: Logo + Botoes na mesma linha, Titulo em largura cheia abaixo */}
             <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {LOGO_DIGITAL ? (
@@ -1873,7 +1873,7 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"} landscape-curto:col-start-1 landscape-curto:row-start-2`}>
             <p className={`hidden sm:block landscape-curto:!hidden text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
@@ -1936,10 +1936,10 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-span-6 landscape-curto:col-start-7 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-6">
+          <div className="landscape-curto:col-span-6">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
+            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"} landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9`}>
               <Icons.Globe size={12} className="hidden sm:inline" /> Projetos no ar
             </p>
 
@@ -2097,8 +2097,8 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* CTA com frase de conversão */}
-          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
+          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
+            <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-start sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
               <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-neutral-950" : "text-white"}`}>
                 Precisa de um site, página na bio ou catálogo?
               </h3>
