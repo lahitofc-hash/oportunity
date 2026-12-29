@@ -796,6 +796,8 @@ const MusicPlayer = ({
 // ============================================================
 // FILTRO HORIZONTAL COM SETAS LATERAIS, LOOP CÍCLICO & HOLD CONTÍNUO
 // ============================================================
+// FILTRO HORIZONTAL COM SETAS LATERAIS, LOOP CÍCLICO & HOLD CONTÍNUO
+// ============================================================
 const LoopFilterStrip = ({
   items,
   activeItem,
