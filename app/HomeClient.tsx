@@ -920,8 +920,8 @@ const LoopFilterStrip = ({
         style={
           needsLoop
             ? {
-                maskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
-                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+                maskImage: "linear-gradient(to right, transparent 0%, black 1.5%, black 98.5%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 1.5%, black 98.5%, transparent 100%)",
               }
             : undefined
         }
@@ -1309,9 +1309,9 @@ const CatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-12">
+          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
-          <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
+          <div className="flex items-center justify-between gap-2 mb-2 min-h-[28px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
               <Icons.Headphones size={12} className="hidden sm:inline" /> Portfólio sonoro
             </p>
@@ -1434,7 +1434,7 @@ const CatalogModal = ({
                       <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-cyan-200/10 to-transparent" />
                     )}
 
-                    <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5">
+                    <div className="relative z-10 flex items-center gap-3.5 sm:gap-4 p-4 pl-5 landscape-curto:py-2.5 landscape-curto:px-3.5 landscape-curto:pl-4">
                       <div className="w-7 text-center shrink-0">
                         {isActive ? (
                           <div className="flex items-end justify-center gap-0.5 h-5">
@@ -1470,7 +1470,7 @@ const CatalogModal = ({
                       )}
 
                       <div className="flex-1 min-w-0">
-                        <h4 className={`text-base font-semibold truncate ${isActive ? (isLight ? "text-emerald-700" : "text-emerald-200") : (isLight ? "text-slate-950" : "text-white")}`}>
+                        <h4 className={`text-base landscape-curto:text-sm font-semibold truncate ${isActive ? (isLight ? "text-emerald-700" : "text-emerald-200") : (isLight ? "text-slate-950" : "text-white")}`}>
                           {track.title}
                         </h4>
                         <p className={`text-xs truncate mt-0.5 ${isLight ? "text-slate-600" : "text-white/55"}`}>
@@ -2021,7 +2021,7 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-12">
+          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"} landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9`}>
@@ -2076,7 +2076,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[175px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
+              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[156px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -2138,16 +2138,16 @@ const DigitalCatalogModal = ({
                           />
                         </div>
                       )}
-                      <div className="px-3.5 py-2.5 sm:p-5 flex-1 flex items-center justify-between gap-3">
+                      <div className="px-3.5 py-2.5 sm:p-5 landscape-curto:px-3.5 landscape-curto:py-2.5 flex-1 flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
                         <span className={`text-[10px] md:text-xs font-semibold uppercase tracking-widest block mb-0.5 ${isLight ? "text-neutral-500" : "text-white/60"}`}>
                           {proj.tag}
                         </span>
-                        <h4 className={`text-[14px] sm:text-base md:text-lg font-semibold leading-snug ${isLight ? "text-neutral-950" : "text-white"}`}>
+                        <h4 className={`text-[14px] sm:text-base md:text-lg landscape-curto:text-sm font-semibold leading-snug ${isLight ? "text-neutral-950" : "text-white"}`}>
                           {proj.titulo}
                         </h4>
                         {proj.desc && (
-                          <p className={`text-[11px] sm:text-xs md:text-sm mt-1 leading-snug ${isLight ? "text-neutral-600" : "text-white/75"}`}>
+                          <p className={`text-[11px] sm:text-xs md:text-sm landscape-curto:text-[11px] landscape-curto:line-clamp-2 mt-1 leading-snug ${isLight ? "text-neutral-600" : "text-white/75"}`}>
                             {proj.desc}
                           </p>
                         )}
