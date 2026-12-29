@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "página na bio profissional",
     "link na bio",
     "hub de links",
+    "planilhas sob medida",
+    "Google Apps Script",
+    "automação de planilhas",
     "catálogo digital",
     "catálogo para corretor",
     "jingle sob encomenda",
@@ -87,7 +90,7 @@ const jsonLd = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Sites, Linktrees e Catálogos Interativos",
+          name: "Sites, Páginas na Bio, Catálogos Interativos, Planilhas e Scripts sob Medida",
         },
       },
       {

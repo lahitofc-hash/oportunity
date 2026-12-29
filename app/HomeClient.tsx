@@ -927,8 +927,7 @@ const CatalogModal = ({
   isLight?: boolean;
   onToggleTheme?: () => void;
 }) => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [activeFilter, setActiveFilter] = useState("TODOS");
+    const [activeFilter, setActiveFilter] = useState("TODOS");
   const [copiado, setCopiado] = useState(false);
   const [selectedService, setSelectedService] = useState<number>(0);
   const [servicePaused, setServicePaused] = useState(false);
@@ -944,24 +943,16 @@ const CatalogModal = ({
   const filteredTracks = useMemo(() => {
     return tracks.filter((track) => {
       if (activeFilter !== "TODOS" && track.genre !== activeFilter) return false;
-      if (searchTerm.trim() !== "") {
-        const term = searchTerm.toLowerCase();
-        return (
-          track.title.toLowerCase().includes(term) ||
-          track.artist.toLowerCase().includes(term) ||
-          track.genre.toLowerCase().includes(term)
-        );
-      }
-      return true;
+            return true;
     });
-  }, [tracks, activeFilter, searchTerm]);
+  }, [tracks, activeFilter]);
 
   const total = filteredTracks.length;
   const safeIndex = total > 0 ? activeIndex % total : 0;
 
   useEffect(() => {
     setActiveIndex(0);
-  }, [activeFilter, searchTerm]);
+  }, [activeFilter]);
 
   useEffect(() => {
     if (!currentTrackId || total === 0) return;
@@ -1066,8 +1057,33 @@ const CatalogModal = ({
       className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/92"}`}
     >
       <DynamicTerrainCanvas isLight={isLight} />
-      <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
-        <div className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-5 landscape-curto:items-center">
+      <div className={`relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-2 sm:pb-6"}`}>
+        <div
+          className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:p-3.5 rounded-2xl sm:rounded-3xl"
+          style={{
+            background: isLight ? "rgba(255, 255, 255, 0.72)" : "rgba(6, 14, 28, 0.56)",
+            backdropFilter: "blur(12px) saturate(145%)",
+            WebkitBackdropFilter: "blur(12px) saturate(145%)",
+            border: isLight ? "1px solid rgba(2, 132, 199, 0.22)" : "1px solid rgba(34, 211, 238, 0.22)",
+            boxShadow: isLight
+              ? "0 24px 60px rgba(2, 132, 199, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9)"
+              : "0 30px 75px rgba(0, 0, 0, 0.82), 0 0 40px rgba(6, 182, 212, 0.08), inset 0 1px 0 rgba(34, 211, 238, 0.18)",
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-2xl sm:rounded-3xl p-[1px]"
+            style={{
+              background: isLight
+                ? "linear-gradient(135deg, rgba(255,255,255,0.85) 0%, transparent 40%, transparent 65%, rgba(16,185,129,0.28) 100%)"
+                : "linear-gradient(135deg, rgba(34,211,238,0.35) 0%, transparent 38%, transparent 65%, rgba(16,185,129,0.30) 100%)",
+              mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              maskComposite: "exclude",
+              WebkitMaskComposite: "xor",
+            }}
+          />
+          <div className="landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto em 2 linhas no celular, horizontal no PC) */}
           <div className="mb-3 sm:mb-4 landscape-curto:col-start-1 landscape-curto:row-start-1">
             {/* Mobile (< sm): Logo + Botoes na linha 1, Titulo em largura cheia na linha 2 */}
@@ -1133,7 +1149,7 @@ const CatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-0 landscape-curto:right-0 landscape-curto:z-20">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3 landscape-curto:right-3 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -1423,26 +1439,15 @@ const CatalogModal = ({
               onSelect={setActiveFilter}
               variant="music" isLight={isLight}
             />
-
-            <div className="relative w-full">
-              <Icons.Search size={15} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isLight ? "text-slate-500" : "text-white/40"}`} />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Buscar faixa, artista ou estilo..."
-                className={`w-full border rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm outline-none transition-colors ${isLight ? "bg-sky-950/[0.06] border-sky-900/15 text-slate-800 placeholder:text-slate-500 focus:border-sky-600/60" : "bg-slate-900/60 border-white/10 text-white placeholder:text-white/35 focus:border-cyan-400/60"}`}
-              />
-            </div>
           </div>
 
           </div>
 
           {/* CTA final compacto */}
           <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
-            <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-start sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
+            <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-stretch sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
               <div>
-                <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-slate-950" : "text-white"}`}>
+                <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left landscape-curto:!text-center ${isLight ? "text-slate-950" : "text-white"}`}>
                   Quer uma música ou jingle exclusivo?
                 </h3>
                 
@@ -1451,12 +1456,13 @@ const CatalogModal = ({
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 hover:brightness-110 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 landscape-curto:py-1.5 rounded-xl sm:rounded-2xl transition-all shrink-0 ${isLight ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-[0_10px_24px_rgba(2,132,199,0.22)]" : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(0,240,255,0.2)]"}`}
+                className={`inline-flex items-center justify-center gap-2 hover:brightness-110 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 landscape-curto:w-full landscape-curto:py-2.5 rounded-xl sm:rounded-2xl transition-all shrink-0 ${isLight ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-[0_10px_24px_rgba(2,132,199,0.22)]" : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(0,240,255,0.2)]"}`}
               >
                 <Icons.MessageCircle size={17} />
                 <span>Solicite orçamento</span>
               </a>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -1631,7 +1637,7 @@ const DigitalCatalogModal = ({
   useEffect(() => {
     if (!isOpen || servicePaused) return;
     const timer = setInterval(() => {
-      setSelectedService((prev) => (prev + 1) % 3);
+      setSelectedService((prev) => (prev + 1) % 4);
     }, 3200);
     return () => clearInterval(timer);
   }, [isOpen, servicePaused]);
@@ -1665,6 +1671,11 @@ const DigitalCatalogModal = ({
       titulo: "Gestão pelo Celular",
       desc: "Atualize textos e fotos pela planilha, sem depender de programador.",
       Icon: Icons.Smartphone,
+    },
+    {
+      titulo: "Planilhas & Scripts",
+      desc: "Planilhas inteligentes, Google Apps Script e automações sob medida.",
+      Icon: Icons.Terminal,
     },
   ];
 
@@ -1820,7 +1831,7 @@ const DigitalCatalogModal = ({
                 Soluções Digitais
               </h2>
               <p className={`text-[11px] sm:text-xs mt-0.5 leading-snug ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                Sites, páginas na bio e catálogos rápidos, sob medida e sem mensalidade.
+                Sites, páginas na bio, catálogos, planilhas e scripts sob medida.
               </p>
             </div>
 
@@ -1845,7 +1856,7 @@ const DigitalCatalogModal = ({
                     Soluções Digitais
                   </h2>
                   <p className={`text-sm md:text-base landscape-curto:text-xs mt-0.5 ${isLight ? "text-neutral-600" : "text-white/75"}`}>
-                    Sites, páginas na bio e catálogos rápidos, sob medida e sem mensalidade.
+                    Sites, páginas na bio, catálogos, planilhas e scripts sob medida.
                   </p>
                 </div>
               </div>
@@ -1879,11 +1890,12 @@ const DigitalCatalogModal = ({
             </p>
             {/* Mobile (< sm): 3 selos clicáveis — mostra descrição ao tocar */}
             <div className="sm:hidden landscape-curto:!block">
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-4 gap-1 sm:gap-1.5">
                 {[
-                  { label: "Link na bio", idx: 0, Icon: Icons.Sparkles },
+                  { label: "Bio", idx: 0, Icon: Icons.Sparkles },
                   { label: "Catálogos", idx: 1, Icon: Icons.Layers },
-                  { label: "Pelo celular", idx: 2, Icon: Icons.Smartphone },
+                  { label: "No celular", idx: 2, Icon: Icons.Smartphone },
+                  { label: "Scripts", idx: 3, Icon: Icons.Terminal },
                 ].map(({ label, idx, Icon }) => {
                   const active = selectedService === idx;
                   return (
@@ -1902,7 +1914,7 @@ const DigitalCatalogModal = ({
                       }`}
                     >
                       <Icon size={14} />
-                      <span className="text-[11px] font-medium leading-none">{label}</span>
+                      <span className="text-[10px] sm:text-[11px] font-medium leading-none">{label}</span>
                     </button>
                   );
                 })}
@@ -1920,7 +1932,7 @@ const DigitalCatalogModal = ({
               )}
             </div>
             {/* Desktop (sm+): 3 colunas editoriais completas */}
-            <div className="hidden sm:grid sm:grid-cols-3 gap-4 landscape-curto:!hidden">
+            <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 landscape-curto:!hidden">
               {solucoes.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -2098,15 +2110,15 @@ const DigitalCatalogModal = ({
 
           {/* CTA com frase de conversão */}
           <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
-            <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-start sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
-              <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left ${isLight ? "text-neutral-950" : "text-white"}`}>
+            <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-stretch sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
+              <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left landscape-curto:!text-center ${isLight ? "text-neutral-950" : "text-white"}`}>
                 Precisa de um site, página na bio ou catálogo?
               </h3>
               <a
                 href={linkWhatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 landscape-curto:py-1.5 rounded-xl sm:rounded-2xl transition-colors shrink-0 ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
+                className={`inline-flex items-center justify-center gap-2 font-bold text-[13px] sm:text-sm px-5 py-2.5 sm:py-3 landscape-curto:w-full landscape-curto:py-2.5 rounded-xl sm:rounded-2xl transition-colors shrink-0 ${isLight ? "bg-neutral-950 hover:bg-neutral-800 text-white" : "bg-white hover:bg-neutral-200 text-black"}`}
               >
                 <Icons.MessageCircle size={17} />
                 <span>Solicite orçamento</span>
