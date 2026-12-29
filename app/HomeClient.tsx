@@ -1067,7 +1067,7 @@ const CatalogModal = ({
     >
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
-        <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
+        <div className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto landscape-curto:grid landscape-curto:grid-cols-12 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto em 2 linhas no celular, horizontal no PC) */}
           <div className="mb-3 sm:mb-4">
             {/* Mobile (< sm): Logo + Botoes na linha 1, Titulo em largura cheia na linha 2 */}
@@ -1133,7 +1133,7 @@ const CatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-0 landscape-curto:right-0 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -1220,6 +1220,7 @@ const CatalogModal = ({
             </div>
           </div>
 
+          <div className="landscape-curto:col-span-6 landscape-curto:col-start-7 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-6">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
@@ -1433,6 +1434,8 @@ const CatalogModal = ({
                 className={`w-full border rounded-xl py-2 pl-9 pr-4 text-xs sm:text-sm outline-none transition-colors ${isLight ? "bg-sky-950/[0.06] border-sky-900/15 text-slate-800 placeholder:text-slate-500 focus:border-sky-600/60" : "bg-slate-900/60 border-white/10 text-white placeholder:text-white/35 focus:border-cyan-400/60"}`}
               />
             </div>
+          </div>
+
           </div>
 
           {/* CTA final compacto */}
@@ -1748,7 +1751,7 @@ const DigitalCatalogModal = ({
 
       <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl lg:max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:p-3.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-2xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:p-3.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(12px) saturate(150%)",
@@ -1772,6 +1775,7 @@ const DigitalCatalogModal = ({
               WebkitMaskComposite: "xor",
             }}
           />
+          <div className="landscape-curto:grid landscape-curto:grid-cols-12 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto no celular sem estourar, horizontal no PC) */}
           <div className="mb-3 sm:mb-4">
             {/* Mobile: Logo + Botoes na mesma linha, Titulo em largura cheia abaixo */}
@@ -1845,7 +1849,7 @@ const DigitalCatalogModal = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 landscape-curto:absolute landscape-curto:top-3 landscape-curto:right-3 landscape-curto:z-20">
                 {onToggleTheme && (
                   <button
                     type="button"
@@ -1932,6 +1936,7 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
+          <div className="landscape-curto:col-span-6 landscape-curto:col-start-7 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-6">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
@@ -1986,7 +1991,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[126px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
+              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[175px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -2089,6 +2094,8 @@ const DigitalCatalogModal = ({
             </div>
           )}
 
+          </div>
+
           {/* CTA com frase de conversão */}
           <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"}`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-center gap-2 sm:gap-5">
@@ -2105,6 +2112,7 @@ const DigitalCatalogModal = ({
                 <span>Solicite orçamento</span>
               </a>
             </div>
+          </div>
           </div>
         </div>
       </div>
