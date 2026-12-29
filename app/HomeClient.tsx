@@ -2193,34 +2193,70 @@ return <StarGalaxyBackground themeColor={themeColor} highlightColor={highlightCo
 // ============================================================
 // EFEITO DE ONDAS DINÂMICAS (ORIGINAL)
 // ============================================================
+// EFEITO DE ONDAS DINÂMICAS (SEM VAZAMENTO DE LOOP ENTRE TEMAS)
+// ============================================================
 const DynamicTerrainCanvas = ({ isLight = false }: { isLight?: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
+  const isLightRef = useRef(isLight);
+
+  useEffect(() => {
+    isLightRef.current = isLight;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (canvas && ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }, [isLight]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
     let frame = 0;
+    let rafId = 0;
+    let cancelled = false;
+
     const lines: any[] = [];
     const gap = 35;
-    const rows = Math.ceil(height / gap) + 2;
-    for (let i = 0; i < rows; i++) {
-      lines.push({
-        y: i * gap, baseY: i * gap, speed: 0.015 + Math.random() * 0.015,
-        amplitude: 12 + Math.random() * 15, offset: Math.random() * Math.PI * 2,
-      });
-    }
+    const buildLines = () => {
+      lines.length = 0;
+      const rows = Math.ceil(height / gap) + 2;
+      for (let i = 0; i < rows; i++) {
+        lines.push({
+          y: i * gap,
+          baseY: i * gap,
+          speed: 0.015 + Math.random() * 0.015,
+          amplitude: 12 + Math.random() * 15,
+          offset: Math.random() * Math.PI * 2,
+        });
+      }
+    };
+    buildLines();
+
     const animate = () => {
-ctx.fillStyle = isLight ? "rgba(240, 247, 252, 0.26)" : "rgba(2, 6, 23, 0.2)";      ctx.fillRect(0, 0, width, height);
+      if (cancelled) return;
+      const light = isLightRef.current;
+      const rows = lines.length || 1;
+
+      ctx.fillStyle = light ? "rgba(240, 247, 252, 0.28)" : "rgba(2, 6, 23, 0.22)";
+      ctx.fillRect(0, 0, width, height);
       ctx.lineWidth = 1.2;
+
       lines.forEach((line, i) => {
         const gradient = ctx.createLinearGradient(0, 0, width, 0);
-        gradient.addColorStop(0, isLight ? "rgba(240, 247, 252, 0)" : "rgba(2, 6, 23, 0)");
-        gradient.addColorStop(0.5, isLight ? `rgba(2, 132, 199, ${0.09 + (i / rows) * 0.25})` : `rgba(59, 130, 246, ${0.1 + (i / rows) * 0.3})`);
-        gradient.addColorStop(1, isLight ? "rgba(240, 247, 252, 0)" : "rgba(2, 6, 23, 0)");
+        gradient.addColorStop(0, light ? "rgba(240, 247, 252, 0)" : "rgba(2, 6, 23, 0)");
+        gradient.addColorStop(
+          0.5,
+          light
+            ? `rgba(2, 132, 199, ${0.10 + (i / rows) * 0.24})`
+            : `rgba(59, 130, 246, ${0.10 + (i / rows) * 0.30})`
+        );
+        gradient.addColorStop(1, light ? "rgba(240, 247, 252, 0)" : "rgba(2, 6, 23, 0)");
+
         ctx.beginPath();
         ctx.strokeStyle = gradient;
         for (let x = 0; x <= width; x += 12) {
@@ -2232,32 +2268,36 @@ ctx.fillStyle = isLight ? "rgba(240, 247, 252, 0.26)" : "rgba(2, 6, 23, 0.2)";  
         }
         ctx.stroke();
       });
+
       frame++;
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     };
-    const rafId = requestAnimationFrame(animate);
+
+    rafId = requestAnimationFrame(animate);
+
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      lines.length = 0;
-      const newRows = Math.ceil(height / gap) + 2;
-      for (let i = 0; i < newRows; i++) {
-        lines.push({
-          y: i * gap, baseY: i * gap, speed: 0.015 + Math.random() * 0.015,
-          amplitude: 12 + Math.random() * 15, offset: Math.random() * Math.PI * 2,
-        });
-      }
+      buildLines();
     };
     window.addEventListener("resize", handleResize);
+
     return () => {
+      cancelled = true;
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(rafId);
     };
-  }, [isLight]);
-return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none" style={{ width: '100vw', height: '100vh', zIndex: 0 }} />;};
+  }, []);
 
-// ============================================================
-// EFEITO DE PARTÍCULAS CORRIGIDO
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 pointer-events-none"
+      style={{ width: "100vw", height: "100vh", zIndex: 0 }}
+    />
+  );
+};
+
 // ============================================================
 const ParticlesBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -2580,7 +2620,7 @@ style={{
 
           {/* E-mail + Botão Copiar */}
           <div className="flex items-center gap-2">
-            <span className={`text-xs font-mono transition-colors duration-300 ${isLight ? "text-neutral-500 group-hover:text-neutral-800" : "text-white/30 group-hover:text-white/50"}`}>
+            <span className={`text-xs font-mono transition-colors duration-300 ${isLight ? "text-neutral-700 group-hover:text-black" : "text-white/70 group-hover:text-white/95"}`}>
               {link.url.replace("mailto:", "")}
             </span>
             <motion.div whileTap={{ scale: 0.8 }} className="cursor-pointer flex-shrink-0">
@@ -2596,7 +2636,7 @@ style={{
               ) : (
                 <Icons.Copy 
                   size={16} 
-                  className={isLight ? "text-neutral-400 group-hover:text-neutral-800 transition-colors" : "text-white/20 group-hover:text-white/60 transition-colors"} 
+                  className={isLight ? "text-neutral-600 group-hover:text-black transition-colors" : "text-white/55 group-hover:text-white/90 transition-colors"} 
                 />
               )}
             </motion.div>
