@@ -1058,55 +1058,100 @@ const CatalogModal = ({
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-4 sm:px-6 py-3 sm:py-6 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-3 sm:pb-6"}`}>
         <div className="max-w-3xl lg:max-w-4xl w-full mx-auto">
-          {/* Cabeçalho (mesma distribuição do Modal Tecnológico) */}
-          <div className="flex justify-between items-start gap-3 mb-3 sm:mb-4">
-            <div className="flex items-center gap-3 sm:gap-4">
+          {/* Cabeçalho (compacto em 2 linhas no celular, horizontal no PC) */}
+          <div className="mb-3 sm:mb-4">
+            {/* Mobile (< sm): Logo + Botoes na linha 1, Titulo em largura cheia na linha 2 */}
+            <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {logoUrl && (
-                <div className={`shrink-0 transition-all ${isLight ? "bg-slate-950 px-2.5 py-1.5 rounded-xl shadow-md" : ""}`}>
+                <div className={`shrink-0 ${isLight ? "bg-slate-950 px-2 py-1 rounded-lg shadow-sm" : ""}`}>
                   <img
                     src={logoUrl}
                     alt="L'A HIT Música"
-                    className="h-10 sm:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                    className="h-8 w-auto object-contain"
                   />
                 </div>
               )}
-              <div>
-                <h2 className={`text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
-                  Música Autoral &amp; Jingles
-                </h2>
-                <p className={`text-xs md:text-base mt-1 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
-                  Criação musical exclusiva para empresas, campanhas, marcas e artistas.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              {onToggleTheme && (
+              <div className="flex items-center gap-1.5 shrink-0">
+                {onToggleTheme && (
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  >
+                    {isLight ? <Icons.Moon size={15} /> : <Icons.Sun size={15} />}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={onToggleTheme}
-                  aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  onClick={onClose}
+                  aria-label="Fechar"
+                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
                 >
-                  {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+                  <Icons.X size={17} />
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Fechar"
-                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
-              >
-                <Icons.X size={20} />
-              </button>
+              </div>
+            </div>
+
+            <div className="sm:hidden">
+              <h2 className={`text-xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
+                Música Autoral &amp; Jingles
+              </h2>
+              <p className={`text-xs mt-0.5 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
+                Criação musical exclusiva para empresas, campanhas, marcas e artistas.
+              </p>
+            </div>
+
+            {/* Desktop (sm+): mantem layout horizontal lado a lado */}
+            <div className="hidden sm:flex justify-between items-start gap-4">
+              <div className="flex items-center gap-4">
+                {logoUrl && (
+                  <div className={`shrink-0 transition-all ${isLight ? "bg-slate-950 px-2.5 py-1.5 rounded-xl shadow-md" : ""}`}>
+                    <img
+                      src={logoUrl}
+                      alt="L'A HIT Música"
+                      className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(0,240,255,0.35)]"
+                    />
+                  </div>
+                )}
+                <div>
+                  <h2 className={`text-2xl md:text-3xl font-semibold tracking-tight leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
+                    Música Autoral &amp; Jingles
+                  </h2>
+                  <p className={`text-sm md:text-base mt-1 leading-snug ${isLight ? "text-slate-600" : "text-white/75"}`}>
+                    Criação musical exclusiva para empresas, campanhas, marcas e artistas.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                {onToggleTheme && (
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label={isLight ? "Ativar modo noturno" : "Ativar modo claro"}
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                  >
+                    {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Fechar"
+                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors shrink-0 cursor-pointer ${isLight ? "bg-sky-950/8 hover:bg-sky-950/15 border-sky-950/15 text-slate-800" : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80"}`}
+                >
+                  <Icons.X size={20} />
+                </button>
+              </div>
             </div>
           </div>
 
           {/* Serviços */}
-          <div className={`mb-3 pb-3 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
+          <div className={`mb-2.5 pb-2.5 sm:mb-4 sm:pb-4 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"}`}>
             <p className={`text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-4">
               {servicos.map((item) => {
                 const Icon = item.Icon;
                 return (
@@ -1114,7 +1159,7 @@ const CatalogModal = ({
                     <Icon size={15} className={`mt-0.5 shrink-0 ${isLight ? "text-sky-600" : "text-cyan-300/85"}`} />
                     <div>
                       <h3 className={`text-xs md:text-base font-semibold ${isLight ? "text-slate-950" : "text-white"}`}>{item.titulo}</h3>
-                      <p className={`text-xs md:text-sm leading-relaxed mt-1 ${isLight ? "text-slate-600" : "text-white/75"}`}>{item.desc}</p>
+                      <p className={`text-[11px] sm:text-xs md:text-sm leading-snug sm:leading-relaxed mt-0.5 ${isLight ? "text-slate-600" : "text-white/75"}`}>{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -1123,7 +1168,7 @@ const CatalogModal = ({
           </div>
 
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
-          <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
+          <div className="flex items-center justify-between gap-2 mb-1 min-h-[30px]">
             <p className={`text-[10px] font-bold uppercase tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
               <Icons.Headphones size={12} /> Portfólio sonoro
             </p>
@@ -1317,7 +1362,7 @@ const CatalogModal = ({
           )}
 
           {/* Filtros e Busca ABAIXO do Carrossel (sem apertar e sem ressalte!) */}
-          <div className="mt-2.5 space-y-2">
+          <div className="mt-2 space-y-1.5">
             <LoopFilterStrip
               items={filters}
               activeItem={activeFilter}
