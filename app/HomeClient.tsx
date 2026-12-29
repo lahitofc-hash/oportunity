@@ -811,31 +811,59 @@ const LoopFilterStrip = ({
   variant: "music" | "digital";
   isLight?: boolean;
 }) => {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [needsLoop, setNeedsLoop] = useState(false);
   const holdRafRef = useRef<number>(0);
   const holdDirRef = useRef<-1 | 1 | 0>(0);
 
   useEffect(() => {
+    const wrap = wrapperRef.current;
     const el = containerRef.current;
-    if (!el) return;
+    if (!wrap || !el) return;
+    let alive = true;
     const check = () => {
-      const singleWidth = needsLoop ? el.scrollWidth / 3 : el.scrollWidth;
-      setNeedsLoop(singleWidth > el.clientWidth + 4);
+      if (!alive || !wrapperRef.current || !containerRef.current) return;
+      const btns = Array.from(containerRef.current.children) as HTMLElement[];
+      const count = Math.min(items.length, btns.length);
+      if (count === 0) {
+        setNeedsLoop(false);
+        return;
+      }
+      const singleWidth =
+        btns.slice(0, count).reduce((sum, b) => sum + b.offsetWidth, 0) +
+        Math.max(0, count - 1) * 6 +
+        8;
+      setNeedsLoop(singleWidth > wrapperRef.current.clientWidth + 2);
     };
     check();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(check) : null;
+    ro?.observe(wrap);
     window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, [items, needsLoop]);
+    (document as any).fonts?.ready?.then?.(check);
+    return () => {
+      alive = false;
+      ro?.disconnect();
+      window.removeEventListener("resize", check);
+    };
+  }, [items]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el || !needsLoop) return;
-    const third = el.scrollWidth / 3;
-    if (el.scrollLeft < 10) el.scrollLeft = third;
+    const getPeriod = () => {
+      const btns = Array.from(el.children) as HTMLElement[];
+      if (btns.length > items.length) {
+        const p = btns[items.length].offsetLeft - btns[0].offsetLeft;
+        if (p > 0) return p;
+      }
+      return el.scrollWidth / 3;
+    };
+    const third = getPeriod();
+    if (third > 0 && el.scrollLeft < 10) el.scrollLeft = third;
 
     const handleScroll = () => {
-      const t = el.scrollWidth / 3;
+      const t = getPeriod();
       if (t <= 0) return;
       if (el.scrollLeft < t * 0.25) el.scrollLeft += t;
       else if (el.scrollLeft > t * 1.75) el.scrollLeft -= t;
@@ -854,7 +882,7 @@ const LoopFilterStrip = ({
       el.removeEventListener("scroll", handleScroll);
       el.removeEventListener("wheel", handleWheel);
     };
-  }, [needsLoop]);
+  }, [needsLoop, items.length]);
 
   const stopHold = useCallback(() => {
     holdDirRef.current = 0;
@@ -897,7 +925,7 @@ const LoopFilterStrip = ({
         : "bg-white/10 hover:bg-white/20 border-white/15 text-white/80";
 
   return (
-    <div className="flex items-center gap-1.5 w-full">
+    <div ref={wrapperRef} className="flex items-center gap-1.5 w-full min-w-0">
       {needsLoop && (
         <button
           type="button"
@@ -1134,7 +1162,7 @@ const CatalogModal = ({
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-2 sm:pb-6"}`}>
         <div
-          className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-5 landscape-curto:py-3.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-3xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: "transparent",
             border: isLight ? "1px solid rgba(2, 132, 199, 0.22)" : "1px solid rgba(34, 211, 238, 0.22)",
@@ -1158,7 +1186,7 @@ const CatalogModal = ({
           />
           <div className="landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto em 2 linhas no celular, horizontal no PC) */}
-          <div className="mb-3 sm:mb-4 landscape-curto:col-start-1 landscape-curto:row-start-1">
+          <div className="mb-3 sm:mb-4 min-w-0 landscape-curto:col-start-1 landscape-curto:row-start-1">
             {/* Mobile (< sm): Logo + Botoes na linha 1, Titulo em largura cheia na linha 2 */}
             <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {logoUrl && (
@@ -1246,7 +1274,7 @@ const CatalogModal = ({
           </div>
 
           {/* Serviços: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-sky-600/20" : "border-cyan-500/15"} landscape-curto:col-start-1 landscape-curto:row-start-2`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1 landscape-curto:pb-1 border-b landscape-curto:border-b-0 ${isLight ? "border-sky-600/20" : "border-cyan-500/15"} min-w-0 landscape-curto:col-start-1 landscape-curto:row-start-2`}>
             <p className={`hidden sm:block landscape-curto:!hidden text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-slate-500" : "text-white/65"}`}>
               O que criamos
             </p>
@@ -1309,7 +1337,7 @@ const CatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
+          <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[26px]">
             <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-emerald-700" : "text-emerald-300"}`}>
@@ -1354,7 +1382,7 @@ const CatalogModal = ({
 
           {/* Carrossel 3D Circular Neon (altura fixa mesmo vazio -> ZERO ressalte) */}
           {total === 0 ? (
-            <div className="h-[178px] sm:h-[174px] landscape-curto:h-[140px] landscape-curto:h-[140px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
+            <div className="h-[178px] sm:h-[174px] landscape-curto:h-[140px] flex flex-col items-center justify-center text-center rounded-2xl bg-slate-900/40 border border-white/10 px-6">
               <Icons.Music4 size={34} className="text-cyan-400/35 mb-2.5" />
               <p className="text-white/60 text-sm">Nenhuma faixa encontrada para esse filtro.</p>
               <p className="text-white/35 text-xs mt-1">
@@ -1364,7 +1392,7 @@ const CatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className="relative h-[178px] sm:h-[174px] landscape-curto:h-[140px] landscape-curto:h-[140px] flex items-center justify-center select-none touch-none"
+              className="relative h-[178px] sm:h-[174px] landscape-curto:h-[140px] flex items-center justify-center select-none touch-none"
               style={{ perspective: "1200px" }}
             >
               {filteredTracks.map((track, idx) => {
@@ -1517,7 +1545,7 @@ const CatalogModal = ({
           </div>
 
           {/* CTA final compacto */}
-          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
+          <div className={`mt-2.5 pt-3 sm:mt-4 sm:pt-4 landscape-curto:mt-1 landscape-curto:pt-1.5 border-t ${isLight ? "border-sky-600/20" : "border-cyan-500/20"} min-w-0 landscape-curto:col-start-1 landscape-curto:row-start-3`}>
             <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-stretch sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
               <div>
                 <h3 className={`text-sm sm:text-base font-semibold text-center sm:text-left landscape-curto:!text-center ${isLight ? "text-slate-950" : "text-white"}`}>
@@ -1835,7 +1863,7 @@ const DigitalCatalogModal = ({
 
       <div className="relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center">
         <div
-          className="relative max-w-2xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-5 landscape-curto:py-3.5 rounded-2xl sm:rounded-3xl"
+          className="relative max-w-2xl lg:max-w-4xl landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 rounded-2xl sm:rounded-3xl"
           style={{
             background: isLight ? "rgba(255, 255, 255, 0.78)" : "rgba(11, 13, 18, 0.64)",
             backdropFilter: "blur(12px) saturate(150%)",
@@ -1861,7 +1889,7 @@ const DigitalCatalogModal = ({
           />
           <div className="landscape-curto:grid landscape-curto:grid-cols-2 landscape-curto:gap-x-5 landscape-curto:items-center">
           {/* Cabeçalho (compacto no celular sem estourar, horizontal no PC) */}
-          <div className="mb-3 sm:mb-4 landscape-curto:col-start-1 landscape-curto:row-start-1">
+          <div className="mb-3 sm:mb-4 min-w-0 landscape-curto:col-start-1 landscape-curto:row-start-1">
             {/* Mobile: Logo + Botoes na mesma linha, Titulo em largura cheia abaixo */}
             <div className="flex sm:hidden items-center justify-between gap-2 mb-2">
               {LOGO_DIGITAL ? (
@@ -1957,7 +1985,7 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* O que entregamos: 3 selos limpos no celular + 3 colunas completas no PC */}
-          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1.5 landscape-curto:pb-1.5 border-b ${isLight ? "border-neutral-900/12" : "border-white/15"} landscape-curto:col-start-1 landscape-curto:row-start-2`}>
+          <div className={`mb-2 pb-2 sm:mb-4 sm:pb-4 landscape-curto:mb-1 landscape-curto:pb-1 border-b landscape-curto:border-b-0 ${isLight ? "border-neutral-900/12" : "border-white/15"} min-w-0 landscape-curto:col-start-1 landscape-curto:row-start-2`}>
             <p className={`hidden sm:block landscape-curto:!hidden text-[10px] font-bold uppercase tracking-[0.22em] mb-3 ${isLight ? "text-neutral-600" : "text-white/65"}`}>
               O que fazemos
             </p>
@@ -2021,10 +2049,10 @@ const DigitalCatalogModal = ({
             </div>
           </div>
 
-          <div className="landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-10">
+          <div className="min-w-0 landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9">
           {/* Cabeçalho compacto do Carrossel (1 única linha colada em cima) */}
           <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[32px]">
-            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"} landscape-curto:col-start-2 landscape-curto:row-start-1 landscape-curto:row-span-3 landscape-curto:pt-9`}>
+            <p className={`text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] flex items-center gap-1.5 whitespace-nowrap ${isLight ? "text-neutral-600" : "text-white/70"}`}>
               <Icons.Globe size={12} className="hidden sm:inline" /> Projetos no ar
             </p>
 
@@ -2076,7 +2104,7 @@ const DigitalCatalogModal = ({
           ) : (
             <div
               ref={deckRef}
-              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[156px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
+              className={`relative ${total <= 1 ? "h-auto py-1" : "h-[168px] sm:h-[188px] landscape-curto:h-[144px]"} transition-[height] duration-300 flex items-center justify-center select-none touch-none my-1`}
               style={{ perspective: "1200px" }}
             >
               {filteredProjetos.map((proj, idx) => {
@@ -2182,7 +2210,7 @@ const DigitalCatalogModal = ({
           </div>
 
           {/* CTA com frase de conversão */}
-          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1.5 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"} landscape-curto:col-start-1 landscape-curto:row-start-3`}>
+          <div className={`mt-4 pt-3.5 sm:mt-5 sm:pt-4 landscape-curto:mt-1 landscape-curto:pt-1.5 border-t ${isLight ? "border-neutral-900/12" : "border-white/15"} min-w-0 landscape-curto:col-start-1 landscape-curto:row-start-3`}>
             <div className="flex flex-col sm:flex-row landscape-curto:!flex-col landscape-curto:items-stretch sm:items-center justify-center gap-2 sm:gap-5 landscape-curto:gap-2">
               <h3 className={`text-[13px] sm:text-base font-semibold text-center sm:text-left landscape-curto:!text-center ${isLight ? "text-neutral-950" : "text-white"}`}>
                 Precisa de um site, página na bio, catálogo ou planilha?
@@ -3301,12 +3329,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
         )}
 
         {/* Nome neutro principal (logo musical vai dentro de Alguns Lançamentos) */}
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.02, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-4">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.02, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2.5 sm:mb-3 landscape-curto:mb-1.5">
           {config.nome_artista && (
             config.nome_artista.startsWith("http") ? (
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
-                <div className="w-full max-w-[215px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[140px] mx-auto -my-5 sm:-my-5 md:-my-7 lg:-my-9 landscape-curto:-my-5 flex items-center justify-center">
+                <div className="w-full max-w-[235px] sm:max-w-[300px] md:max-w-[340px] lg:max-w-[370px] landscape-curto:max-w-[175px] mx-auto -my-3 sm:-my-2 md:my-0 lg:my-0 landscape-curto:-my-3 flex items-center justify-center">
                   <img
                     src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
                     alt="OPORTUNITY"
@@ -3637,7 +3665,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           transition={{ duration: 0.45, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
           className="mt-2.5 pt-1 sm:mt-4 sm:pt-2 landscape-curto:mt-1 landscape-curto:pt-0.5 text-center"
         >
-          <span className={`text-[10px] tracking-[0.28em] uppercase font-medium select-none ${isLight ? "text-neutral-500" : "text-white/40"}`}>
+          <span className={`text-[8px] sm:text-[9px] landscape-curto:text-[7.5px] tracking-[0.22em] sm:tracking-[0.24em] uppercase font-medium select-none ${isLight ? "text-neutral-500" : "text-white/40"}`}>
             DEVELOPED BY OPORTUNITY
           </span>
         </motion.footer>
