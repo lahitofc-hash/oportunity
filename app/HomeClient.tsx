@@ -3650,7 +3650,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         </div>
 
         {/* Bio */}
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-1.5">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-4 sm:mb-5 landscape-curto:mb-2">
 {config.bio && <p className="text-sm tracking-wide" style={{ color: isLight ? "#171717" : (config.cor_bio || themeColor) }}>{config.bio}</p>}          {config.slogan && (
 <p className="text-[10px] tracking-[0.2em] uppercase mt-1.5 font-semibold" style={{ color: isLight ? "#525252" : (config.cor_slogan || themeColor) }}>{config.slogan}</p>          )}
         </motion.div>

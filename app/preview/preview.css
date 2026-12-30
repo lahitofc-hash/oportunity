@@ -40,7 +40,7 @@
 
 /* Larguras e logo padronizadas com HomeClient.tsx */
 .pv-main { position: relative; width: 100%; max-width: 448px; display: flex; flex-direction: column; align-items: center; }
-.pv-header { position: relative; width: 100%; text-align: center; margin-bottom: 14px; }
+.pv-header { position: relative; width: 100%; text-align: center; margin-bottom: 20px; }
 .pv-logo-stage { position: relative; width: 100%; max-width: 235px; margin: 0 auto -6px; }
 .pv-logo-svg { position: relative; z-index: 2; display: block; width: 100%; height: auto; overflow: visible; animation: pvSvgOut 2.8s ease 1 forwards; }
 .pv-logo-svg [fill="#ffffff"] { fill: var(--pv-frame); }
@@ -202,7 +202,7 @@
 .pv-story-footer { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--pv-border); font-size: 11px; font-style: italic; text-align: center; color: var(--pv-muted); }
 
 /* Breakpoints identicos ao HomeClient.tsx */
-@media (min-width: 640px) { .pv-logo-stage { max-width: 280px; } .pv-header { margin-bottom: 16px; } }
+@media (min-width: 640px) { .pv-logo-stage { max-width: 280px; } .pv-header { margin-bottom: 24px; } }
 @media (min-width: 768px) { .pv-main { max-width: 512px; } }
 @media (min-width: 1024px) { .pv-main { max-width: 576px; } .pv-logo-stage { max-width: 295px; } }
 
