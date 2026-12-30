@@ -48,10 +48,10 @@ export default function OportunityDoorLogo({ isLight = false }: { isLight?: bool
               <polygon id="interior-porta" fill="#57504a" points="152,52 198,63 198,175 152,186" />
               <g id="folha-porta">
                 <polygon fill="#8a8a8a" points="152,52 198,63 198,175 152,186">
-                  <animate attributeName="points" dur="2.8s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="152,52 198,63 198,175 152,186;152,52 198,63 198,175 152,186;160,68 194,61 194,173 160,167;160,68 194,61 194,173 160,167" />
+                  <animate attributeName="points" dur="3.4s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="152,52 198,63 198,175 152,186;152,52 198,63 198,175 152,186;160,68 194,61 194,173 160,167;160,68 194,61 194,173 160,167" />
                 </polygon>
                 <polygon className="opd-borda-porta" fill="#d9d9d9" points="154,54 157,55 157,183 154,184">
-                  <animate attributeName="points" dur="2.8s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="154,54 157,55 157,183 154,184;154,54 157,55 157,183 154,184;160,68 161,68 161,167 160,167;160,68 161,68 161,167 160,167" />
+                  <animate attributeName="points" dur="3.4s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="154,54 157,55 157,183 154,184;154,54 157,55 157,183 154,184;160,68 161,68 161,167 160,167;160,68 161,68 161,167 160,167" />
                 </polygon>
               </g>
               <g className="opd-op-pass" fill="#ffffff" fillRule="evenodd"><OpPaths /></g>

@@ -21,15 +21,15 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  animation: opdSvgOut 2.8s ease 1 forwards;
+  animation: opdSvgOut 3.4s ease 1 forwards;
 }
 .opd-logo-svg [fill="#ffffff"] { fill: var(--opd-frame); }
 
-#feixe { transform-origin: 156px 190px; animation: pvFeixe 2.8s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
-.opd-borda-porta { animation: pvBordaPorta 2.8s ease 1 forwards; }
-.opd-op-pass { animation: pvOpPass 2.8s linear 1 forwards; }
-.opd-ort-in { animation: pvOrtIn 2.8s linear 1 forwards; }
-.opd-mask-o { animation: pvMaskO 2.8s ease 1 forwards; }
+#feixe { transform-origin: 156px 190px; animation: pvFeixe 3.4s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
+.opd-borda-porta { animation: pvBordaPorta 3.4s ease 1 forwards; }
+.opd-op-pass { animation: pvOpPass 3.4s linear 1 forwards; }
+.opd-ort-in { animation: pvOrtIn 3.4s linear 1 forwards; }
+.opd-mask-o { animation: pvMaskO 3.4s ease 1 forwards; }
 
 @keyframes pvFeixe {
   0%, 9% { opacity: 0; transform: scaleX(0.05); }
@@ -66,7 +66,7 @@
   user-select: none;
   opacity: 0;
   transform: translate(0%, 0%) scale(1);
-  animation: opdPngIn 2.8s ease 1 forwards;
+  animation: opdPngIn 3.4s ease 1 forwards;
 }
 @keyframes opdSvgOut {
   0%, 76% { opacity: 1; }

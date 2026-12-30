@@ -4,9 +4,9 @@
   --pv-beam-a: rgba(255,255,255,1); --pv-beam-b: rgba(235,240,250,0.68); --pv-beam-c: rgba(255,255,255,0);
   --pv-beam-glow: drop-shadow(0 0 14px rgba(255,255,255,0.85)) drop-shadow(0 8px 34px rgba(255,255,255,0.45));
   --pv-door-burst-a: rgba(255,255,255,0.52); --pv-door-burst-b: rgba(210,220,240,0.20);
-  --pv-card-dim: 0.36; --pv-card-flash: 1.38;
-  --pv-card-glint: rgba(255,255,255,0.55); --pv-card-glint-mid: rgba(255,255,255,0.18);
-  --pv-card-rim: rgba(255,255,255,0.82); --pv-card-shadow: rgba(255,255,255,0.34);
+  --pv-card-dim: 0.68; --pv-card-flash: 1.13;
+  --pv-card-glint: rgba(255,255,255,0.28); --pv-card-glint-mid: rgba(255,255,255,0.08);
+  --pv-card-rim: rgba(255,255,255,0.46); --pv-card-shadow: rgba(255,255,255,0.16);
   --pv-card-rest-border: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.16) 55%, rgba(255,255,255,0.24) 100%);
   --pv-card-rest-shadow: 0 0 12px -4px rgba(255,255,255,0.16), 0 0 0 0.5px rgba(255,255,255,0.20);
   --pv-text-dim: 0.38; --pv-text-flare: rgba(255,255,255,0.68);
@@ -23,9 +23,9 @@
   --pv-beam-a: rgba(235,238,244,0.98); --pv-beam-b: rgba(175,180,190,0.48); --pv-beam-c: rgba(175,180,190,0.06);
   --pv-beam-glow: drop-shadow(0 6px 18px rgba(15,23,42,0.12));
   --pv-door-burst-a: rgba(255,255,255,0.92); --pv-door-burst-b: rgba(15,23,42,0.07);
-  --pv-card-dim: 0.90; --pv-card-flash: 1.04;
-  --pv-card-glint: rgba(255,255,255,0.95); --pv-card-glint-mid: rgba(255,255,255,0.42);
-  --pv-card-rim: rgba(15,23,42,0.34); --pv-card-shadow: rgba(15,23,42,0.16);
+  --pv-card-dim: 0.95; --pv-card-flash: 1.02;
+  --pv-card-glint: rgba(255,255,255,0.75); --pv-card-glint-mid: rgba(255,255,255,0.25);
+  --pv-card-rim: rgba(15,23,42,0.18); --pv-card-shadow: rgba(15,23,42,0.08);
   --pv-card-rest-border: var(--pv-border);
   --pv-card-rest-shadow: none;
   --pv-text-dim: 0.62; --pv-text-flare: rgba(15,23,42,0.16);
@@ -42,15 +42,15 @@
 .pv-main { position: relative; width: 100%; max-width: 448px; display: flex; flex-direction: column; align-items: center; }
 .pv-header { position: relative; width: 100%; text-align: center; margin-bottom: 20px; }
 .pv-logo-stage { position: relative; width: 100%; max-width: 235px; margin: 0 auto -6px; }
-.pv-logo-svg { position: relative; z-index: 2; display: block; width: 100%; height: auto; overflow: visible; animation: pvSvgOut 2.8s ease 1 forwards; }
+.pv-logo-svg { position: relative; z-index: 2; display: block; width: 100%; height: auto; overflow: visible; animation: pvSvgOut 3.4s ease 1 forwards; }
 .pv-logo-svg [fill="#ffffff"] { fill: var(--pv-frame); }
 
 /* Animacao original exata de fef7f2c (porta abre -> feixe -> OP atravessa e ORTUNITY desliza) */
-#feixe { transform-origin: 156px 190px; animation: pvFeixe 2.8s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
-.pv-borda-porta { animation: pvBordaPorta 2.8s ease 1 forwards; }
-.pv-op-pass { animation: pvOpPass 2.8s linear 1 forwards; }
-.pv-ort-in { animation: pvOrtIn 2.8s linear 1 forwards; }
-.pv-mask-o { animation: pvMaskO 2.8s ease 1 forwards; }
+#feixe { transform-origin: 156px 190px; animation: pvFeixe 3.4s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
+.pv-borda-porta { animation: pvBordaPorta 3.4s ease 1 forwards; }
+.pv-op-pass { animation: pvOpPass 3.4s linear 1 forwards; }
+.pv-ort-in { animation: pvOrtIn 3.4s linear 1 forwards; }
+.pv-mask-o { animation: pvMaskO 3.4s ease 1 forwards; }
 
 @keyframes pvFeixe {
   0%, 9% { opacity: 0; transform: scaleX(0.05); }
@@ -88,7 +88,7 @@
   user-select: none;
   opacity: 0;
   transform: translate(0%, 0%) scale(1);
-  animation: pvPngIn 2.8s ease 1 forwards;
+  animation: pvPngIn 3.4s ease 1 forwards;
 }
 @keyframes pvSvgOut {
   0%, 76% { opacity: 1; }
@@ -167,12 +167,12 @@
 }
 
 /* Cascata sincronizada com a abertura da porta P */
-.pv-sections > .pv-grid-2 > div:nth-child(1) .pv-card { --pv-wave: 0.39s; }
-.pv-sections > .pv-grid-2 > div:nth-child(2) .pv-card { --pv-wave: 0.56s; }
-.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(1) { --pv-wave: 0.73s; }
-.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(2) { --pv-wave: 0.90s; }
-.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(3) { --pv-wave: 1.06s; }
-.pv-sections > div:nth-child(3) .pv-card { --pv-wave: 1.26s; }
+.pv-sections > .pv-grid-2 > div:nth-child(1) .pv-card { --pv-wave: 1.30s; }
+.pv-sections > .pv-grid-2 > div:nth-child(2) .pv-card { --pv-wave: 1.44s; }
+.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(1) { --pv-wave: 1.58s; }
+.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(2) { --pv-wave: 1.70s; }
+.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(3) { --pv-wave: 1.82s; }
+.pv-sections > div:nth-child(3) .pv-card { --pv-wave: 1.95s; }
 
 .pv-sections > .pv-grid-2 > div:nth-child(1) .pv-label-line { --pv-line-wave: 0.36s; }
 .pv-sections > .pv-grid-2 > div:nth-child(2) .pv-label-line { --pv-line-wave: 0.53s; }
