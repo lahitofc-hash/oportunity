@@ -579,20 +579,22 @@ style={{
 // MUSIC PLAYER COMPACTO FLUTUANTE (COM VOLUME + TOQUE + CLARO/NOTURNO)
 // ============================================================
 // Escala proporcional automatica: abaixo de 686x361 em paisagem, vira miniatura exata
+const computeMiniScale = () => {
+  if (typeof window === "undefined") return 1;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (w > h && h <= 500) {
+    const next = Math.min(1, w / 686, h / 361);
+    return next < 0.99 ? next : 1;
+  }
+  return 1;
+};
+
 const useLandscapeMiniScale = () => {
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(computeMiniScale);
 
   useEffect(() => {
-    const update = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      if (w > h && h <= 500) {
-        const next = Math.min(1, w / 686, h / 361);
-        setScale(next < 0.99 ? next : 1);
-      } else {
-        setScale(1);
-      }
-    };
+    const update = () => setScale(computeMiniScale());
     update();
     window.addEventListener("resize", update);
     window.addEventListener("orientationchange", update);
@@ -1362,7 +1364,8 @@ const CatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/92"}`}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden overscroll-contain ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/92"}`}
     >
       <DynamicTerrainCanvas isLight={isLight} />
       <div className={`relative z-10 min-h-dvh flex flex-col justify-center ${miniScale < 1 ? "items-center px-0 py-0" : `px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 ${currentTrackId ? "pb-24 lg:pb-6 landscape-curto:pb-14" : "pb-2 sm:pb-6"}`}`}>
@@ -1999,7 +2002,8 @@ const DigitalCatalogModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f3f4f6]/95" : "bg-[#050608]/95"}`}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden overscroll-contain ${isLight ? "bg-[#f3f4f6]/95" : "bg-[#050608]/95"}`}
     >
       {/* 1. Grade arquitetônica sutil (48x48 com fade radial) */}
       <div
@@ -2912,16 +2916,15 @@ const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontF
       className="relative group cursor-pointer"
       style={{ fontFamily, perspective: "1000px" }}
     >
-      <div className="relative px-4 py-2.5 sm:p-4 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-all duration-500 overflow-hidden"
+      <div className="relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:px-3 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-500 overflow-hidden"
 style={{
   background: isLight ? "#ffffff" : "rgba(255, 255, 255, 0.02)",
   backdropFilter: isLight ? undefined : "blur(20px)",
-  borderColor: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255,255,255,0.15)",
+  borderColor: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255, 255, 255, 0.25)",
   borderWidth: "1px",
   borderStyle: "solid",
-  boxShadow: isLight ? "0 4px 14px rgba(15, 23, 42, 0.05)" : "none",
+  boxShadow: isLight ? "0 4px 14px rgba(15, 23, 42, 0.05)" : "0 0 14px -4px rgba(255,255,255,0.16), inset 0 1px 0 0 rgba(255,255,255,0.18)",
   transition: "all 0.3s ease",
-  minHeight: "44px",
 }}
       >
         {/* Spotlight */}
@@ -2933,7 +2936,7 @@ style={{
           style={{ backgroundColor: themeColor }} />
 
         {/* Conteúdo */}
-        <div className="relative z-10 flex items-center justify-between">
+        <div className="relative z-10 w-full flex items-center justify-between">
           <div className="flex items-center gap-4">
             {/* Ícone */}
             <motion.div whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.15 }} transition={{ duration: 0.5 }} className="relative">
@@ -3018,7 +3021,7 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
     >
 
       <div
-        className={`w-full rounded-2xl border overflow-hidden transition-colors ${isLight ? "bg-white border-neutral-900/12 hover:border-neutral-900/30 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] border-white/15 hover:border-white/30"}`}
+        className={`w-full rounded-2xl border overflow-hidden transition-colors ${isLight ? "bg-white border-neutral-900/12 hover:border-neutral-900/30 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] border-white/25 hover:border-white/45 shadow-[0_0_12px_-4px_rgba(255,255,255,0.14),inset_0_1px_0_0_rgba(255,255,255,0.16)]"}`}
         style={{ backdropFilter: "blur(20px)" }}
       >
         <button
@@ -3132,18 +3135,28 @@ export default function HomeClient({ initialData }: { initialData?: any }) {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("oportunity_theme");
-      if (saved === "light" || saved === "dark") {
-        setTheme(saved);
-      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-        setTheme("light");
-      }
+      const resolved: "dark" | "light" = saved === "light" ? "light" : "dark";
+      setTheme(resolved);
+      document.documentElement.dataset.theme = resolved;
     } catch {}
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "oportunity_theme") {
+        const next: "dark" | "light" = e.newValue === "light" ? "light" : "dark";
+        setTheme(next);
+        document.documentElement.dataset.theme = next;
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
-      try { localStorage.setItem("oportunity_theme", next); } catch {}
+      try {
+        localStorage.setItem("oportunity_theme", next);
+        document.documentElement.dataset.theme = next;
+      } catch {}
       return next;
     });
   }, []);
@@ -3252,7 +3265,7 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play();
+      audioRef.current.play().catch(() => setIsPlaying(false));
       setIsPlaying(true);
     }
   }, [isPlaying]);
@@ -3280,6 +3293,8 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
   // Efeito do áudio (recria Audio só ao trocar de faixa)
   const isPlayingRef = useRef(isPlaying);
   isPlayingRef.current = isPlaying;
+  const nextTrackRef = useRef(nextTrack);
+  nextTrackRef.current = nextTrack;
 
   useEffect(() => {
     if (!currentTrack?.audioUrl) return;
@@ -3291,7 +3306,7 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
 
     const updateTime = () => setCurrentTime(audio.currentTime);
     const updateDuration = () => setDuration(audio.duration);
-    const handleEnded = () => nextTrack();
+    const handleEnded = () => nextTrackRef.current();
 
     audio.addEventListener("timeupdate", updateTime);
     audio.addEventListener("loadedmetadata", updateDuration);
@@ -3305,7 +3320,7 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
       audio.removeEventListener("loadedmetadata", updateDuration);
       audio.removeEventListener("ended", handleEnded);
     };
-  }, [currentTrack, nextTrack]);
+  }, [currentTrack]);
 
   useEffect(() => {
     if (!audioRef.current) return;
@@ -3326,21 +3341,23 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
 // Buscar dados (com abertura instantânea via cache + atualização em segundo plano)
 useEffect(() => {
   const CACHE_KEY = "oportunity_cache_v1";
-  try {
-    const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (parsed?.config) {
-        setConfig(parsed.config);
-        setLinks(parsed.links || []);
-        setCatalogTracks(parsed.catalogTracks || []);
-        setCountdowns(parsed.countdowns || []);
-        setDigitalProjects(parsed.digitalProjects || []);
-        if (parsed.logoTamanho) setLogoTamanho(parsed.logoTamanho);
-        setLoading(false);
+  if (!initialData?.config) {
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed?.config) {
+          setConfig(parsed.config);
+          setLinks(parsed.links || []);
+          setCatalogTracks(parsed.catalogTracks || []);
+          setCountdowns(parsed.countdowns || []);
+          setDigitalProjects(parsed.digitalProjects || []);
+          if (parsed.logoTamanho) setLogoTamanho(parsed.logoTamanho);
+          setLoading(false);
+        }
       }
-    }
-  } catch {}
+    } catch {}
+  }
 
   const fetchData = async () => {
     try {
@@ -3478,6 +3495,82 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
           }));
         setCountdowns(countdownList);
         setDigitalProjects(digitalRows);
+        try {
+          localStorage.setItem(
+          CACHE_KEY,
+          JSON.stringify({
+            config: {
+              nome_artista: (primeiraLinha.nome_artista || "").trim(),
+              bio: (primeiraLinha.bio || "").trim(),
+              slogan: (primeiraLinha.slogan || "").trim(),
+              color: primeiraLinha.color || "#06b6d4",
+              color_destaque: primeiraLinha.color_destaque || "#10b981",
+              cor_nome: primeiraLinha.cor_nome || "#ffffff",
+              cor_bio: primeiraLinha.cor_bio || "#ffffff",
+              cor_slogan: primeiraLinha.cor_slogan || "#ffffff",
+              titulo_countdown: (primeiraLinha.titulo_countdown || "").trim(),
+              cor_titulo_countdown: primeiraLinha.cor_titulo_countdown || "",
+              icone_countdown: (primeiraLinha.icone_countdown || "").trim(),
+              cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
+              cor_badge_novo: primeiraLinha.cor_badge_novo || "#06b6d4",
+              cor_icone_social: primeiraLinha.cor_icone_social || "#ffffff",
+              cor_fundo_social: primeiraLinha.cor_fundo_social || "#0a0a0a",
+              cor_borda_social: primeiraLinha.cor_borda_social || "#ffffff",
+              favicon: primeiraLinha.favicon || "/favicon.png",
+              titulo_aba: primeiraLinha.titulo_aba || "Linktree",
+              bg_image: primeiraLinha.bg_image || "",
+              ordem_secoes: ordemList.join(",") || "countdown,social,links",
+              espacamento_secoes: espacamentoList.join(",") || "8,8,8",
+              avatar: primeiraLinha.avatar || "",
+              avatar_position: primeiraLinha.avatar_position || "center",
+              efeito_fundo: primeiraLinha.efeito_fundo || "padrao",
+            },
+            links: linksList,
+            catalogTracks: catalogList,
+            countdowns: countdownList,
+            digitalProjects: digitalRows,
+            logoTamanho: getLogoTamanho(tamanhoCelulaA4),
+          })
+          );
+        } catch {}
+        try {
+          localStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({
+              config: {
+                nome_artista: (primeiraLinha.nome_artista || "").trim(),
+                bio: (primeiraLinha.bio || "").trim(),
+                slogan: (primeiraLinha.slogan || "").trim(),
+                color: primeiraLinha.color || "#06b6d4",
+                color_destaque: primeiraLinha.color_destaque || "#10b981",
+                cor_nome: primeiraLinha.cor_nome || "#ffffff",
+                cor_bio: primeiraLinha.cor_bio || "#ffffff",
+                cor_slogan: primeiraLinha.cor_slogan || "#ffffff",
+                titulo_countdown: (primeiraLinha.titulo_countdown || "").trim(),
+                cor_titulo_countdown: primeiraLinha.cor_titulo_countdown || "",
+                icone_countdown: (primeiraLinha.icone_countdown || "").trim(),
+                cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
+                cor_badge_novo: primeiraLinha.cor_badge_novo || "#06b6d4",
+                cor_icone_social: primeiraLinha.cor_icone_social || "#ffffff",
+                cor_fundo_social: primeiraLinha.cor_fundo_social || "#0a0a0a",
+                cor_borda_social: primeiraLinha.cor_borda_social || "#ffffff",
+                favicon: primeiraLinha.favicon || "/favicon.png",
+                titulo_aba: primeiraLinha.titulo_aba || "Linktree",
+                bg_image: primeiraLinha.bg_image || "",
+                ordem_secoes: ordemList.join(",") || "countdown,social,links",
+                espacamento_secoes: espacamentoList.join(",") || "8,8,8",
+                avatar: primeiraLinha.avatar || "",
+                avatar_position: primeiraLinha.avatar_position || "center",
+                efeito_fundo: primeiraLinha.efeito_fundo || "padrao",
+              },
+              links: linksList,
+              catalogTracks: catalogList,
+              countdowns: countdownList,
+              digitalProjects: digitalRows,
+              logoTamanho: getLogoTamanho(tamanhoCelulaA4),
+            })
+          );
+        } catch {}
       }
     } catch (error) {
       console.error("Erro ao carregar dados:", error);
@@ -3538,7 +3631,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         )}
 
         {/* Nome neutro principal (logo musical vai dentro de Alguns Lançamentos) */}
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.02, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2.5 sm:mb-3 landscape-curto:mb-1">
+        <div className="text-center mb-2.5 sm:mb-3 landscape-curto:mb-1">
           {config.nome_artista && (
             config.nome_artista.startsWith("http") ? (
               <>
@@ -3553,7 +3646,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
               </h1>
             )
           )}
-        </motion.div>
+        </div>
 
         {/* Bio */}
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.09, ease: [0.22, 1, 0.36, 1] }} className="text-center mb-2 sm:mb-3.5 landscape-curto:mb-1.5">
@@ -3585,13 +3678,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
           className="w-full space-y-2"
           style={{ marginBottom: margem }}
         >
-          <div className="flex items-center gap-2 px-1">
-            <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-500" : "bg-white/60"}`} />
-            <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/45"}`}>
-              Música &amp; Composições
-            </span>
-            <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
-          </div>
+
           {musicLinks.map((link, index) => {
             const isHighlight = link.highlight === true;
             const isCatalog = link.label === "Catálogo" || link.url === "#";
@@ -3613,12 +3700,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 style={{ fontFamily: fontMap.padrao }}
               >
                 <div
-                  className={`relative px-3.5 py-2.5 sm:p-3.5 landscape-curto:py-2 rounded-2xl transition-all duration-300 overflow-hidden border ${
-                    isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/15 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : (isHighlight || isCatalog ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35")
+                  className={`relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-300 overflow-hidden border ${
+                    isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/15 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : (isHighlight || isCatalog ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50 shadow-[0_0_14px_-4px_rgba(255,255,255,0.16),inset_0_1px_0_0_rgba(255,255,255,0.18)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/25 hover:border-white/45 shadow-[0_0_14px_-4px_rgba(255,255,255,0.14),inset_0_1px_0_0_rgba(255,255,255,0.16)]")
                   }`}
                   style={{ backdropFilter: isLight ? undefined : "blur(20px)" }}
                 >
-                  <div className="relative z-10 flex items-center justify-between">
+                  <div className="relative z-10 w-full flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div className={`transition-all duration-300 group-hover:scale-110 ${isLight ? "text-neutral-800 group-hover:text-black" : "text-white/80 group-hover:text-white"}`}>
                         {getIcon(link.icon, "currentColor")}
@@ -3653,16 +3740,9 @@ const normalLinks = links.filter(link => !link.link_png_social);
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-        className="w-full space-y-3"
+        className="w-full space-y-2"
         style={{ marginBottom: margem }}
       >
-        <div className="flex items-center gap-2 px-1">
-          <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-900" : "bg-white"}`} />
-          <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/45"}`}>
-            Soluções Digitais
-          </span>
-          <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
-        </div>
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -3674,13 +3754,12 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ fontFamily: fontMap.padrao }}
         >
           <div
-            className={`relative px-3.5 py-2.5 sm:p-3.5 landscape-curto:py-2 rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60"}`}
+            className={`relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60 shadow-[0_0_16px_-4px_rgba(255,255,255,0.20),inset_0_1px_0_0_rgba(255,255,255,0.22)]"}`}
             style={{
               backdropFilter: isLight ? undefined : "blur(20px)",
-              boxShadow: "0 0 24px rgba(255,255,255,0.06)",
             }}
           >
-            <div className="relative z-10 flex items-center justify-between">
+            <div className="relative z-10 w-full flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className={isLight ? "text-neutral-900" : "text-white"}>
                   <Icons.Code2 size={18} />
@@ -3705,16 +3784,9 @@ const normalLinks = links.filter(link => !link.link_png_social);
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: baseDelay, ease: easeOut }}
-          className="w-full space-y-2 sm:space-y-2 sm:space-y-2.5 landscape-curto:col-span-2 landscape-curto:!mb-0"
+          className="w-full space-y-2 sm:space-y-2.5 landscape-curto:col-span-2 landscape-curto:!mb-0"
           style={{ marginBottom: margem }}
         >
-          <div className="flex items-center gap-2 px-1">
-            <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-400" : "bg-white/30"}`} />
-            <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/65"}`}>
-              Contato
-            </span>
-            <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
-          </div>
 
           <div className="space-y-2 sm:space-y-2.5 landscape-curto:space-y-0 landscape-curto:grid landscape-curto:grid-cols-3 landscape-curto:gap-2">
           {contactLinks.map((link, index) => {
@@ -3747,10 +3819,10 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className={`relative group block px-4 py-2.5 sm:p-4 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/15 hover:border-white/35"}`}
+                className={`relative group flex items-center px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/25 hover:border-white/45 shadow-[0_0_14px_-4px_rgba(255,255,255,0.16),inset_0_1px_0_0_rgba(255,255,255,0.18)]"}`}
                 style={{ backdropFilter: isLight ? undefined : "blur(20px)" }}
               >
-                <div className="flex items-center justify-between">
+                <div className="w-full flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className={`transition-colors ${isLight ? "text-neutral-800 group-hover:text-black" : "text-white/80 group-hover:text-white"}`}>
                       {getIcon(iconName, "currentColor", 18)}
@@ -3759,7 +3831,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
                       {isWhatsappLink(link) ? "WhatsApp" : link.label}
                     </span>
                   </div>
-                  <Icons.ArrowUpRight size={18} className="text-white/35 group-hover:text-white transition-colors" />
+                  <Icons.ArrowUpRight size={18} className={`transition-colors ${isLight ? "text-neutral-400 group-hover:text-black" : "text-white/40 group-hover:text-white"}`} />
                 </div>
               </motion.a>
             );

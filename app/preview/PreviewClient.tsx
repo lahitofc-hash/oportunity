@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, type MouseEvent } from "react";
+import { useState, useEffect, useCallback, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Check, ChevronDown, Code2, Copy, DoorOpen, Layers, Mail, Moon, Music, RotateCcw, Sun } from "lucide-react";
 import "./preview.css";
@@ -42,6 +42,36 @@ const OrtunityPaths = () => (
 
 export default function PreviewClient() {
   const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("oportunity_theme");
+      const nextLight = saved === "light";
+      setIsLight(nextLight);
+      document.documentElement.dataset.theme = nextLight ? "light" : "dark";
+    } catch {}
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "oportunity_theme") {
+        const nextLight = e.newValue === "light";
+        setIsLight(nextLight);
+        document.documentElement.dataset.theme = nextLight ? "light" : "dark";
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setIsLight((prev) => {
+      const next = !prev;
+      const val = next ? "light" : "dark";
+      try {
+        localStorage.setItem("oportunity_theme", val);
+        document.documentElement.dataset.theme = val;
+      } catch {}
+      return next;
+    });
+  }, []);
   const [replayKey, setReplayKey] = useState(0);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -70,7 +100,7 @@ export default function PreviewClient() {
           <button type="button" onClick={handleReplay} className="pv-pill-btn"><RotateCcw size={13} /><span>Replay</span></button>
         </div>
         <div className="pv-topbar-group">
-          <button type="button" onClick={() => setIsLight((v) => !v)} aria-label={isLight ? "Ativar modo escuro" : "Ativar modo claro"} className="pv-pill-btn pv-icon-btn">
+          <button type="button" onClick={handleToggleTheme} aria-label={isLight ? "Ativar modo escuro" : "Ativar modo claro"} className="pv-pill-btn pv-icon-btn">
             {isLight ? <Moon size={15} /> : <Sun size={15} />}
           </button>
         </div>

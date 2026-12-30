@@ -37,3 +37,14 @@ body {
   gap: 2.5rem;
   animation: oportunity-marquee 11s linear infinite;
 }
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: #f5f6f8 !important;
+  color: #0f172a !important;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
