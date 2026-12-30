@@ -17,6 +17,7 @@
   align-items: center; justify-content: center; justify-content: safe center; padding: 52px 20px 20px;
   transition: background-color 0.45s ease, color 0.45s ease;
 }
+html[data-theme="light"] .pv-root,
 .pv-root.pv-light {
   --pv-bg: #f5f6f8; --pv-card: #fff; --pv-border: rgba(15,23,42,0.12);
   --pv-text: #0f172a; --pv-muted: #52525b; --pv-frame: #0a0a0c;

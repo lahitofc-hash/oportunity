@@ -2868,7 +2868,7 @@ const StarGalaxyBackground = ({ themeColor, highlightColor }: { themeColor: stri
 // LOADING
 // ============================================================
 const LoadingSpinner = () => (
-  <div className="min-h-screen bg-black flex items-center justify-center px-6">
+  <div className="op-page-shell min-h-screen bg-black flex items-center justify-center px-6">
     <motion.div
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -3601,7 +3601,7 @@ cor_icone_countdown: primeiraLinha.cor_icone_countdown || "",
 const normalLinks = links.filter(link => !link.link_png_social);
 
   return (
-    <div className={`min-h-screen relative transition-colors duration-300 ${isLight ? "text-neutral-900 bg-[#f5f6f8]" : "text-white bg-black"}`}>
+    <div className={`op-page-shell min-h-screen relative transition-colors duration-300 ${isLight ? "text-neutral-900 bg-[#f5f6f8]" : "text-white bg-black"}`}>
       <button
         type="button"
         onClick={toggleTheme}
@@ -3616,7 +3616,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
         {isLight ? <Icons.Moon size={16} /> : <Icons.Sun size={16} />}
       </button>
       {/* Fundo preto neutro na Home (ondas azuis movidas para o modal musical) */}
-      <div className={`fixed inset-0 pointer-events-none -z-10 transition-colors duration-300 ${isLight ? "bg-[#f5f6f8]" : "bg-black"}`} />
+      <div className={`op-page-backdrop fixed inset-0 pointer-events-none -z-10 transition-colors duration-300 ${isLight ? "bg-[#f5f6f8]" : "bg-black"}`} />
       <div
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-[480px] h-[240px] rounded-full blur-3xl pointer-events-none -z-10 opacity-15"
         style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.18), transparent 70%)" }}

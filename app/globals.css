@@ -39,8 +39,10 @@ body {
 }
 
 html[data-theme="light"],
-html[data-theme="light"] body {
-  background: #f5f6f8 !important;
+html[data-theme="light"] body,
+html[data-theme="light"] .op-page-shell,
+html[data-theme="light"] .op-page-backdrop {
+  background-color: #f5f6f8 !important;
   color: #0f172a !important;
 }
 html[data-theme="dark"],
