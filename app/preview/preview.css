@@ -28,34 +28,58 @@
 .pv-logo-svg [fill="#ffffff"] { fill: var(--pv-frame); }
 
 /* Animacao limpa 1.8s: porta abre -> feixe acende -> OP inteiro e ORTUNITY entram em 1:1 */
-#feixe { transform-origin: 156px 190px; animation: pvFeixe 2.8s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
-.pv-borda-porta { animation: pvBordaPorta 2.8s ease 1 forwards; }
-.pv-op-pass { animation: pvOpPass 2.8s linear 1 forwards; }
-.pv-ort-in { animation: pvOrtIn 2.8s linear 1 forwards; }
-.pv-mask-o { animation: pvMaskO 2.8s ease 1 forwards; }
+#feixe { transform-origin: 156px 190px; animation: pvFeixe 1.6s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
+.pv-borda-porta { animation: pvBordaPorta 1.6s ease 1 forwards; }
+.pv-op-pass { animation: pvOpPass 1.6s linear 1 forwards; }
+.pv-ort-in { animation: pvOrtIn 1.6s linear 1 forwards; }
+.pv-mask-o { animation: pvMaskO 1.6s ease 1 forwards; }
 
 @keyframes pvFeixe {
-  0%, 9% { opacity: 0; transform: scaleX(0.05); }
-  32%, 100% { opacity: 1; transform: scaleX(1); }
+  0%, 8% { opacity: 0; transform: scaleX(0.05); }
+  30%, 100% { opacity: 1; transform: scaleX(1); }
 }
 @keyframes pvBordaPorta {
   0%, 10% { opacity: 0; }
-  32%, 100% { opacity: 0.85; }
+  30%, 100% { opacity: 0.85; }
 }
 @keyframes pvOrtIn {
-  0%, 16% { transform: translateX(140px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  28% { opacity: 1; }
-  56%, 100% { transform: translateX(0); opacity: 1; }
+  0%, 14% { transform: translateX(130px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  24% { opacity: 1; }
+  54%, 100% { transform: translateX(0); opacity: 1; }
 }
 @keyframes pvOpPass {
-  0%, 16% { transform: translateX(173px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  28% { opacity: 1; }
-  56% { transform: translateX(33px); opacity: 1; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  84%, 100% { transform: translateX(0); opacity: 1; }
+  0%, 14% { transform: translateX(163px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  24% { opacity: 1; }
+  54% { transform: translateX(33px); opacity: 1; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  82%, 100% { transform: translateX(0); opacity: 1; }
 }
 @keyframes pvMaskO {
-  0%, 48% { opacity: 0; }
-  62%, 100% { opacity: 1; }
+  0%, 46% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+
+/* Transicao suave original: SVG -> PNG oficial em scale(1) */
+.pv-logo-final-png {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translate(0%, 0%) scale(1);
+  animation: pvPngIn 1.6s ease 1 forwards;
+}
+
+@keyframes pvSvgOut {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pvPngIn {
+  0%, 82% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 .pv-bio { font-size: 14px; letter-spacing: 0.015em; margin: 0; }
@@ -126,4 +150,36 @@
 @media (prefers-reduced-motion: reduce) {
   .pv-logo-svg { opacity: 0 !important; }
   .pv-logo-final-png { opacity: 1 !important; animation: none !important; }
+}
+
+/* Estilos detalhados da historia (Nossa Essencia) */
+.pv-story-body {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 18px 16px !important;
+}
+.pv-story-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--pv-muted);
+}
+.pv-story-h {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pv-text);
+  letter-spacing: -0.01em;
+}
+.pv-story-footer {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pv-border);
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  color: var(--pv-muted);
 }

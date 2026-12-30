@@ -98,10 +98,10 @@ export default function PreviewClient() {
               <polygon id="interior-porta" fill="#57504a" points="152,52 198,63 198,175 152,186" />
               <g id="folha-porta">
                 <polygon fill="#8a8a8a" points="152,52 198,63 198,175 152,186">
-                  <animate attributeName="points" dur="2.8s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="152,52 198,63 198,175 152,186;152,52 198,63 198,175 152,186;160,68 194,61 194,173 160,167;160,68 194,61 194,173 160,167" />
+                  <animate attributeName="points" dur="1.6s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="152,52 198,63 198,175 152,186;152,52 198,63 198,175 152,186;160,68 194,61 194,173 160,167;160,68 194,61 194,173 160,167" />
                 </polygon>
                 <polygon className="pv-borda-porta" fill="#d9d9d9" points="154,54 157,55 157,183 154,184">
-                  <animate attributeName="points" dur="2.8s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="154,54 157,55 157,183 154,184;154,54 157,55 157,183 154,184;160,68 161,68 161,167 160,167;160,68 161,68 161,167 160,167" />
+                  <animate attributeName="points" dur="1.6s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="154,54 157,55 157,183 154,184;154,54 157,55 157,183 154,184;160,68 161,68 161,167 160,167;160,68 161,68 161,167 160,167" />
                 </polygon>
               </g>
               <g className="pv-op-pass" fill="#ffffff" fillRule="evenodd"><OpPaths /></g>
@@ -121,13 +121,13 @@ export default function PreviewClient() {
               className="pv-logo-final-png"
             />
           </div>
-          <p className="pv-bio pv-reveal" style={{ ["--pv-delay" as string]: "2.15s" }}>Transformando ideias em realidade.</p>
-          <p className="pv-slogan pv-reveal" style={{ ["--pv-delay" as string]: "2.23s" }}>TECNOLOGIA • MÚSICA • CRIAÇÃO</p>
+          <p className="pv-bio pv-reveal" style={{ ["--pv-delay" as string]: "1.05s" }}>Transformando ideias em realidade.</p>
+          <p className="pv-slogan pv-reveal" style={{ ["--pv-delay" as string]: "1.12s" }}>TECNOLOGIA • MÚSICA • CRIAÇÃO</p>
         </header>
 
         <div className="pv-sections">
           <div className="pv-grid-2">
-            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "2.31s" }}>
+            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "1.19s" }}>
               <span className="pv-label">Soluções Digitais<span className="pv-label-line" /></span>
               <Link href="/?projetos=1" className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
                 <div className="pv-card-inner">
@@ -136,7 +136,7 @@ export default function PreviewClient() {
                 </div>
               </Link>
             </div>
-            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "2.39s" }}>
+            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "1.26s" }}>
               <span className="pv-label">Música &amp; Composições<span className="pv-label-line" /></span>
               <Link href="/" className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
                 <div className="pv-card-inner">
@@ -147,7 +147,7 @@ export default function PreviewClient() {
             </div>
           </div>
 
-          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "2.47s" }}>
+          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "1.33s" }}>
             <span className="pv-label">Contato<span className="pv-label-line" /></span>
             <div className="pv-grid-3">
               <div className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
@@ -162,7 +162,7 @@ export default function PreviewClient() {
             </div>
           </div>
 
-          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "2.55s" }}>
+          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "1.40s" }}>
             <span className="pv-label pv-hide-land">Nossa Essência<span className="pv-label-line" /></span>
             <div className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
               <div className="pv-acc-wrap">
@@ -181,7 +181,7 @@ export default function PreviewClient() {
           </div>
         </div>
 
-        <footer className="pv-footer pv-reveal" style={{ ["--pv-delay" as string]: "2.63s" }}>DEVELOPED BY OPORTUNITY</footer>
+        <footer className="pv-footer pv-reveal" style={{ ["--pv-delay" as string]: "1.48s" }}>DEVELOPED BY OPORTUNITY</footer>
       </main>
     </div>
   );
