@@ -150,14 +150,14 @@ export default function PreviewClient() {
           <div className="pv-reveal" style={{ ["--pv-delay" as string]: "1.33s" }}>
             <span className="pv-label">Contato<span className="pv-label-line" /></span>
             <div className="pv-grid-3">
-              <div className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
+              <div className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
                 <div className="pv-card-inner"><div className="pv-card-left"><span className="pv-card-icon"><InstagramIcon /></span><span className="pv-card-title">Instagram</span></div><ArrowUpRight size={15} className="pv-card-right" /></div>
               </div>
-              <div className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
+              <div className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
                 <div className="pv-card-inner"><div className="pv-card-left"><span className="pv-card-icon"><WhatsappIcon /></span><span className="pv-card-title">WhatsApp</span></div><ArrowUpRight size={15} className="pv-card-right" /></div>
               </div>
-              <button type="button" onClick={handleCopyEmail} className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
-                <div className="pv-card-inner"><div className="pv-card-left"><Mail size={16} className="pv-card-icon" /><span className="pv-card-title">{copied ? "Copiado!" : "Email"}</span></div>{copied ? <Check size={15} className="pv-card-right" /> : <Copy size={15} className="pv-card-right" />}</div>
+              <button type="button" onClick={handleCopyEmail} className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
+                <div className="pv-card-inner"><div className="pv-card-left"><Mail size={18} className="pv-card-icon" /><span className="pv-card-title">{copied ? "Copiado!" : "Email"}</span></div>{copied ? <Check size={15} className="pv-card-right" /> : <Copy size={15} className="pv-card-right" />}</div>
               </button>
             </div>
           </div>

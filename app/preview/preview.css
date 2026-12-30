@@ -180,6 +180,7 @@
 .pv-sections > div:nth-child(3) .pv-label-line { --pv-line-wave: 1.23s; }
 
 .pv-card-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 15px; background-color: var(--pv-card); background-image: radial-gradient(260px circle at var(--mx,-400px) var(--my,-400px), var(--pv-spot), transparent 65%); transition: background-color 0.35s ease; }
+.pv-card:not(.pv-card-sm) .pv-card-inner { min-height: 66px; }
 .pv-card-sm .pv-card-inner { padding: 11px 16px; }
 @media (hover: hover) { .pv-card:hover { transform: translateY(-2px); } .pv-card:hover::before { opacity: 1; } }
 .pv-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -211,7 +212,7 @@
   .pv-main { max-width: 768px; } .pv-logo-stage { max-width: 140px; margin-bottom: -4px; }
   .pv-header { margin-bottom: 6px; } .pv-bio { font-size: 12px; } .pv-slogan { font-size: 9px; margin-top: 2px; }
   .pv-sections { gap: 8px; } .pv-grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; } .pv-grid-3 { grid-template-columns: repeat(3,1fr); gap: 8px; }
-  .pv-label { margin-bottom: 4px; font-size: 9px; } .pv-card-inner, .pv-card-sm .pv-card-inner { padding: 9px 12px; }
+  .pv-label { margin-bottom: 4px; font-size: 9px; } .pv-card:not(.pv-card-sm) .pv-card-inner { min-height: 0; } .pv-card-inner, .pv-card-sm .pv-card-inner { padding: 9px 12px; }
   .pv-card-title { font-size: 13px; } .pv-card-sub { font-size: 10.5px; } .pv-footer { margin-top: 6px; font-size: 7.5px; } .pv-hide-land { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
