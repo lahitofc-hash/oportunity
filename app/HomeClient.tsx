@@ -2916,8 +2916,9 @@ const EmailCard = ({ link, index, customDelay, themeColor, highlightColor, fontF
       className="relative group cursor-pointer"
       style={{ fontFamily, perspective: "1000px" }}
     >
-      <div className="relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:px-3 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-500 overflow-hidden"
+      <div className="opd-card relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:px-3 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-500 overflow-hidden"
 style={{
+  ["--opd-wave" as string]: `${(0.12 + (customDelay ?? 0.45) * 2).toFixed(2)}s`,
   background: isLight ? "#ffffff" : "rgba(255, 255, 255, 0.02)",
   backdropFilter: isLight ? undefined : "blur(20px)",
   borderColor: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255, 255, 255, 0.25)",
@@ -3021,8 +3022,8 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
     >
 
       <div
-        className={`w-full rounded-2xl border overflow-hidden transition-colors ${isLight ? "bg-white border-neutral-900/12 hover:border-neutral-900/30 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] border-white/25 hover:border-white/45 shadow-[0_0_12px_-4px_rgba(255,255,255,0.14),inset_0_1px_0_0_rgba(255,255,255,0.16)]"}`}
-        style={{ backdropFilter: "blur(20px)" }}
+        className={`relative opd-card w-full rounded-2xl border overflow-hidden transition-colors ${isLight ? "bg-white border-neutral-900/12 hover:border-neutral-900/30 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] border-white/25 hover:border-white/45 shadow-[0_0_12px_-4px_rgba(255,255,255,0.14),inset_0_1px_0_0_rgba(255,255,255,0.16)]"}`}
+        style={{ backdropFilter: "blur(20px)", ["--opd-wave" as string]: "1.18s" }}
       >
         <button
           type="button"
@@ -3700,10 +3701,10 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 style={{ fontFamily: fontMap.padrao }}
               >
                 <div
-                  className={`relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-300 overflow-hidden border ${
+                  className={`opd-card relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-300 overflow-hidden border ${
                     isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/15 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : (isHighlight || isCatalog ? "bg-white/[0.04] hover:bg-white/[0.08] border-white/25 hover:border-white/50 shadow-[0_0_14px_-4px_rgba(255,255,255,0.16),inset_0_1px_0_0_rgba(255,255,255,0.18)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/25 hover:border-white/45 shadow-[0_0_14px_-4px_rgba(255,255,255,0.14),inset_0_1px_0_0_rgba(255,255,255,0.16)]")
                   }`}
-                  style={{ backdropFilter: isLight ? undefined : "blur(20px)" }}
+                  style={{ backdropFilter: isLight ? undefined : "blur(20px)", ["--opd-wave" as string]: `${(0.12 + (baseDelay + 0.04 + index * 0.05) * 2).toFixed(2)}s` }}
                 >
                   <div className="relative z-10 w-full flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -3754,9 +3755,10 @@ const normalLinks = links.filter(link => !link.link_png_social);
           style={{ fontFamily: fontMap.padrao }}
         >
           <div
-            className={`relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60 shadow-[0_0_16px_-4px_rgba(255,255,255,0.20),inset_0_1px_0_0_rgba(255,255,255,0.22)]"}`}
+            className={`opd-card relative px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:py-2 flex items-center rounded-2xl transition-all duration-300 overflow-hidden border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/20 hover:border-neutral-900/45 shadow-[0_8px_22px_rgba(15,23,42,0.06)]" : "bg-white/[0.06] hover:bg-white/[0.10] border-white/30 hover:border-white/60 shadow-[0_0_16px_-4px_rgba(255,255,255,0.20),inset_0_1px_0_0_rgba(255,255,255,0.22)]"}`}
             style={{
               backdropFilter: isLight ? undefined : "blur(20px)",
+              ["--opd-wave" as string]: `${(0.12 + (baseDelay + 0.04) * 2).toFixed(2)}s`,
             }}
           >
             <div className="relative z-10 w-full flex items-center justify-between">
@@ -3819,8 +3821,8 @@ const normalLinks = links.filter(link => !link.link_png_social);
                 transition={{ duration: 0.38, delay: itemDelay, ease: easeOut }}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className={`relative group flex items-center px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/25 hover:border-white/45 shadow-[0_0_14px_-4px_rgba(255,255,255,0.16),inset_0_1px_0_0_rgba(255,255,255,0.18)]"}`}
-                style={{ backdropFilter: isLight ? undefined : "blur(20px)" }}
+                className={`opd-card relative group flex items-center px-4 py-3 sm:p-4 min-h-[66px] landscape-curto:min-h-0 landscape-curto:px-3 landscape-curto:py-2 rounded-2xl overflow-hidden transition-colors duration-300 border ${isLight ? "bg-white hover:bg-neutral-50 border-neutral-900/14 hover:border-neutral-900/35 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] hover:bg-white/[0.06] border-white/25 hover:border-white/45 shadow-[0_0_14px_-4px_rgba(255,255,255,0.16),inset_0_1px_0_0_rgba(255,255,255,0.18)]"}`}
+                style={{ backdropFilter: isLight ? undefined : "blur(20px)", ["--opd-wave" as string]: `${(0.12 + itemDelay * 2).toFixed(2)}s` }}
               >
                 <div className="w-full flex items-center justify-between">
                   <div className="flex items-center gap-4">
