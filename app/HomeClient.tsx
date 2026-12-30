@@ -576,6 +576,33 @@ style={{
 // ============================================================
 // MUSIC PLAYER COMPACTO FLUTUANTE (COM VOLUME + TOQUE + CLARO/NOTURNO)
 // ============================================================
+// Escala proporcional automatica: abaixo de 686x361 em paisagem, vira miniatura exata
+const useLandscapeMiniScale = () => {
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w > h && h <= 500) {
+        const next = Math.min(1, w / 686, h / 361);
+        setScale(next < 0.99 ? next : 1);
+      } else {
+        setScale(1);
+      }
+    };
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("orientationchange", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("orientationchange", update);
+    };
+  }, []);
+
+  return scale;
+};
+
 const MusicPlayer = ({
   track,
   onClose,
@@ -593,7 +620,13 @@ const MusicPlayer = ({
   isLight = false,
 }: any) => {
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const dragOriginRef = useRef<{ startX: number; startY: number; origX: number; origY: number; rectLeft: number; rectTop: number; rectW: number; rectH: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isMoving, setIsMoving] = useState(false);
+  const [minimized, setMinimized] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const miniScale = useLandscapeMiniScale();
 
   const formatTime = (seconds: number) => {
     if (!seconds || isNaN(seconds)) return "0:00";
@@ -609,6 +642,7 @@ const MusicPlayer = ({
     onSeek(percent * duration);
   };
 
+  // Arraste da barra de progresso
   useEffect(() => {
     if (!isDragging) return;
     const onMove = (e: MouseEvent) => seekByClientX(e.clientX);
@@ -628,21 +662,121 @@ const MusicPlayer = ({
     };
   }, [isDragging, duration]);
 
+  // Arraste livre do player (mouse + toque), limitado a tela
+  useEffect(() => {
+    if (!isMoving) return;
+    const margin = 8;
+    const onPointerMove = (e: PointerEvent) => {
+      const d = dragOriginRef.current;
+      if (!d) return;
+      const rawDx = e.clientX - d.startX;
+      const rawDy = e.clientY - d.startY;
+      const minDx = margin - d.rectLeft;
+      const maxDx = window.innerWidth - margin - (d.rectLeft + d.rectW);
+      const minDy = margin - d.rectTop;
+      const maxDy = window.innerHeight - margin - (d.rectTop + d.rectH);
+      const clampedDx = Math.min(Math.max(rawDx, minDx), maxDx);
+      const clampedDy = Math.min(Math.max(rawDy, minDy), maxDy);
+      setOffset({ x: d.origX + clampedDx, y: d.origY + clampedDy });
+    };
+    const onPointerUp = () => {
+      setIsMoving(false);
+      dragOriginRef.current = null;
+    };
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+    };
+  }, [isMoving]);
+
+  // Volta ao canto seguro se girar a tela ou redimensionar a janela
+  useEffect(() => {
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
+    const onResize = () => {
+      if (Math.abs(window.innerWidth - lastW) > 80 || Math.abs(window.innerHeight - lastH) > 80) {
+        setOffset({ x: 0, y: 0 });
+        lastW = window.innerWidth;
+        lastH = window.innerHeight;
+      }
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+    };
+  }, []);
+
+  const handleDragStart = (e: any) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target?.closest?.("button, input, a, [data-no-drag]")) return;
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    dragOriginRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: offset.x,
+      origY: offset.y,
+      rectLeft: rect.left,
+      rectTop: rect.top,
+      rectW: rect.width,
+      rectH: rect.height,
+    };
+    setIsMoving(true);
+  };
+
   if (!track) return null;
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
   const effectiveVolume = isMuted ? 0 : volume;
 
+  const dragGrip = (
+    <span
+      className={`flex items-center justify-center shrink-0 px-0.5 cursor-grab active:cursor-grabbing touch-none select-none ${
+        isLight ? "text-slate-400 hover:text-slate-700" : "text-white/30 hover:text-white/70"
+      }`}
+      title="Arraste para mover o player"
+      aria-hidden="true"
+    >
+      <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
+        <circle cx="2.5" cy="2.5" r="1.2" />
+        <circle cx="7.5" cy="2.5" r="1.2" />
+        <circle cx="2.5" cy="7" r="1.2" />
+        <circle cx="7.5" cy="7" r="1.2" />
+        <circle cx="2.5" cy="11.5" r="1.2" />
+        <circle cx="7.5" cy="11.5" r="1.2" />
+      </svg>
+    </span>
+  );
+
   return (
     <motion.div
-      initial={{ y: 80, opacity: 0 }}
+      initial={{ y: 60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 80, opacity: 0 }}
-      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-2.5 left-2.5 right-2.5 z-50 flex justify-center pointer-events-none"
+      exit={{ y: 60, opacity: 0 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed bottom-2.5 left-2.5 right-2.5 lg:left-auto lg:right-4 lg:bottom-4 landscape-curto:left-auto landscape-curto:right-3 landscape-curto:bottom-2.5 z-50 flex justify-center lg:justify-end landscape-curto:justify-end pointer-events-none"
     >
       <div
-        className={`pointer-events-auto relative w-full max-w-2xl rounded-2xl overflow-hidden border backdrop-blur-xl transition-colors ${
+        ref={cardRef}
+        onPointerDown={handleDragStart}
+        style={{
+          transform: miniScale < 1
+            ? `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${miniScale})`
+            : `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+          transformOrigin: "bottom right",
+          ...(miniScale < 1 && !minimized ? { width: 323, maxWidth: 323 } : {}),
+        }}
+        className={`pointer-events-auto relative overflow-hidden border backdrop-blur-xl transition-colors select-none ${
+          minimized
+            ? "rounded-full w-auto max-w-[290px]"
+            : "rounded-2xl w-full max-w-2xl lg:w-[460px] lg:max-w-[460px] landscape-curto:w-[calc(50vw-20px)] landscape-curto:max-w-[360px]"
+        } ${isMoving ? "cursor-grabbing" : "cursor-grab"} ${
           isLight
             ? "bg-white/95 border-sky-600/25 shadow-[0_14px_38px_rgba(15,23,42,0.18)]"
             : "bg-slate-950/95 border-cyan-500/30 shadow-[0_14px_40px_rgba(0,0,0,0.85)]"
@@ -651,21 +785,24 @@ const MusicPlayer = ({
         {/* Barra de progresso fina na borda superior (mouse + toque) */}
         <div
           ref={progressBarRef}
+          data-no-drag="true"
           onMouseDown={(e) => {
+            e.stopPropagation();
             setIsDragging(true);
             seekByClientX(e.clientX);
           }}
           onTouchStart={(e) => {
+            e.stopPropagation();
             setIsDragging(true);
             if (e.touches[0]) seekByClientX(e.touches[0].clientX);
           }}
-          className={`relative h-2 -mb-1 cursor-pointer group flex items-start ${
+          className={`relative h-[4px] cursor-pointer group flex items-stretch ${
             isLight ? "bg-slate-900/10" : "bg-white/10"
           }`}
           title="Arraste para avançar ou voltar"
         >
           <div
-            className={`h-[3px] transition-[width] duration-100 ${
+            className={`h-full transition-[width] duration-100 ${
               isLight
                 ? "bg-gradient-to-r from-sky-500 to-emerald-500"
                 : "bg-gradient-to-r from-cyan-400 to-emerald-400"
@@ -674,120 +811,185 @@ const MusicPlayer = ({
           />
         </div>
 
-        {/* Linha única compacta (~56px) */}
-        <div className="flex items-center gap-2.5 sm:gap-3 px-3 py-2">
-          {/* Capa pequena */}
-          {track.image ? (
-            <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border border-white/10">
-              <img src={track.image} alt={track.title} className="w-full h-full object-cover" />
-            </div>
-          ) : (
-            <div
-              className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                isLight
-                  ? "bg-gradient-to-br from-sky-500 to-emerald-500 text-white"
-                  : "bg-gradient-to-br from-cyan-500/80 to-emerald-500/80 text-slate-950"
-              }`}
-            >
-              <Icons.Music size={16} />
-            </div>
-          )}
-
-          {/* Título + Artista + Tempo */}
-          <div className="flex-1 min-w-0">
-            <p className={`text-xs sm:text-sm font-semibold truncate leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
+        {minimized ? (
+          <div className="flex items-center gap-2 px-2.5 py-1.5">
+            {dragGrip}
+            {track.image ? (
+              <div className="w-7 h-7 rounded-full overflow-hidden shrink-0 border border-white/10">
+                <img src={track.image} alt={track.title} className="w-full h-full object-cover pointer-events-none" />
+              </div>
+            ) : (
+              <div
+                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                  isLight
+                    ? "bg-gradient-to-br from-sky-500 to-emerald-500 text-white"
+                    : "bg-gradient-to-br from-cyan-500/80 to-emerald-500/80 text-slate-950"
+                }`}
+              >
+                <Icons.Music size={13} />
+              </div>
+            )}
+            <p className={`text-xs font-semibold truncate max-w-[110px] ${isLight ? "text-slate-950" : "text-white"}`}>
               {track.title}
             </p>
-            <div className="flex items-center gap-2 mt-0.5">
-              <p className={`text-[11px] truncate ${isLight ? "text-slate-600" : "text-white/55"}`}>
-                {track.artist}
-              </p>
-              <span className={`hidden sm:inline text-[10px] font-mono shrink-0 ${isLight ? "text-slate-500" : "text-white/40"}`}>
-                {formatTime(currentTime)}/{formatTime(duration)}
-              </span>
-            </div>
-          </div>
-
-          {/* Controles compactos */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={onPrev}
-              aria-label="Anterior"
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
-              }`}
-            >
-              <Icons.SkipBack size={14} />
-            </button>
             <button
               type="button"
               onClick={onTogglePlay}
               aria-label={isPlaying ? "Pausar" : "Reproduzir"}
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-transform hover:scale-105 cursor-pointer ${
+              className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 cursor-pointer ${
                 isLight
                   ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white"
-                  : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_12px_rgba(0,240,255,0.35)]"
+                  : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950"
               }`}
             >
-              {isPlaying ? <Icons.Pause size={15} /> : <Icons.Play size={15} className="ml-0.5" />}
+              {isPlaying ? <Icons.Pause size={13} /> : <Icons.Play size={13} className="ml-0.5" />}
             </button>
             <button
               type="button"
-              onClick={onNext}
-              aria-label="Próxima"
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+              onClick={() => setMinimized(false)}
+              aria-label="Expandir player"
+              className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer ${
+                isLight ? "hover:bg-slate-900/10 text-slate-600" : "hover:bg-white/10 text-white/65"
               }`}
             >
-              <Icons.SkipForward size={14} />
+              <Icons.ChevronUp size={14} />
             </button>
-          </div>
-
-          {/* Volume (Mute no celular e desktop + slider fino no sm+) */}
-          <div className="flex items-center gap-1.5 shrink-0 pl-1 border-l border-white/10">
             <button
               type="button"
-              onClick={onToggleMute}
-              aria-label={isMuted || effectiveVolume === 0 ? "Ativar som" : "Silenciar"}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+              onClick={onClose}
+              aria-label="Fechar player"
+              className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer ${
+                isLight ? "hover:bg-red-500/15 text-slate-500 hover:text-red-600" : "hover:bg-red-500/20 text-white/50 hover:text-red-400"
               }`}
             >
-              {isMuted || effectiveVolume === 0 ? (
-                <Icons.VolumeX size={14} />
-              ) : effectiveVolume < 0.5 ? (
-                <Icons.Volume1 size={14} />
-              ) : (
-                <Icons.Volume2 size={14} />
-              )}
+              <Icons.X size={13} />
             </button>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.02"
-              value={effectiveVolume}
-              onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
-              aria-label="Volume"
-              className={`hidden sm:block w-16 h-1 rounded-full cursor-pointer ${
-                isLight ? "accent-sky-600" : "accent-cyan-400"
-              }`}
-            />
           </div>
+        ) : (
+          <div className="flex items-center gap-2 sm:gap-2.5 landscape-curto:gap-1.5 px-2.5 sm:px-3 landscape-curto:px-2 py-2 landscape-curto:py-1.5">
+            {dragGrip}
+            {track.image ? (
+              <div className="w-9 h-9 landscape-curto:w-7 landscape-curto:h-7 rounded-lg overflow-hidden shrink-0 border border-white/10">
+                <img src={track.image} alt={track.title} className="w-full h-full object-cover pointer-events-none" />
+              </div>
+            ) : (
+              <div
+                className={`w-9 h-9 landscape-curto:w-7 landscape-curto:h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                  isLight
+                    ? "bg-gradient-to-br from-sky-500 to-emerald-500 text-white"
+                    : "bg-gradient-to-br from-cyan-500/80 to-emerald-500/80 text-slate-950"
+                }`}
+              >
+                <Icons.Music size={16} />
+              </div>
+            )}
 
-          {/* Fechar */}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar player"
-            className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
-              isLight ? "hover:bg-red-500/15 text-slate-500 hover:text-red-600" : "hover:bg-red-500/20 text-white/50 hover:text-red-400"
-            }`}
-          >
-            <Icons.X size={14} />
-          </button>
-        </div>
+            <div className="flex-1 min-w-0">
+              <p className={`text-xs sm:text-[13px] font-semibold truncate leading-tight ${isLight ? "text-slate-950" : "text-white"}`}>
+                {track.title}
+              </p>
+              <div className="flex items-center gap-2 mt-0.5">
+                <p className={`text-[11px] truncate ${isLight ? "text-slate-600" : "text-white/55"}`}>
+                  {track.artist}
+                </p>
+                <span className={`hidden sm:inline landscape-curto:!hidden text-[10px] font-mono shrink-0 ${isLight ? "text-slate-500" : "text-white/40"}`}>
+                  {formatTime(currentTime)}/{formatTime(duration)}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={onPrev}
+                aria-label="Anterior"
+                className={`w-7 h-7 landscape-curto:w-6 landscape-curto:h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+                }`}
+              >
+                <Icons.SkipBack size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={onTogglePlay}
+                aria-label={isPlaying ? "Pausar" : "Reproduzir"}
+                className={`w-8 h-8 landscape-curto:w-7 landscape-curto:h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105 cursor-pointer ${
+                  isLight
+                    ? "bg-gradient-to-r from-sky-600 to-emerald-600 text-white"
+                    : "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-[0_0_12px_rgba(0,240,255,0.35)]"
+                }`}
+              >
+                {isPlaying ? <Icons.Pause size={15} /> : <Icons.Play size={15} className="ml-0.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={onNext}
+                aria-label="Próxima"
+                className={`w-7 h-7 landscape-curto:w-6 landscape-curto:h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+                }`}
+              >
+                <Icons.SkipForward size={14} />
+              </button>
+            </div>
+
+            <div className={`flex items-center gap-1 shrink-0 pl-1 border-l ${isLight ? "border-slate-900/10" : "border-white/10"}`}>
+              <button
+                type="button"
+                onClick={onToggleMute}
+                aria-label={isMuted || effectiveVolume === 0 ? "Ativar som" : "Silenciar"}
+                className={`w-7 h-7 landscape-curto:w-6 landscape-curto:h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  isLight ? "hover:bg-slate-900/10 text-slate-700" : "hover:bg-white/10 text-white/75"
+                }`}
+              >
+                {isMuted || effectiveVolume === 0 ? (
+                  <Icons.VolumeX size={14} />
+                ) : effectiveVolume < 0.5 ? (
+                  <Icons.Volume1 size={14} />
+                ) : (
+                  <Icons.Volume2 size={14} />
+                )}
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.02"
+                value={effectiveVolume}
+                onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
+                aria-label="Volume"
+                className={`hidden sm:block landscape-curto:!hidden w-14 h-1 rounded-full cursor-pointer ${
+                  isLight ? "accent-sky-600" : "accent-cyan-400"
+                }`}
+              />
+            </div>
+
+            <div className="flex items-center gap-0.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setMinimized(true)}
+                aria-label="Minimizar player"
+                title="Minimizar"
+                className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  isLight ? "hover:bg-slate-900/10 text-slate-500" : "hover:bg-white/10 text-white/50"
+                }`}
+              >
+                <Icons.ChevronDown size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Fechar player"
+                title="Fechar"
+                className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                  isLight ? "hover:bg-red-500/15 text-slate-500 hover:text-red-600" : "hover:bg-red-500/20 text-white/50 hover:text-red-400"
+                }`}
+              >
+                <Icons.X size={14} />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </motion.div>
   );
@@ -1030,6 +1232,7 @@ const CatalogModal = ({
   isLight?: boolean;
   onToggleTheme?: () => void;
 }) => {
+  const miniScale = useLandscapeMiniScale();
     const [activeFilter, setActiveFilter] = useState("TODOS");
   const [copiado, setCopiado] = useState(false);
   const [selectedService, setSelectedService] = useState<number>(0);
@@ -1160,10 +1363,19 @@ const CatalogModal = ({
       className={`fixed inset-0 z-40 backdrop-blur-md overflow-y-auto overflow-x-hidden transition-colors duration-300 ${isLight ? "bg-[#f0f7fc]/95" : "bg-slate-950/92"}`}
     >
       <DynamicTerrainCanvas isLight={isLight} />
-      <div className={`relative z-10 min-h-dvh px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 flex flex-col justify-center ${currentTrackId ? "pb-24" : "pb-2 sm:pb-6"}`}>
+      <div className={`relative z-10 min-h-dvh flex flex-col justify-center ${miniScale < 1 ? "items-center px-0 py-0" : `px-2.5 sm:px-6 py-1.5 sm:py-6 landscape-curto:py-1.5 ${currentTrackId ? "pb-24 lg:pb-6 landscape-curto:pb-14" : "pb-2 sm:pb-6"}`}`}>
         <div
-          className="relative max-w-3xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] landscape-curto:!max-w-4xl w-full mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 [@media(min-width:768px)_and_(min-height:950px)]:py-12 rounded-2xl sm:rounded-3xl"
+          className={`relative landscape-curto:!max-w-4xl mx-auto p-3 sm:p-7 md:p-9 landscape-curto:px-4 landscape-curto:py-2.5 [@media(min-width:768px)_and_(min-height:950px)]:py-12 rounded-2xl sm:rounded-3xl ${miniScale < 1 ? "shrink-0" : "max-w-3xl md:max-w-[88vw] lg:max-w-5xl xl:max-w-[1120px] w-full"}`}
           style={{
+            ...(miniScale < 1
+              ? {
+                  width: 666,
+                  minWidth: 666,
+                  maxWidth: 666,
+                  transform: `scale(${miniScale})`,
+                  transformOrigin: "center center",
+                }
+              : {}),
             background: "transparent",
             border: isLight ? "1px solid rgba(2, 132, 199, 0.22)" : "1px solid rgba(34, 211, 238, 0.22)",
             boxShadow: isLight
@@ -3078,6 +3290,7 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
     if (!currentTrack?.audioUrl) return;
 
     const audio = new Audio(currentTrack.audioUrl);
+    audio.muted = isMuted;
     audio.volume = isMuted ? 0 : volume;
     audioRef.current = audio;
 
@@ -3110,6 +3323,7 @@ const getIcon = (iconName: string, color?: string, size = 18) => {
 
   useEffect(() => {
     if (audioRef.current) {
+      audioRef.current.muted = isMuted;
       audioRef.current.volume = isMuted ? 0 : volume;
     }
   }, [volume, isMuted]);
@@ -3682,8 +3896,30 @@ const normalLinks = links.filter(link => !link.link_png_social);
             onClose={stopAndClosePlayer}
             onNext={nextTrack}
             onPrev={prevTrack}
+            volume={volume}
+            isMuted={isMuted}
+            isLight={isLight}
             onTogglePlay={togglePlay}
             onSeek={handleSeek}
+            onVolumeChange={(v: number) => {
+              const next = Math.min(Math.max(0, v), 1);
+              setVolume(next);
+              if (next > 0 && isMuted) setIsMuted(false);
+              if (audioRef.current) {
+                audioRef.current.volume = next;
+                if (next > 0) audioRef.current.muted = false;
+              }
+            }}
+            onToggleMute={() => {
+              const next = !isMuted;
+              const restoredVol = !next && volume === 0 ? 0.85 : volume;
+              setIsMuted(next);
+              if (!next && volume === 0) setVolume(0.85);
+              if (audioRef.current) {
+                audioRef.current.muted = next;
+                audioRef.current.volume = next ? 0 : restoredVol;
+              }
+            }}
           />
         )}
       </AnimatePresence>
