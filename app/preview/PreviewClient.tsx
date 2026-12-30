@@ -26,7 +26,7 @@ export default function PreviewClient() {
   useEffect(() => {
     setIsOpen(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const raf = requestAnimationFrame(() => { timer = setTimeout(() => setIsOpen(true), 90); });
+    const raf = requestAnimationFrame(() => { timer = setTimeout(() => setIsOpen(true), 140); });
     return () => { cancelAnimationFrame(raf); if (timer) clearTimeout(timer); };
   }, [replayKey]);
 
@@ -46,6 +46,8 @@ export default function PreviewClient() {
     setTimeout(() => setCopied(false), 1800);
   }, []);
 
+  const logoSrc = isLight ? "/logo-oportunity-dark.png" : "/logo-oportunity.png";
+
   return (
     <div className={`pv-root ${isOpen ? "pv-open" : ""} ${isLight ? "pv-light" : ""}`}>
       <div className="pv-topbar">
@@ -63,21 +65,24 @@ export default function PreviewClient() {
       <main key={replayKey} className="pv-main">
         <header className="pv-header">
           <div className="pv-logo-stage">
+            <img src={logoSrc} alt="" aria-hidden="true" className="pv-logo-sizer" />
             <div className="pv-beam" aria-hidden="true">
               <span className="pv-dust pv-d1" /><span className="pv-dust pv-d2" /><span className="pv-dust pv-d3" />
               <span className="pv-dust pv-d4" /><span className="pv-dust pv-d5" /><span className="pv-dust pv-d6" />
             </div>
-            <div className="pv-door-slit" aria-hidden="true" />
-            <div className="pv-floor-glow" aria-hidden="true" />
-            <img src={isLight ? "/logo-oportunity-dark.png" : "/logo-oportunity.png"} alt="OPORTUNITY" className="pv-logo-img" />
+            <img src={logoSrc} alt="" aria-hidden="true" className="pv-logo-slice pv-slice-shadow" />
+            <img src={logoSrc} alt="OPORTUNITY" className="pv-logo-slice pv-slice-frame" />
+            <div className="pv-door-leaf" aria-hidden="true"><span className="pv-door-handle" /></div>
+            <div className="pv-op-mask" aria-hidden="true"><img src={logoSrc} alt="" className="pv-logo-slice pv-slice-op" /></div>
+            <div className="pv-ort-mask" aria-hidden="true"><img src={logoSrc} alt="" className="pv-logo-slice pv-slice-ort" /></div>
           </div>
-          <p className="pv-bio pv-reveal" style={{ ["--pv-delay" as string]: "0.48s" }}>Transformando ideias em realidade.</p>
-          <p className="pv-slogan pv-reveal" style={{ ["--pv-delay" as string]: "0.56s" }}>TECNOLOGIA • MÚSICA • CRIAÇÃO</p>
+          <p className="pv-bio pv-reveal" style={{ ["--pv-delay" as string]: "0.62s" }}>Transformando ideias em realidade.</p>
+          <p className="pv-slogan pv-reveal" style={{ ["--pv-delay" as string]: "0.70s" }}>TECNOLOGIA • MÚSICA • CRIAÇÃO</p>
         </header>
 
         <div className="pv-sections">
           <div className="pv-grid-2">
-            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.62s" }}>
+            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.76s" }}>
               <span className="pv-label">Soluções Digitais<span className="pv-label-line" /></span>
               <Link href="/?projetos=1" className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
                 <div className="pv-card-inner">
@@ -86,7 +91,7 @@ export default function PreviewClient() {
                 </div>
               </Link>
             </div>
-            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.70s" }}>
+            <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.84s" }}>
               <span className="pv-label">Música &amp; Composições<span className="pv-label-line" /></span>
               <Link href="/" className="pv-card" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
                 <div className="pv-card-inner">
@@ -97,7 +102,7 @@ export default function PreviewClient() {
             </div>
           </div>
 
-          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.78s" }}>
+          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.92s" }}>
             <span className="pv-label">Contato<span className="pv-label-line" /></span>
             <div className="pv-grid-3">
               <div className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
@@ -112,7 +117,7 @@ export default function PreviewClient() {
             </div>
           </div>
 
-          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "0.86s" }}>
+          <div className="pv-reveal" style={{ ["--pv-delay" as string]: "1.00s" }}>
             <span className="pv-label pv-hide-land">Nossa Essência<span className="pv-label-line" /></span>
             <div className="pv-card pv-card-sm" onMouseMove={handleSpotMove} onMouseLeave={handleSpotLeave}>
               <div className="pv-acc-wrap">
@@ -131,7 +136,7 @@ export default function PreviewClient() {
           </div>
         </div>
 
-        <footer className="pv-footer pv-reveal" style={{ ["--pv-delay" as string]: "0.94s" }}>DEVELOPED BY OPORTUNITY</footer>
+        <footer className="pv-footer pv-reveal" style={{ ["--pv-delay" as string]: "1.08s" }}>DEVELOPED BY OPORTUNITY</footer>
       </main>
     </div>
   );
