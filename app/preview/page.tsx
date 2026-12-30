@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PreviewClient from "./PreviewClient";
 
 export const metadata: Metadata = {
-  title: "Preview — Entrada Interativa | OPORTUNITY",
+  title: "OPORTUNITY — Preview",
   robots: { index: false, follow: false },
 };
 
