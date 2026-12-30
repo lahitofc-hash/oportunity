@@ -23,7 +23,7 @@
 .pv-main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; }
 .pv-header { width: 100%; text-align: center; margin-bottom: 16px; }
 .pv-logo-stage { width: 100%; max-width: 440px; margin: 0 auto -6px; }
-.pv-logo-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pv-logo-svg { display: block; width: 100%; height: auto; overflow: visible; animation: pvSvgOut 2.8s ease 1 forwards; }
 .pv-logo-svg [fill="#ffffff"] { fill: var(--pv-frame); }
 
 /* Animacao limpa 1.8s: porta abre -> feixe acende -> OP inteiro e ORTUNITY entram em 1:1 */
@@ -97,3 +97,14 @@
 @media (prefers-reduced-motion: reduce) {
   .pv-logo-svg *, .pv-reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Cross-fade final: SVG -> PNG oficial tamanho original */
+.pv-logo-final-png {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; pointer-events: none; user-select: none;
+  opacity: 0;
+  transform: scale(1);
+  animation: pvPngIn 2.8s ease 1 forwards;
+}
+@keyframes pvSvgOut { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pvPngIn { 0%, 84% { opacity: 0; } 100% { opacity: 1; } }
