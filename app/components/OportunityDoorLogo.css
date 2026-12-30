@@ -1,0 +1,84 @@
+.opd-logo-stage {
+  --opd-bg: #030304;
+  --opd-frame: #ffffff;
+  --opd-beam-a: rgba(255,255,255,0.88);
+  --opd-beam-b: rgba(205,205,212,0.34);
+  --opd-beam-c: rgba(255,255,255,0);
+  position: relative;
+  width: 100%;
+}
+.opd-logo-stage.opd-light {
+  --opd-bg: #f5f6f8;
+  --opd-frame: #0a0a0c;
+  --opd-beam-a: rgba(220,220,224,0.92);
+  --opd-beam-b: rgba(165,165,172,0.42);
+  --opd-beam-c: rgba(165,165,172,0.08);
+}
+.opd-logo-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: opdSvgOut 2.8s ease 1 forwards;
+}
+.opd-logo-svg [fill="#ffffff"] { fill: var(--opd-frame); }
+
+#feixe { transform-origin: 156px 190px; animation: pvFeixe 2.8s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
+.opd-borda-porta { animation: pvBordaPorta 2.8s ease 1 forwards; }
+.opd-op-pass { animation: pvOpPass 2.8s linear 1 forwards; }
+.opd-ort-in { animation: pvOrtIn 2.8s linear 1 forwards; }
+.opd-mask-o { animation: pvMaskO 2.8s ease 1 forwards; }
+
+@keyframes pvFeixe {
+  0%, 9% { opacity: 0; transform: scaleX(0.05); }
+  32%, 100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes pvBordaPorta {
+  0%, 10% { opacity: 0; }
+  32%, 100% { opacity: 0.85; }
+}
+@keyframes pvOrtIn {
+  0%, 16% { transform: translateX(140px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  28% { opacity: 1; }
+  56%, 100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes pvOpPass {
+  0%, 16% { transform: translateX(173px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  28% { opacity: 1; }
+  56% { transform: translateX(33px); opacity: 1; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  84%, 100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes pvMaskO {
+  0%, 48% { opacity: 0; }
+  62%, 100% { opacity: 1; }
+}
+
+.opd-logo-final-png {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translate(0%, 0%) scale(1);
+  animation: opdPngIn 2.8s ease 1 forwards;
+}
+@keyframes opdSvgOut {
+  0%, 76% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes opdPngIn {
+  0%, 66% { opacity: 0; }
+  90%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opd-logo-svg { opacity: 0 !important; }
+  .opd-logo-svg * { animation: none !important; }
+  .opd-logo-final-png { opacity: 1 !important; animation: none !important; }
+}

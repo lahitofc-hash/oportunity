@@ -1,16 +1,34 @@
 .pv-root {
-  --pv-bg: #050506; --pv-card: #0c0d11; --pv-border: rgba(255,255,255,0.13);
-  --pv-text: #f7f7f8; --pv-muted: rgba(255,255,255,0.56); --pv-frame: #ffffff; --pv-beam-a: rgba(255,255,255,0.88); --pv-beam-b: rgba(205,205,212,0.34); --pv-beam-c: rgba(255,255,255,0);
+  --pv-bg: #030304; --pv-card: #0c0d11; --pv-border: rgba(255,255,255,0.13);
+  --pv-text: #f7f7f8; --pv-muted: rgba(255,255,255,0.58); --pv-frame: #ffffff;
+  --pv-beam-a: rgba(255,255,255,1); --pv-beam-b: rgba(235,240,250,0.68); --pv-beam-c: rgba(255,255,255,0);
+  --pv-beam-glow: drop-shadow(0 0 14px rgba(255,255,255,0.85)) drop-shadow(0 8px 34px rgba(255,255,255,0.45));
+  --pv-door-burst-a: rgba(255,255,255,0.52); --pv-door-burst-b: rgba(210,220,240,0.20);
+  --pv-card-dim: 0.36; --pv-card-flash: 1.38;
+  --pv-card-glint: rgba(255,255,255,0.55); --pv-card-glint-mid: rgba(255,255,255,0.18);
+  --pv-card-rim: rgba(255,255,255,0.82); --pv-card-shadow: rgba(255,255,255,0.34);
+  --pv-card-rest-border: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.16) 55%, rgba(255,255,255,0.24) 100%);
+  --pv-card-rest-shadow: 0 0 12px -4px rgba(255,255,255,0.16), 0 0 0 0.5px rgba(255,255,255,0.20);
+  --pv-text-dim: 0.38; --pv-text-flare: rgba(255,255,255,0.68);
   --pv-spot: rgba(255,255,255,0.09); --pv-spot-border: rgba(255,255,255,0.55);
   --pv-ctrl: rgba(255,255,255,0.08); --pv-ctrl-b: rgba(255,255,255,0.16); --pv-ctrl-h: rgba(255,255,255,0.15);
   position: relative; min-height: 100dvh; background: var(--pv-bg); color: var(--pv-text);
   overflow-x: clip; overflow-y: auto; display: flex; flex-direction: column;
-  align-items: center; justify-content: flex-start; padding: 56px 18px 18px;
+  align-items: center; justify-content: center; justify-content: safe center; padding: 52px 20px 20px;
   transition: background-color 0.45s ease, color 0.45s ease;
 }
 .pv-root.pv-light {
   --pv-bg: #f5f6f8; --pv-card: #fff; --pv-border: rgba(15,23,42,0.12);
-  --pv-text: #0f172a; --pv-muted: #52525b; --pv-frame: #0a0a0c; --pv-beam-a: rgba(220,220,224,0.92); --pv-beam-b: rgba(165,165,172,0.42); --pv-beam-c: rgba(165,165,172,0.08);
+  --pv-text: #0f172a; --pv-muted: #52525b; --pv-frame: #0a0a0c;
+  --pv-beam-a: rgba(235,238,244,0.98); --pv-beam-b: rgba(175,180,190,0.48); --pv-beam-c: rgba(175,180,190,0.06);
+  --pv-beam-glow: drop-shadow(0 6px 18px rgba(15,23,42,0.12));
+  --pv-door-burst-a: rgba(255,255,255,0.92); --pv-door-burst-b: rgba(15,23,42,0.07);
+  --pv-card-dim: 0.90; --pv-card-flash: 1.04;
+  --pv-card-glint: rgba(255,255,255,0.95); --pv-card-glint-mid: rgba(255,255,255,0.42);
+  --pv-card-rim: rgba(15,23,42,0.34); --pv-card-shadow: rgba(15,23,42,0.16);
+  --pv-card-rest-border: var(--pv-border);
+  --pv-card-rest-shadow: none;
+  --pv-text-dim: 0.62; --pv-text-flare: rgba(15,23,42,0.16);
   --pv-spot: rgba(15,23,42,0.04); --pv-spot-border: rgba(15,23,42,0.34);
   --pv-ctrl: rgba(255,255,255,0.9); --pv-ctrl-b: rgba(15,23,42,0.14); --pv-ctrl-h: #fff;
 }
@@ -20,48 +38,49 @@
 .pv-pill-btn:hover { background: var(--pv-ctrl-h); }
 .pv-icon-btn { width: 36px; padding: 0; justify-content: center; }
 
-.pv-main { width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; }
-.pv-header { width: 100%; text-align: center; margin-bottom: 16px; }
-.pv-logo-stage {
-  position: relative; width: 100%; max-width: 440px; margin: 0 auto -6px; }
-.pv-logo-svg { display: block; width: 100%; height: auto; overflow: visible; animation: pvSvgOut 2.8s ease 1 forwards; }
+/* Larguras e logo padronizadas com HomeClient.tsx */
+.pv-main { position: relative; width: 100%; max-width: 448px; display: flex; flex-direction: column; align-items: center; }
+.pv-header { position: relative; width: 100%; text-align: center; margin-bottom: 14px; }
+.pv-logo-stage { position: relative; width: 100%; max-width: 235px; margin: 0 auto -6px; }
+.pv-logo-svg { position: relative; z-index: 2; display: block; width: 100%; height: auto; overflow: visible; animation: pvSvgOut 2.8s ease 1 forwards; }
 .pv-logo-svg [fill="#ffffff"] { fill: var(--pv-frame); }
 
-/* Animacao limpa 1.8s: porta abre -> feixe acende -> OP inteiro e ORTUNITY entram em 1:1 */
-#feixe { transform-origin: 156px 190px; animation: pvFeixe 1.6s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
-.pv-borda-porta { animation: pvBordaPorta 1.6s ease 1 forwards; }
-.pv-op-pass { animation: pvOpPass 1.6s linear 1 forwards; }
-.pv-ort-in { animation: pvOrtIn 1.6s linear 1 forwards; }
-.pv-mask-o { animation: pvMaskO 1.6s ease 1 forwards; }
+/* Animacao original exata de fef7f2c (porta abre -> feixe -> OP atravessa e ORTUNITY desliza) */
+#feixe { transform-origin: 156px 190px; animation: pvFeixe 2.8s cubic-bezier(0.16,1,0.3,1) 1 forwards; }
+.pv-borda-porta { animation: pvBordaPorta 2.8s ease 1 forwards; }
+.pv-op-pass { animation: pvOpPass 2.8s linear 1 forwards; }
+.pv-ort-in { animation: pvOrtIn 2.8s linear 1 forwards; }
+.pv-mask-o { animation: pvMaskO 2.8s ease 1 forwards; }
 
 @keyframes pvFeixe {
-  0%, 8% { opacity: 0; transform: scaleX(0.05); }
-  30%, 100% { opacity: 1; transform: scaleX(1); }
+  0%, 9% { opacity: 0; transform: scaleX(0.05); }
+  32%, 100% { opacity: 1; transform: scaleX(1); }
 }
 @keyframes pvBordaPorta {
   0%, 10% { opacity: 0; }
-  30%, 100% { opacity: 0.85; }
+  32%, 100% { opacity: 0.85; }
 }
 @keyframes pvOrtIn {
-  0%, 14% { transform: translateX(130px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  24% { opacity: 1; }
-  54%, 100% { transform: translateX(0); opacity: 1; }
+  0%, 16% { transform: translateX(140px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  28% { opacity: 1; }
+  56%, 100% { transform: translateX(0); opacity: 1; }
 }
 @keyframes pvOpPass {
-  0%, 14% { transform: translateX(163px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  24% { opacity: 1; }
-  54% { transform: translateX(33px); opacity: 1; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-  82%, 100% { transform: translateX(0); opacity: 1; }
+  0%, 16% { transform: translateX(173px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  28% { opacity: 1; }
+  56% { transform: translateX(33px); opacity: 1; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  84%, 100% { transform: translateX(0); opacity: 1; }
 }
 @keyframes pvMaskO {
-  0%, 46% { opacity: 0; }
-  60%, 100% { opacity: 1; }
+  0%, 48% { opacity: 0; }
+  62%, 100% { opacity: 1; }
 }
 
-/* Transicao suave original: SVG -> PNG oficial em scale(1) */
+/* Cross-fade limpo e sincronizado (SVG -> PNG oficial em scale(1)) */
 .pv-logo-final-png {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -69,35 +88,99 @@
   user-select: none;
   opacity: 0;
   transform: translate(0%, 0%) scale(1);
-  animation: pvPngIn 1.6s ease 1 forwards;
+  animation: pvPngIn 2.8s ease 1 forwards;
 }
-
 @keyframes pvSvgOut {
-  0%, 82% { opacity: 1; }
-  100% { opacity: 0; }
+  0%, 76% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
-
 @keyframes pvPngIn {
-  0%, 82% { opacity: 0; }
-  100% { opacity: 1; }
+  0%, 66% { opacity: 0; }
+  90%, 100% { opacity: 1; }
 }
 
-.pv-bio { font-size: 14px; letter-spacing: 0.015em; margin: 0; }
-.pv-slogan { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pv-muted); margin-top: 6px; }
-.pv-reveal { opacity: 0; transform: translateY(12px); animation: pvReveal 0.55s cubic-bezier(0.22,1,0.36,1) var(--pv-delay, 1.6s) forwards; }
-@keyframes pvReveal { to { opacity: 1; transform: translateY(0); } }
+/* Bio e Slogan acordam da meia-sombra com a luz da porta (sempre clicaveis) */
+.pv-bio { position: relative; z-index: 2; font-size: 14px; letter-spacing: 0.015em; margin: 0; animation: pvTextWake 1.25s ease 0.28s 1 both; }
+.pv-slogan { position: relative; z-index: 2; font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pv-muted); margin-top: 6px; animation: pvTextWake 1.25s ease 0.39s 1 both; }
+.pv-reveal { opacity: 1; transform: none; }
 
-.pv-sections { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+@keyframes pvTextWake {
+  0% { opacity: var(--pv-text-dim); text-shadow: none; }
+  30% { opacity: 1; text-shadow: 0 0 18px var(--pv-text-flare); }
+  100% { opacity: 1; text-shadow: none; }
+}
+
+.pv-sections { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; gap: 12px; }
 .pv-grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .pv-grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-.pv-label { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pv-muted); margin-bottom: 8px; padding: 0 2px; }
+.pv-label { display: none; align-items: center; gap: 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pv-muted); margin-bottom: 8px; padding: 0 2px; }
 .pv-label::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--pv-text); opacity: 0.45; }
-.pv-label-line { flex: 1; height: 1px; background: var(--pv-border); }
+.pv-label-line { flex: 1; height: 1px; background: var(--pv-border); transform-origin: left center; animation: pvLabelPulse 1.2s ease var(--pv-line-wave, 0.39s) 1 both; }
 
-.pv-card { position: relative; display: block; width: 100%; border-radius: 16px; padding: 1px; background: var(--pv-border); text-decoration: none; color: var(--pv-text); border: 0; cursor: pointer; text-align: left; overflow: hidden; transition: transform 0.22s ease; }
-.pv-card::before { content: ""; position: absolute; inset: 0; border-radius: 16px; opacity: 0; background: radial-gradient(280px circle at var(--mx,-400px) var(--my,-400px), var(--pv-spot-border), transparent 52%); transition: opacity 0.28s ease; pointer-events: none; }
+@keyframes pvLabelPulse {
+  0% { opacity: 0.28; background: var(--pv-border); }
+  28% { opacity: 1; background: var(--pv-card-rim); box-shadow: 0 0 10px var(--pv-card-shadow); }
+  100% { opacity: 1; background: var(--pv-border); box-shadow: none; }
+}
+
+/* Cards saem da escuridao em cascata forte (sempre visiveis e clicaveis desde t=0) */
+.pv-card {
+  position: relative; display: block; width: 100%; border-radius: 16px; padding: 1px;
+  background: var(--pv-card-rest-border); text-decoration: none; color: var(--pv-text); border: 0;
+  cursor: pointer; text-align: left; overflow: hidden; transition: transform 0.22s ease;
+  animation: pvCardWake 1.65s cubic-bezier(0.16, 1, 0.3, 1) var(--pv-wave, 0.39s) 1 both;
+}
+.pv-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: 16px; opacity: 0;
+  background: radial-gradient(280px circle at var(--mx,-400px) var(--my,-400px), var(--pv-spot-border), transparent 52%);
+  transition: opacity 0.28s ease; pointer-events: none;
+}
+/* Reflexo diagonal forte vindo do angulo da porta P */
+.pv-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none; z-index: 2; opacity: 0;
+  background: linear-gradient(155deg, var(--pv-card-glint) 0%, var(--pv-card-glint-mid) 22%, transparent 56%);
+  box-shadow: inset 0 1px 0 0 var(--pv-card-rim);
+  animation: pvCardGlint 1.65s cubic-bezier(0.16, 1, 0.3, 1) var(--pv-wave, 0.39s) 1 both;
+}
+@keyframes pvCardWake {
+  0% {
+    filter: brightness(var(--pv-card-dim));
+    box-shadow: 0 0 0 0 transparent;
+  }
+  24% {
+    filter: brightness(var(--pv-card-flash));
+    box-shadow: 0 -4px 36px -4px var(--pv-card-shadow), 0 0 0 1px var(--pv-card-rim);
+  }
+  56% {
+    filter: brightness(1.06);
+    box-shadow: 0 -1px 18px -6px var(--pv-card-shadow), 0 0 0 1px var(--pv-border);
+  }
+  100% {
+    filter: none;
+    box-shadow: var(--pv-card-rest-shadow);
+  }
+}
+@keyframes pvCardGlint {
+  0% { opacity: 0; transform: translateY(-16%); }
+  22% { opacity: 1; transform: translateY(0%); }
+  100% { opacity: 0; transform: translateY(22%); }
+}
+
+/* Cascata sincronizada com a abertura da porta P */
+.pv-sections > .pv-grid-2 > div:nth-child(1) .pv-card { --pv-wave: 0.39s; }
+.pv-sections > .pv-grid-2 > div:nth-child(2) .pv-card { --pv-wave: 0.56s; }
+.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(1) { --pv-wave: 0.73s; }
+.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(2) { --pv-wave: 0.90s; }
+.pv-sections > div:nth-child(2) .pv-grid-3 > .pv-card:nth-child(3) { --pv-wave: 1.06s; }
+.pv-sections > div:nth-child(3) .pv-card { --pv-wave: 1.26s; }
+
+.pv-sections > .pv-grid-2 > div:nth-child(1) .pv-label-line { --pv-line-wave: 0.36s; }
+.pv-sections > .pv-grid-2 > div:nth-child(2) .pv-label-line { --pv-line-wave: 0.53s; }
+.pv-sections > div:nth-child(2) .pv-label-line { --pv-line-wave: 0.70s; }
+.pv-sections > div:nth-child(3) .pv-label-line { --pv-line-wave: 1.23s; }
+
 .pv-card-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 15px; background-color: var(--pv-card); background-image: radial-gradient(260px circle at var(--mx,-400px) var(--my,-400px), var(--pv-spot), transparent 65%); transition: background-color 0.35s ease; }
-.pv-card-sm .pv-card-inner { padding: 11px 14px; }
+.pv-card-sm .pv-card-inner { padding: 11px 16px; }
 @media (hover: hover) { .pv-card:hover { transform: translateY(-2px); } .pv-card:hover::before { opacity: 1; } }
 .pv-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .pv-card-icon { color: var(--pv-text); opacity: 0.85; flex-shrink: 0; }
@@ -109,77 +192,31 @@
 .pv-accordion-body.open { grid-template-rows: 1fr; }
 .pv-accordion-inner { overflow: hidden; padding: 0 16px; font-size: 12px; line-height: 1.55; color: var(--pv-muted); text-align: center; }
 .pv-accordion-body.open .pv-accordion-inner { padding: 0 16px 14px; }
-.pv-footer { margin-top: 14px; font-size: 8.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--pv-muted); text-align: center; user-select: none; }
+.pv-footer { position: relative; z-index: 2; margin-top: 14px; font-size: 8.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--pv-muted); text-align: center; user-select: none; animation: pvTextWake 1.2s ease 1.40s 1 both; }
 
-@media (min-width: 640px) { .pv-logo-stage { max-width: 480px; } .pv-grid-2 { grid-template-columns: 1fr 1fr; gap: 16px; } .pv-grid-3 { grid-template-columns: repeat(3,1fr); gap: 12px; } .pv-header { margin-bottom: 20px; } }
+.pv-story-body { text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 0 18px !important; transition: padding 0.32s ease; }
+.pv-accordion-body.open .pv-story-body { padding: 8px 18px 16px !important; }
+.pv-story-item { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; line-height: 1.5; color: var(--pv-muted); }
+.pv-story-h { font-size: 12px; font-weight: 600; color: var(--pv-text); letter-spacing: -0.01em; }
+.pv-story-footer { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--pv-border); font-size: 11px; font-style: italic; text-align: center; color: var(--pv-muted); }
+
+/* Breakpoints identicos ao HomeClient.tsx */
+@media (min-width: 640px) { .pv-logo-stage { max-width: 280px; } .pv-header { margin-bottom: 16px; } }
+@media (min-width: 768px) { .pv-main { max-width: 512px; } }
+@media (min-width: 1024px) { .pv-main { max-width: 576px; } .pv-logo-stage { max-width: 295px; } }
+
+/* Paisagem curta */
 @media (orientation: landscape) and (max-height: 500px) {
-  .pv-root { padding: 8px 18px; } .pv-topbar { top: 8px; left: 10px; right: 10px; } .pv-logo-stage { max-width: 240px; margin-bottom: -4px; }
+  .pv-root { padding: 8px 18px; } .pv-topbar { top: 8px; left: 10px; right: 10px; }
+  .pv-main { max-width: 768px; } .pv-logo-stage { max-width: 140px; margin-bottom: -4px; }
   .pv-header { margin-bottom: 6px; } .pv-bio { font-size: 12px; } .pv-slogan { font-size: 9px; margin-top: 2px; }
   .pv-sections { gap: 8px; } .pv-grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; } .pv-grid-3 { grid-template-columns: repeat(3,1fr); gap: 8px; }
   .pv-label { margin-bottom: 4px; font-size: 9px; } .pv-card-inner, .pv-card-sm .pv-card-inner { padding: 9px 12px; }
   .pv-card-title { font-size: 13px; } .pv-card-sub { font-size: 10.5px; } .pv-footer { margin-top: 6px; font-size: 7.5px; } .pv-hide-land { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pv-logo-svg *, .pv-reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
-}
-
-/* Transicao original aprovada: SVG -> PNG oficial em scale(1) */
-.pv-logo-final-png {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0;
-  transform: translate(0%, 0%) scale(1);
-  animation: pvPngIn 2.8s ease 1 forwards;
-}
-
-@keyframes pvSvgOut {
-  0%, 84% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes pvPngIn {
-  0%, 84% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .pv-logo-svg { opacity: 0 !important; }
-  .pv-logo-final-png { opacity: 1 !important; animation: none !important; }
-}
-
-/* Estilos detalhados da historia (Nossa Essencia) */
-.pv-story-body {
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 8px 18px 16px !important;
-}
-.pv-story-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--pv-muted);
-}
-.pv-story-h {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--pv-text);
-  letter-spacing: -0.01em;
-}
-.pv-story-footer {
-  margin-top: 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--pv-border);
-  font-size: 11px;
-  font-style: italic;
-  text-align: center;
-  color: var(--pv-muted);
+  .pv-logo-svg *, .pv-logo-stage::after, .pv-bio, .pv-slogan, .pv-card, .pv-card::after, .pv-label-line, .pv-footer { animation: none !important; filter: none !important; text-shadow: none !important; }
+  .pv-logo-stage::after, .pv-card::after { opacity: 0 !important; }
+  .pv-logo-final-png, .pv-bio, .pv-slogan, .pv-footer { opacity: 1 !important; }
 }

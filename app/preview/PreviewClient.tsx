@@ -98,10 +98,10 @@ export default function PreviewClient() {
               <polygon id="interior-porta" fill="#57504a" points="152,52 198,63 198,175 152,186" />
               <g id="folha-porta">
                 <polygon fill="#8a8a8a" points="152,52 198,63 198,175 152,186">
-                  <animate attributeName="points" dur="1.6s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="152,52 198,63 198,175 152,186;152,52 198,63 198,175 152,186;160,68 194,61 194,173 160,167;160,68 194,61 194,173 160,167" />
+                  <animate attributeName="points" dur="2.8s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="152,52 198,63 198,175 152,186;152,52 198,63 198,175 152,186;160,68 194,61 194,173 160,167;160,68 194,61 194,173 160,167" />
                 </polygon>
                 <polygon className="pv-borda-porta" fill="#d9d9d9" points="154,54 157,55 157,183 154,184">
-                  <animate attributeName="points" dur="1.6s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="154,54 157,55 157,183 154,184;154,54 157,55 157,183 154,184;160,68 161,68 161,167 160,167;160,68 161,68 161,167 160,167" />
+                  <animate attributeName="points" dur="2.8s" repeatCount="1" fill="freeze" keyTimes="0;0.08;0.30;1" values="154,54 157,55 157,183 154,184;154,54 157,55 157,183 154,184;160,68 161,68 161,167 160,167;160,68 161,68 161,167 160,167" />
                 </polygon>
               </g>
               <g className="pv-op-pass" fill="#ffffff" fillRule="evenodd"><OpPaths /></g>
@@ -172,8 +172,25 @@ export default function PreviewClient() {
                   <ChevronDown size={15} className="pv-card-right" style={{ transform: aboutOpen ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.25s ease" }} />
                 </button>
                 <div className={`pv-accordion-body ${aboutOpen ? "open" : ""}`}>
-                  <div className="pv-accordion-inner">
-                    Do latim <em>ob portus</em> — diante do porto, o vento favorável. A porta no <strong>P</strong> simboliza o momento de atravessar da ideia para a realidade.
+                  <div className="pv-accordion-inner pv-story-body">
+                    <div className="pv-story-item">
+                      <strong className="pv-story-h">1. Do latim <em>ob portus</em></strong>
+                      <p>Significa <em>&ldquo;diante do porto&rdquo;</em>. Na antiguidade, oportunidade era o vento favor&aacute;vel que guiava o navio ao destino seguro. Por isso o <strong>P</strong> da nossa marca &eacute; uma porta aberta &mdash; o caminho entre uma ideia e o resultado.</p>
+                    </div>
+                    <div className="pv-story-item">
+                      <strong className="pv-story-h">2. Em cada projeto</strong>
+                      <p>Seja um site, um cat&aacute;logo ou uma m&uacute;sica autoral sob encomenda, criamos ferramentas que abrem portas reais &mdash; mais clientes, mais conex&atilde;o e identidade pr&oacute;pria.</p>
+                    </div>
+                    <div className="pv-story-item">
+                      <strong className="pv-story-h">3. Al&eacute;m do esperado</strong>
+                      <p>Inspira&ccedil;&atilde;o tamb&eacute;m na sonda <em>Opportunity</em> da NASA em Marte &mdash; projetada para 90 dias, superou todos os limites e operou por quase <strong>15 anos</strong>. Resili&ecirc;ncia, precis&atilde;o e engenharia.</p>
+                    </div>
+                    <p className="pv-story-footer">
+                      Do papel ao palco, da ideia &agrave; tela.
+                      <span style={{ display: "block", fontStyle: "normal", marginTop: 4, fontSize: 10 }}>
+                        Sites, P&aacute;ginas na Bio, Cat&aacute;logos Interativos, M&uacute;sicas Autorais &amp; Jingles sob encomenda
+                      </span>
+                    </p>
                   </div>
                 </div>
               </div>

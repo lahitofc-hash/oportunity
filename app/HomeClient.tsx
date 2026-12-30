@@ -6,6 +6,8 @@ import Papa from "papaparse";
 import * as Icons from "lucide-react";
 
 const URL_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTXnjxOqkKTKOmnug9Funni_Z3HM43MeSjObI8Wq2HLxdwtUsuHof1HI-HcvsouhIDkB90bGt79XbL/pub?output=csv";
+import OportunityDoorLogo from "./components/OportunityDoorLogo";
+
 const LOGO_DIGITAL = "/logo-oportunity.png";
 const WHATSAPP_DIGITAL = "5532998078161";
 
@@ -3014,13 +3016,6 @@ const StorytellingCard = ({ isLight = false }: { isLight?: boolean }) => {
       transition={{ duration: 0.42, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
       className="w-full mt-1 landscape-curto:mt-1.5"
     >
-      <div className="flex items-center gap-2 px-1 mb-2 landscape-curto:hidden">
-        <span className={`w-1.5 h-1.5 rounded-full ${isLight ? "bg-neutral-400" : "bg-white/25"}`} />
-        <span className={`text-[10px] font-bold uppercase tracking-[0.22em] ${isLight ? "text-neutral-600" : "text-white/40"}`}>
-          Nossa Essência
-        </span>
-        <div className={`flex-1 h-px ${isLight ? "bg-neutral-900/12" : "bg-white/10"}`} />
-      </div>
 
       <div
         className={`w-full rounded-2xl border overflow-hidden transition-colors ${isLight ? "bg-white border-neutral-900/12 hover:border-neutral-900/30 shadow-[0_4px_14px_rgba(15,23,42,0.05)]" : "bg-white/[0.02] border-white/15 hover:border-white/30"}`}
@@ -3549,11 +3544,7 @@ const normalLinks = links.filter(link => !link.link_png_social);
               <>
                 <h1 className="sr-only">OPORTUNITY</h1>
                 <div className="w-full max-w-[235px] sm:max-w-[280px] md:max-w-[280px] lg:max-w-[295px] landscape-curto:max-w-[140px] mx-auto -my-3 sm:-my-2 md:-my-2 lg:-my-2 landscape-curto:-my-2 flex items-center justify-center">
-                  <img
-                    src={isLight ? "/logo-oportunity-dark.png" : LOGO_DIGITAL}
-                    alt="OPORTUNITY"
-                    className="w-full h-auto select-none pointer-events-none drop-shadow-[0_0_18px_rgba(255,255,255,0.18)]"
-                  />
+                  <OportunityDoorLogo isLight={isLight} />
                 </div>
               </>
             ) : (
