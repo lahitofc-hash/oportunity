@@ -114,6 +114,12 @@ export default function PreviewClient() {
               <g className="pv-ort-in" fill="#ffffff" fillRule="evenodd"><OrtunityPaths /></g>
 
               </svg>
+            <img
+              src={isLight ? "/logo-oportunity-dark.png" : "/logo-oportunity.png"}
+              alt=""
+              aria-hidden="true"
+              className="pv-logo-final-png"
+            />
           </div>
           <p className="pv-bio pv-reveal" style={{ ["--pv-delay" as string]: "2.15s" }}>Transformando ideias em realidade.</p>
           <p className="pv-slogan pv-reveal" style={{ ["--pv-delay" as string]: "2.23s" }}>TECNOLOGIA • MÚSICA • CRIAÇÃO</p>
